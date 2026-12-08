@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diff &amp; Demo — Inspiration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="collage.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="inner">
+      <a class="brand" href="index.html">Diff <span>&amp;</span> Demo</a>
+      <a class="link" href="index.html">Ideas</a>
+      <a class="link" href="inspiration.html" aria-current="page">Inspiration</a>
+      <!-- Memes hidden for now: <a class="link" href="memes.html">Memes</a> -->
+      <a class="link" href="filters.html">Filters</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Things we<br /><span>wish we'd made</span></h1>
+  </header>
+
+  <main class="collage" id="collage"></main>
+
+  <script src="collage.js"></script>
+  <script>
+    // Paste tweet URLs here (x.com or twitter.com links both work).
+    const TWEETS = [
+      "https://x.com/HugoDuprez/status/2104579137575018827",
+      "https://x.com/ann_nnng/status/2093637541572612188",
+      "https://x.com/pauline_makes/status/2093453084814901435",
+      "https://x.com/ann_nnng/status/2124389917262283017",
+      "https://x.com/roczhang9673/status/2100945143381803110",
+      "https://x.com/ann_nnng/status/2101918688068919576",
+      "https://x.com/nono_ai_archive/status/2126247158265319757",
+      "https://x.com/raffiki_art/status/2105047227060351011",
+      "https://x.com/praveenisomer/status/2124888201382777014",
+      "https://x.com/azlenelza/status/2104223436075860228",
+      "https://x.com/me____likex/status/2124890872596836462",
+      "https://x.com/JaejinBong/status/2095526730534719954",
+      "https://x.com/soontiago/status/2105156219254272438",
+    ];
+
+    renderCollage(TWEETS, { listName: "the TWEETS list in inspiration.html" });
+  </script>
+  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</body>
+</html>

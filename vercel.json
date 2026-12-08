@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/ideas.html", "destination": "/", "permanent": false },
+    { "source": "/ideas", "destination": "/", "permanent": false }
+  ]
+}
