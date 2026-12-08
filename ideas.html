@@ -534,7 +534,7 @@
         </a>
         <div class="body">
           <span class="tag">Seen on Differ</span>
-          <h3>Your moves make the print</h3>
+          <h3>Creative ways of making a print</h3>
           <p>Lead 800 starlings home through dusk. The way you steer them is drawn as an ink print, so every flight leaves its own picture. By <a href="https://app.getdiffer.com/@masoncameron/bit/1be9df98-07ac-4e35-8f92-73dbd1e0f552" target="_blank" rel="noopener">@masoncameron</a>.</p>
           <p class="join"><a class="diffit" href="https://app.getdiffer.com/@masoncameron/bit/1be9df98-07ac-4e35-8f92-73dbd1e0f552" target="_blank" rel="noopener" aria-label="Diff it on Differ">diff it</a> with something else to steer and a different kind of print: a kite whose loops dry as watercolour, a skater whose turns become a linocut.</p>
         </div>
@@ -555,15 +555,15 @@
 
       <article class="format">
         <div class="visual squiggle">
-          <canvas id="squiggle" aria-label="Drawing area: finish the picture"></canvas>
-          <span class="hint">✏️ Draw on me</span>
-          <button type="button" id="squiggle-clear">Clear</button>
+          <canvas id="squiggle" aria-label="A shared painting: add your own strokes"></canvas>
+          <span class="hint">🖌 Add a stroke</span>
+          <button type="button" id="squiggle-clear">Start over</button>
         </div>
         <div class="body">
-          <span class="tag">Drawing</span>
-          <h3>Squiggles</h3>
-          <p>Draw one squiggle and let everyone else finish the picture.</p>
-          <p class="join"><span class="diffit">diff it</span> with your own first squiggle, or a different rule: one straight line, three dots, a single circle.</p>
+          <span class="tag">Painting</span>
+          <h3>Finish the painting together</h3>
+          <p>Start a painting with a few strokes. Everyone who opens it adds theirs in a new colour, until the picture is done.</p>
+          <p class="join"><span class="diffit">diff it</span> with your own first strokes, or a different rule: one stroke each, one colour each, only circles.</p>
         </div>
       </article>
 
@@ -665,7 +665,7 @@
         "Time capsule: write something today that only opens on a set date",
         "Leaderboard for something pointless, like staring contests with a cat photo",
         "Name this album: post a strange photo, everyone names it as an album (r/AlbumCovers)",
-        "Squiggles: draw one squiggle and everyone else finishes the picture",
+        "Finish the painting together: start with a few strokes, everyone adds theirs in a new colour",
         "Video divergence: record one line, everyone records their own take (a British insult)",
         "How would you make this meme interactive: post a meme, everyone builds an answer",
       ]],
@@ -832,23 +832,48 @@
     const ALBUM_COVER = "images/album-cover.jpg";
     document.getElementById("album-cover").style.backgroundImage = `url("${ALBUM_COVER}")`;
 
-    // Formats: squiggle canvas with a starter squiggle; visitors draw on top
+    // Formats: a shared painting, started by a few people; each visitor adds strokes in a new colour
     (() => {
       const canvas = document.getElementById("squiggle");
       const ctx = canvas.getContext("2d");
-      let drawing = false;
+      const inks = ["#e4472f", "#3d6fd1", "#2f9e6a", "#8a4fd8", "#161616", "#f1af0f"];
+      let drawing = false, turn = 0, last = null;
 
-      function starter() {
+      // Strokes by earlier painters, in 0..1 coordinates: [colour, width, points]
+      const START = [
+        ["#7fb3e6", 14, [[.06,.22],[.2,.16],[.34,.24],[.5,.15],[.66,.22],[.8,.14],[.95,.2]]],
+        ["#7fb3e6", 12, [[.08,.34],[.24,.3],[.4,.36],[.55,.29],[.72,.34]]],
+        ["#f1af0f", 10, [[.79,.3],[.84,.22],[.9,.27],[.89,.36],[.82,.38],[.79,.3]]],
+        ["#2f9e6a", 16, [[.02,.78],[.18,.62],[.32,.7],[.46,.58],[.6,.68],[.75,.6],[.98,.74]]],
+        ["#1f7a50", 14, [[.03,.9],[.22,.82],[.4,.88],[.58,.8],[.78,.86],[.97,.82]]],
+        ["#8a5a35", 8, [[.25,.66],[.25,.48]]],
+        ["#2f9e6a", 12, [[.19,.5],[.23,.4],[.29,.42],[.31,.5],[.25,.53],[.19,.5]]],
+        ["#e4472f", 5, [[.55,.42],[.58,.38],[.6,.42],[.62,.38],[.65,.42]]],
+      ];
+      function line(pts, colour, width) {
         const { width: w, height: h } = canvas;
-        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = colour;
+        // three passes, slightly offset and thinner, so it reads as a brush and not a marker
+        [[0, 0, 1, 0.55], [-0.18, 0.12, 0.7, 0.45], [0.2, -0.1, 0.55, 0.5]].forEach(([dx, dy, k, a]) => {
+          ctx.lineWidth = width * k * devicePixelRatio; ctx.globalAlpha = a;
+          const o = width * devicePixelRatio;
+          ctx.beginPath();
+          pts.forEach(([x, y], i) => {
+            if (!i) return ctx.moveTo(x * w + dx * o, y * h + dy * o);
+            const [px, py] = pts[i - 1];
+            ctx.quadraticCurveTo(px * w + dx * o, py * h + dy * o, ((px + x) / 2) * w + dx * o, ((py + y) / 2) * h + dy * o);
+          });
+          const [lx, ly] = pts[pts.length - 1];
+          ctx.lineTo(lx * w + dx * o, ly * h + dy * o);
+          ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+      }
+      function starter() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.lineCap = ctx.lineJoin = "round";
-        ctx.lineWidth = 5 * devicePixelRatio;
-        ctx.strokeStyle = "#f1af0f";
-        ctx.beginPath();
-        ctx.moveTo(w * 0.3, h * 0.6);
-        ctx.bezierCurveTo(w * 0.35, h * 0.2, w * 0.5, h * 0.85, w * 0.55, h * 0.45);
-        ctx.bezierCurveTo(w * 0.58, h * 0.25, w * 0.7, h * 0.3, w * 0.68, h * 0.55);
-        ctx.stroke();
+        START.forEach(([c, wd, pts]) => line(pts, c, wd));
+        turn = 0;
       }
       function resize() {
         const r = canvas.getBoundingClientRect();
@@ -863,17 +888,18 @@
       canvas.addEventListener("pointerdown", (e) => {
         drawing = true;
         canvas.setPointerCapture(e.pointerId);
-        ctx.strokeStyle = "#161616";
-        ctx.lineWidth = 3 * devicePixelRatio;
-        ctx.beginPath();
-        ctx.moveTo(...point(e));
+        ctx.strokeStyle = inks[turn++ % inks.length];
+        ctx.lineWidth = 7 * devicePixelRatio;
+        ctx.globalAlpha = 0.9;
+        last = point(e);
       });
       canvas.addEventListener("pointermove", (e) => {
         if (!drawing) return;
-        ctx.lineTo(...point(e));
-        ctx.stroke();
+        const p = point(e);
+        ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke();
+        last = p;
       });
-      canvas.addEventListener("pointerup", () => (drawing = false));
+      canvas.addEventListener("pointerup", () => { drawing = false; ctx.globalAlpha = 1; });
       document.getElementById("squiggle-clear").addEventListener("click", starter);
       new ResizeObserver(resize).observe(canvas);
     })();
