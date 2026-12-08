@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Diff &amp; Demo — Ideas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&family=Space+Grotesk:wght@400;600;700&family=Fredoka:wght@700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300&amp;family=Fraunces:ital,wght@1,300&amp;family=Space+Mono:wght@400&amp;family=Instrument+Serif:wght@400&amp;family=Syne:wght@400&amp;family=DM+Serif+Display:wght@400&amp;family=Playfair+Display:ital,wght@1,400&amp;family=Major+Mono+Display:wght@400&amp;family=Overpass:wght@300&amp;family=Cormorant+Garamond:ital,wght@1,400&amp;family=Archivo+Narrow:wght@400&amp;family=IM+Fell+English:wght@400&amp;family=Newsreader:ital,wght@1,300&amp;family=Manrope:wght@300&amp;family=Bodoni+Moda:wght@400&amp;family=Fredoka:wght@400&amp;family=EB+Garamond:ital,wght@1,400&amp;family=Young+Serif:wght@400&amp;family=Unbounded:wght@300&amp;family=Sora:wght@300&amp;family=Big+Shoulders+Display:wght@400&amp;family=Caveat:wght@400&amp;family=Lora:ital,wght@1,400&amp;family=Geom:wght@300&amp;family=Rubik:wght@300&amp;family=Bungee:wght@400&amp;family=Libre+Baskerville:ital,wght@1,400&amp;family=Chivo+Mono:wght@300&amp;family=Dela+Gothic+One:wght@400&amp;family=Figtree:wght@300&amp;family=Gloock:wght@400&amp;family=Spectral:ital,wght@1,300&amp;family=DM+Mono:wght@400&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <style>
@@ -424,6 +424,23 @@
     .idea strong { font: 400 1.05rem/1.25 "Geom", sans-serif; letter-spacing: -0.01em; margin-bottom: 6px; }
     .idea:hover { border-color: color-mix(in srgb, var(--ink) 25%, var(--line)); }
     @media (prefers-reduced-motion: reduce) { .format { transition: none; } .format:hover { transform: none; } }
+
+    /* The app's "diff it" pill (copied from app.getdiffer.com) */
+    .diffit {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      height: 30px; padding: 0 14px; margin: 0 6px 0 0; vertical-align: 1px;
+      border-radius: 999px; overflow: hidden;
+      background: linear-gradient(#f7c94a, #f1af0f);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 20px rgba(241, 175, 15, 0.45);
+      font: 700 15px/18px "Fredoka", sans-serif; color: #fff; white-space: nowrap;
+      text-decoration: none !important;
+      transition: transform 0.42s cubic-bezier(.34, 1.4, .64, 1), box-shadow 0.42s;
+    }
+    a.diffit:hover { transform: translateY(-1px); }
+    a.diffit:active { transform: scale(0.96); box-shadow: inset 0 2px 6px rgba(150, 90, 0, 0.3), 0 5px 14px rgba(241, 175, 15, 0.55); transition-duration: 90ms; }
+    .format .body a.diffit { color: #fff; }
+    .format .body p.join .diffit { display: flex; width: max-content; margin: 2px 0 12px; }
+    @media (prefers-reduced-motion: reduce) { .diffit { transition: none; } }
   </style>
 </head>
 <body>
@@ -474,7 +491,7 @@
           <span class="tag">Seen on Differ</span>
           <h3>Light one for next year</h3>
           <p>A night sky full of lanterns, each one somebody's wish for 2027. By <a href="https://app.getdiffer.com/@junaid/bit/026dca08-d504-459c-8cea-4dccf3e1d5d7" target="_blank" rel="noopener">@junaid</a>.</p>
-          <p class="join"><b>Diff it</b> for your own crowd: your team's hopes for the year, wishes for a friend's birthday, or one lantern for each person you miss.</p>
+          <p class="join"><a class="diffit" href="https://app.getdiffer.com/@junaid/bit/026dca08-d504-459c-8cea-4dccf3e1d5d7" target="_blank" rel="noopener" aria-label="Diff it on Differ">diff it</a>for your own crowd: your team's hopes for the year, wishes for a friend's birthday, or one lantern for each person you miss.</p>
         </div>
       </article>
 
@@ -491,7 +508,7 @@
           <span class="tag">From Reddit</span>
           <h3>Name this album</h3>
           <p>Post a strange photo and everyone names it as if it were an album. There's a whole subreddit for it: <a href="https://www.reddit.com/r/AlbumCovers/" target="_blank" rel="noopener">r/AlbumCovers</a> (cover from <a href="https://www.reddit.com/r/AlbumCovers/comments/1wuv5zs/name_for_this/" target="_blank" rel="noopener">this post</a>).</p>
-          <p class="join"><b>Diff it</b> with a different photo, or swap the album for a film poster, a band name or a book title.</p>
+          <p class="join"><span class="diffit">diff it</span>with a different photo, or swap the album for a film poster, a band name or a book title.</p>
         </div>
       </article>
 
@@ -504,7 +521,7 @@
           <span class="tag">Seen on Differ</span>
           <h3>Museum of us</h3>
           <p>Small moments from a friendship, hung and labelled like works in a gallery. Exhibit 001: "The Incident. Mixed media, poor judgement." By <a href="https://app.getdiffer.com/@masoncameron/bit/44a91342-71b3-47a3-bf0b-51ccf774afd9" target="_blank" rel="noopener">@masoncameron</a>.</p>
-          <p class="join"><b>Diff it</b> with your own small moments, then send the museum to the friend it's about.</p>
+          <p class="join"><a class="diffit" href="https://app.getdiffer.com/@masoncameron/bit/44a91342-71b3-47a3-bf0b-51ccf774afd9" target="_blank" rel="noopener" aria-label="Diff it on Differ">diff it</a>with your own small moments, then send the museum to the friend it's about.</p>
         </div>
       </article>
 
@@ -517,7 +534,7 @@
           <span class="tag">Seen on Differ</span>
           <h3>Emergency friend dispenser</h3>
           <p>A vending machine of letters for a friend: one for a bad day, one for when they need courage, one for when they miss you. By <a href="https://app.getdiffer.com/@iris/bit/0e8d93aa-cd6b-4f5e-8c3c-d605cea1f6bb" target="_blank" rel="noopener">@iris</a>.</p>
-          <p class="join"><b>Diff it</b> with letters in your own words for one friend, and buttons that fit them: exam day, first day at a new job, a long flight.</p>
+          <p class="join"><a class="diffit" href="https://app.getdiffer.com/@iris/bit/0e8d93aa-cd6b-4f5e-8c3c-d605cea1f6bb" target="_blank" rel="noopener" aria-label="Diff it on Differ">diff it</a>with letters in your own words for one friend, and buttons that fit them: exam day, first day at a new job, a long flight.</p>
         </div>
       </article>
 
@@ -530,7 +547,7 @@
           <span class="tag">Seen on Differ</span>
           <h3>A new one every day</h3>
           <p>Lead 800 starlings home through dusk and dodge the peregrines. Each evening leaves its own ink print, and there's a new murmuration site every day. By <a href="https://app.getdiffer.com/@masoncameron/bit/1be9df98-07ac-4e35-8f92-73dbd1e0f552" target="_blank" rel="noopener">@masoncameron</a>.</p>
-          <p class="join"><b>Diff it</b> with a different flock and a different place: bats over a bridge, swifts over your street, a shoal of fish on a reef.</p>
+          <p class="join"><a class="diffit" href="https://app.getdiffer.com/@masoncameron/bit/1be9df98-07ac-4e35-8f92-73dbd1e0f552" target="_blank" rel="noopener" aria-label="Diff it on Differ">diff it</a>with a different flock and a different place: bats over a bridge, swifts over your street, a shoal of fish on a reef.</p>
         </div>
       </article>
 
@@ -543,7 +560,7 @@
           <span class="tag">Seen on Differ</span>
           <h3>Stack it, then shake it</h3>
           <p>Build a brick tower as high as you dare, then hit Earthquake. Nothing has survived yet. By <a href="https://app.getdiffer.com/@jules/bit/3afe7e1a-2914-4a64-be1c-145180f0a4c3" target="_blank" rel="noopener">@jules</a>.</p>
-          <p class="join"><b>Diff it</b> with your own things to stack and your own disaster: books and a toddler, pancakes and a dog.</p>
+          <p class="join"><a class="diffit" href="https://app.getdiffer.com/@jules/bit/3afe7e1a-2914-4a64-be1c-145180f0a4c3" target="_blank" rel="noopener" aria-label="Diff it on Differ">diff it</a>with your own things to stack and your own disaster: books and a toddler, pancakes and a dog.</p>
         </div>
       </article>
 
@@ -557,7 +574,7 @@
           <span class="tag">Drawing</span>
           <h3>Squiggles</h3>
           <p>Draw one squiggle and let everyone else finish the picture.</p>
-          <p class="join"><b>Diff it</b> with your own first squiggle, or a different rule: one straight line, three dots, a single circle.</p>
+          <p class="join"><span class="diffit">diff it</span>with your own first squiggle, or a different rule: one straight line, three dots, a single circle.</p>
         </div>
       </article>
 
@@ -571,7 +588,7 @@
           <span class="tag">Seen on Differ</span>
           <h3>Memory hall</h3>
           <p>One room per year of the 2010s, each hung with the things everyone remembers. By <a href="https://app.getdiffer.com/@jules/bit/91b9dc5a-303e-4b76-9c62-71cd9adbff02" target="_blank" rel="noopener">@jules</a>.</p>
-          <p class="join"><b>Diff it</b> into a hall for another decade, a city, your family or a friendship, with your own memories on the walls.</p>
+          <p class="join"><a class="diffit" href="https://app.getdiffer.com/@jules/bit/91b9dc5a-303e-4b76-9c62-71cd9adbff02" target="_blank" rel="noopener" aria-label="Diff it on Differ">diff it</a>into a hall for another decade, a city, your family or a friendship, with your own memories on the walls.</p>
         </div>
       </article>
 
@@ -584,7 +601,7 @@
           <span class="tag">Challenge</span>
           <h3>How would you make this meme interactive?</h3>
           <p>Cat meets watermelon. Cat eats watermelon. Cat becomes watermelon.</p>
-          <p class="join"><b>Diff it</b> with a meme you love and your own answer to how people could play with it.</p>
+          <p class="join"><span class="diffit">diff it</span>with a meme you love and your own answer to how people could play with it.</p>
         </div>
       </article>
 
@@ -597,7 +614,7 @@
           <span class="tag">Seen on Differ</span>
           <h3>Explain it with something to play with</h3>
           <p>A hard idea you can poke at until it clicks. The Cosmic Distance Ladder measures the Earth, the Moon and the Sun with a stick, after Terence Tao. By <a href="https://app.getdiffer.com/@erica/bit/f284e41c-59d1-44a8-b5a0-5b320596b91d" target="_blank" rel="noopener">@erica</a>.</p>
-          <p class="join"><b>Diff it</b> with the idea you always end up explaining: compound interest, how a sourdough starter works, why the sky is blue.</p>
+          <p class="join"><a class="diffit" href="https://app.getdiffer.com/@erica/bit/f284e41c-59d1-44a8-b5a0-5b320596b91d" target="_blank" rel="noopener" aria-label="Diff it on Differ">diff it</a>with the idea you always end up explaining: compound interest, how a sourdough starter works, why the sky is blue.</p>
         </div>
       </article>
 
@@ -617,7 +634,7 @@
           <span class="tag">Video</span>
           <h3>Video divergence</h3>
           <p>Record yourself saying one line, like a British insult, and everyone records their own take. <a href="https://www.reddit.com/r/SipsTea/comments/1wpjwgo/british_insults/" target="_blank" rel="noopener">Example on r/SipsTea</a>.</p>
-          <p class="join"><b>Diff it</b> with your own line, then let everyone record their take on it.</p>
+          <p class="join"><span class="diffit">diff it</span>with your own line, then let everyone record their take on it.</p>
         </div>
       </article>
 
