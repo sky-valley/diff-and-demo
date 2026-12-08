@@ -36,8 +36,6 @@
     .filter[hidden] { display: none; }
     .filter.picked { box-shadow: 0 0 0 3px var(--accent); transform: translateY(-2px); }
     .art { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--line); }
-    .bands { display: flex; height: 10px; }
-    .bands i { flex: 1; }
     .filter .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .filter .top { display: flex; align-items: baseline; gap: 10px; }
     .filter .num { font: 400 12px/1 "DM Mono", monospace; color: var(--muted); }
@@ -94,7 +92,6 @@
     grid.innerHTML = FILTERS.map(([n, name, slug, after, pal, recipe, avoid]) => `
       <article class="filter" id="${esc(slug)}">
         <img class="art" src="images/filters/${esc(slug)}.webp" alt="The Sky Valley scene painted as ${esc(name)}" loading="lazy" width="480" height="480" />
-        <div class="bands" title="${esc(pal.join(" "))}">${pal.map((c) => `<i style="background:${esc(c)}"></i>`).join("")}</div>
         <div class="body">
           <div class="top"><span class="num">${String(n).padStart(2, "0")}</span><h2>${esc(name)}</h2></div>
           <button class="slug" type="button" data-slug="/${esc(slug)}" aria-label="Copy shortcut /${esc(slug)}">/${esc(slug)}</button>
