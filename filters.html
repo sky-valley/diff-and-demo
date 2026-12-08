@@ -35,14 +35,9 @@
     }
     .filter[hidden] { display: none; }
     .filter.picked { box-shadow: 0 0 0 3px var(--accent); transform: translateY(-2px); }
-    .bands { display: flex; height: 120px; }
-    .bands i { flex: 1; transition: flex .35s cubic-bezier(.2,.7,.2,1); position: relative; }
-    .bands i:hover { flex: 2.6; }
-    .bands i span {
-      position: absolute; left: 8px; bottom: 6px; font: 400 11px/1 "DM Mono", monospace; opacity: 0; transition: opacity .2s;
-      background: rgba(255,255,255,.85); color: #111; padding: 3px 5px; border-radius: 4px;
-    }
-    .bands i:hover span { opacity: 1; }
+    .art { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--line); }
+    .bands { display: flex; height: 10px; }
+    .bands i { flex: 1; }
     .filter .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .filter .top { display: flex; align-items: baseline; gap: 10px; }
     .filter .num { font: 400 12px/1 "DM Mono", monospace; color: var(--muted); }
@@ -59,7 +54,7 @@
     .avoid b { font-weight: 600; color: var(--ink); }
     .empty { display: none; max-width: 1280px; margin: 0 auto; padding: 0 24px 48px; color: var(--muted); }
     @media (max-width: 600px) { .use, .toolbar, .grid { padding-left: 16px; padding-right: 16px; } }
-    @media (prefers-reduced-motion: reduce) { .bands i, .filter { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .filter { transition: none; } }
   </style>
 </head>
 <body>
@@ -75,7 +70,7 @@
 
   <header class="hero">
     <h1>Filters<br /><span>for your bit</span></h1>
-    <p>72 visual styles from the Filter Deck, each written as a recipe your agent can follow. Got something working that looks plain? Pick a filter, type its shortcut, and it gets restyled without changing what it does.</p>
+    <p>72 visual styles from the Filter Deck. Every card paints the same valley its own way, and each one is written as a recipe your agent can follow. Got something working that looks plain? Pick a filter, type its shortcut, and it gets restyled without changing what it does.</p>
   </header>
 
   <section class="use">
@@ -98,7 +93,8 @@
     const grid = document.getElementById("grid");
     grid.innerHTML = FILTERS.map(([n, name, slug, after, pal, recipe, avoid]) => `
       <article class="filter" id="${esc(slug)}">
-        <div class="bands" aria-hidden="true">${pal.map((c) => `<i style="background:${esc(c)}"><span>${esc(c)}</span></i>`).join("")}</div>
+        <img class="art" src="images/filters/${esc(slug)}.webp" alt="The Sky Valley scene painted as ${esc(name)}" loading="lazy" width="480" height="480" />
+        <div class="bands" title="${esc(pal.join(" "))}">${pal.map((c) => `<i style="background:${esc(c)}"></i>`).join("")}</div>
         <div class="body">
           <div class="top"><span class="num">${String(n).padStart(2, "0")}</span><h2>${esc(name)}</h2></div>
           <button class="slug" type="button" data-slug="/${esc(slug)}" aria-label="Copy shortcut /${esc(slug)}">/${esc(slug)}</button>
