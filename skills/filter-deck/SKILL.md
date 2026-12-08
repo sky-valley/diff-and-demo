@@ -5,7 +5,7 @@ description: Restyle a coding project's visuals with one of 72 named filters fro
 
 # Filter Deck
 
-The Filter Deck is a set of 72 visual styles. Each one is a recipe: a palette, a handful of marks, a way of building the picture, and things to avoid. A filter changes how a project looks. It never changes what the project does.
+The Filter Deck is a set of 72 visual styles. Each one is a recipe: a starting palette, a handful of marks, a way of building the picture, and things to avoid. A filter changes how a project looks. It never changes what the project does.
 
 ## Shortcuts
 
@@ -24,13 +24,28 @@ If the name is close to more than one filter, pick the closest and say which.
 
 1. Look at the project first. Find where its look is decided: CSS variables, a theme object, canvas or SVG drawing code, shaders, fonts, image assets.
 2. Keep the content, layout, interactions and accessibility as they are. Change colour, texture, line, shape language, type and motion feel.
-3. Use the filter's palette as the whole palette. Map roles onto it (background, ink, accent, muted) and do not add colours it does not have. Check that text still has enough contrast; if the palette cannot give it, darken or lighten within the same hue and say so.
+3. Start from the filter's palette. Map roles onto it first (background, ink, accent, muted) and let it set the mood. It is a starting point, not a limit: keep colours the project needs (a brand colour, status colours, data series, the creator's own pick) and add others when the piece asks for them, tuned to sit with the palette in saturation and temperature. Where a recipe counts its inks (one ink, two inks, four greens), the count is the style, so swap the hues freely and keep the count. Check that text still has enough contrast.
 4. Build the texture in code, the way the recipe describes: grain from noise, off-register by offsetting layers, dither with a Bayer matrix, hand wobble by jittering points. Do not fetch images or add dependencies for it.
 5. Follow "Avoid" as strictly as the recipe. Most of a style's character is in what it leaves out.
 6. For a drawing or generative piece, re-draw the subject the way that style would see it. Do not lay a texture over the old picture.
 7. For an interface, style the surfaces, borders, buttons and type. Keep controls recognisable and hit areas the same size.
 8. Put the style in one place (a theme block, a `filter` object, a single stylesheet section) so the next filter can replace it cleanly. If a filter is already applied, remove it before applying the new one.
 9. Finish with one line: which filter, and the two or three changes that carry it.
+
+## Rules that keep a filtered project good
+
+These came from testing filters on real bits. They matter more than any single recipe.
+
+- Keep what colours meant. If two things were different colours for a reason (a sun and a flower, a winner and the rest, an error), they must still read as different. When the style has few inks, tell them apart with tone, pattern, outline or size.
+- Keep text on calm ground. Never run grain, stripes, dither or hatching behind words or numbers. Give a label a plain patch of the paper colour, or move the texture beside it.
+- Show state in the style's own marks. Selected, pressed, focused, disabled and winning must stay obvious. If the recipe forbids fills or extra colours, use what it has: a heavier or double line, hatching, a full tone against a half tone, an inverted block.
+- Leave the valley's props behind. Cottages, sheep, a plane, a hero, hearts and a score belong to the card's painting. Bring over only what the project already has a use for.
+- Read sizes as proportions. "72 pixels square", "thirty lines" and "36 tiles" describe the card. Keep the coarseness, scaled to the project's own canvas.
+- Use type the device already has: a monospace, serif or system stack that suits the style, set in the filter's manner (case, spacing, weight). Fields stay at 16px or larger.
+- Make texture once. Build grain, dither or paper into an offscreen canvas or a CSS background and reuse it. Never recompute per-pixel noise on every animation frame.
+- Look at the result at phone size before finishing. Check every screen and state the project has, and fix anything that became harder to read or tap than before.
+
+If the person asks for a light touch ("a hint of riso"), change palette and type only and leave shapes and layout marks alone. By default apply the filter fully.
 
 Each filter below was first written as a painting of one scene, a sun in the notch of a valley. Read "Recipe" as the method and carry the method over to the project's own subject. Ignore the valley unless the project has one.
 
