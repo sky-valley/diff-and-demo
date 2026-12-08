@@ -686,6 +686,11 @@
       new ResizeObserver(resize).observe(canvas);
     })();
 
+    // The prompt deck as a category, so its cards turn up in search and Surprise me
+    CATEGORIES.unshift(["Prompt cards", DECK.map(([front, , , , , backs]) =>
+      front.replace(/\.$/, "") + ": " + backs.map((b) => "or " + b[0].toLowerCase() + b.slice(1).replace(/\.$/, "")).join(", ")
+    ), "From the deck"]);
+
     // Categories + ideas
     const toc = document.getElementById("toc");
     const list = document.getElementById("list");
