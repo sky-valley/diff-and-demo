@@ -41,12 +41,14 @@
     .filter .top { display: flex; align-items: baseline; gap: 10px; }
     .filter .num { font: 400 12px/1 "DM Mono", monospace; color: var(--muted); }
     .filter h2 { font-family: "Geom", sans-serif; font-weight: 400; font-size: 1.35rem; letter-spacing: -0.02em; margin: 0; }
-    .slug {
-      align-self: flex-start; font-size: 0.9rem; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
-      background: transparent; color: var(--ink); cursor: pointer; min-height: 32px;
+    .filter h2 .slug {
+      font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0;
+      cursor: copy; text-align: left; border-radius: 4px;
+      text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 5px;
+      transition: text-decoration-color 0.2s;
     }
-    .slug:hover { border-color: var(--ink); }
-    .slug.copied { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .filter h2 .slug:hover, .filter h2 .slug:focus-visible { text-decoration-color: var(--accent); outline: none; }
+    .filter h2 .slug.copied { color: var(--accent); }
     .after { font-size: 0.85rem; color: var(--muted); margin: 0; }
     .recipe { margin: 0; line-height: 1.5; font-size: 0.95rem; }
     .avoid { margin: auto 0 0; font-size: 0.85rem; color: var(--muted); }
@@ -74,7 +76,7 @@
 
   <section class="use">
     <a class="btn primary" href="skills/filter-deck/SKILL.md" download="SKILL.md">Download SKILL.md</a>
-    <p>Add it as a skill in Claude Code (<code>~/.claude/skills/filter-deck/SKILL.md</code>), or paste it into your agent's instructions. Then type a shortcut like <code>/riso</code>, a card number, or <code>/filter surprise</code>. Click any shortcut below to copy it.</p>
+    <p>Add it as a skill in Claude Code (<code>~/.claude/skills/filter-deck/SKILL.md</code>), or paste it into your agent's instructions. Then type a shortcut like <code>/riso</code>, a card number, or <code>/filter surprise</code>. Click any filter's name to copy it.</p>
   </section>
 
   <div class="toolbar">
@@ -115,11 +117,10 @@
     const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const grid = document.getElementById("grid");
     grid.innerHTML = FILTERS.map(([n, name, slug, after, id, recipe, avoid]) => `
-      <article class="filter" id="${esc(slug)}">
+      <article class="filter" id="${esc(slug)}" data-name="${esc(name)}">
         <div class="art" data-id="${esc(id)}" role="img" aria-label="The Sky Valley scene painted as ${esc(name)}"></div>
         <div class="body">
-          <div class="top"><span class="num">${String(n).padStart(2, "0")}</span><h2>${esc(name)}</h2></div>
-          <button class="slug" type="button" data-slug="/${esc(slug)}" aria-label="Copy shortcut /${esc(slug)}">/${esc(slug)}</button>
+          <div class="top"><span class="num">${String(n).padStart(2, "0")}</span><h2><button class="slug" type="button" data-slug="/${esc(slug)}" title="Click to copy" aria-label="${esc(name)}: copy shortcut /${esc(slug)}">/${esc(slug)}</button></h2></div>
           ${after ? `<p class="after">After ${esc(after)}</p>` : ""}
           <p class="recipe">${esc(recipe)}</p>
           ${avoid ? `<p class="avoid"><b>Avoid</b> ${esc(avoid)}</p>` : ""}
@@ -155,7 +156,7 @@
     search.addEventListener("input", () => {
       const q = search.value.trim().toLowerCase();
       let shown = 0;
-      cards.forEach((el) => { const hit = !q || el.textContent.toLowerCase().includes(q); el.hidden = !hit; shown += hit; });
+      cards.forEach((el) => { const hit = !q || (el.textContent + " " + el.dataset.name).toLowerCase().includes(q); el.hidden = !hit; shown += hit; });
       empty.style.display = shown ? "none" : "block";
     });
 
