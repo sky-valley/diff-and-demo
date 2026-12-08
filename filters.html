@@ -52,8 +52,6 @@
     .filter h2 .slug.copied { color: var(--accent); }
     .after { font-size: 0.85rem; color: var(--muted); margin: 0; }
     .recipe { margin: 0; line-height: 1.5; font-size: 0.95rem; }
-    .avoid { margin: auto 0 0; font-size: 0.85rem; color: var(--muted); }
-    .avoid b { font-weight: 600; color: var(--ink); }
     .empty { display: none; max-width: 1280px; margin: 0 auto; padding: 0 24px 48px; color: var(--muted); }
     @media (max-width: 600px) { .use, .toolbar, .grid { padding-left: 16px; padding-right: 16px; } }
     @media (prefers-reduced-motion: reduce) { .filter { transition: none; } }
@@ -124,7 +122,6 @@
           <div class="top"><span class="num">${String(n).padStart(2, "0")}</span><h2><button class="slug" type="button" data-slug="/${esc(slug)}" title="Click to copy" aria-label="${esc(name)}: copy shortcut /${esc(slug)}">/${esc(slug)}</button></h2></div>
           ${after ? `<p class="after">After ${esc(after)}</p>` : ""}
           <p class="recipe">${esc(recipe)}</p>
-          ${avoid ? `<p class="avoid"><b>Avoid</b> ${esc(avoid)}</p>` : ""}
         </div>
       </article>`).join("");
     const cards = [...grid.children];
