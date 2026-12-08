@@ -6,6 +6,7 @@
   <title>Diff &amp; Demo — Ideas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300&amp;family=Fraunces:ital,wght@1,300&amp;family=Space+Mono:wght@400&amp;family=Instrument+Serif:wght@400&amp;family=Syne:wght@400&amp;family=DM+Serif+Display:wght@400&amp;family=Playfair+Display:ital,wght@1,400&amp;family=Major+Mono+Display:wght@400&amp;family=Overpass:wght@300&amp;family=Cormorant+Garamond:ital,wght@1,400&amp;family=Archivo+Narrow:wght@400&amp;family=IM+Fell+English:wght@400&amp;family=Newsreader:ital,wght@1,300&amp;family=Manrope:wght@300&amp;family=Bodoni+Moda:wght@400&amp;family=Fredoka:wght@400&amp;family=EB+Garamond:ital,wght@1,400&amp;family=Young+Serif:wght@400&amp;family=Unbounded:wght@300&amp;family=Sora:wght@300&amp;family=Big+Shoulders+Display:wght@400&amp;family=Caveat:wght@400&amp;family=Lora:ital,wght@1,400&amp;family=Geom:wght@300&amp;family=Rubik:wght@300&amp;family=Bungee:wght@400&amp;family=Libre+Baskerville:ital,wght@1,400&amp;family=Chivo+Mono:wght@300&amp;family=Dela+Gothic+One:wght@400&amp;family=Figtree:wght@300&amp;family=Gloock:wght@400&amp;family=Spectral:ital,wght@1,300&amp;family=DM+Mono:wght@400&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <style>
     /* "Stuck?" prompt cards */
@@ -30,6 +31,52 @@
       font-style: normal;
       color: var(--accent);
     }
+
+
+    /* Draw a card: the printed prompt deck, on screen */
+    .deck {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 24px 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .deck > div:first-child h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; margin: 0 0 6px; }
+    .deck h2 span { color: var(--accent); }
+    .deck .lede { color: var(--muted); margin: 0 0 20px; max-width: 46ch; line-height: 1.5; }
+    .deck .note { color: var(--muted); font-size: 0.9rem; margin: 16px 0 0; }
+    .deck-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .deck-actions button {
+      font: inherit; font-weight: 600; padding: 12px 20px; min-height: 44px; border-radius: 999px; cursor: pointer;
+      border: 2px solid var(--ink); background: transparent; color: var(--ink);
+    }
+    .deck-actions button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .deck-actions button:active { transform: scale(0.97); }
+    .pile { position: relative; width: min(100%, 560px); aspect-ratio: 105 / 74; justify-self: center; perspective: 1600px; touch-action: pan-y; }
+    .pile .under { position: absolute; inset: 0; background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+    .pile .under:nth-child(1) { transform: rotate(-3.5deg) translate(-8px, 8px); }
+    .pile .under:nth-child(2) { transform: rotate(2.5deg) translate(10px, 6px); }
+    .pcard { position: absolute; inset: 0; transform-style: preserve-3d; cursor: pointer; border: 0; padding: 0; background: none; font: inherit;
+      transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .45s; }
+    .pcard:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: 12px; }
+    .pcard.flipped { transform: rotateY(180deg); }
+    .pcard.gone { transform: translateX(115%) rotate(12deg); opacity: 0; }
+    .pcard.enter { transform: translateY(14px) scale(.97); opacity: 0; transition: none; }
+    .pcard .face { position: absolute; inset: 0; background: #fff; color: #000; border-radius: 12px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 26px 44px -22px rgba(0,0,0,.4); container-type: inline-size;
+      display: flex; align-items: center; justify-content: center; padding: 9%; text-align: center; }
+    .pcard .face p { margin: 0; max-width: 82%; line-height: 1.12; text-wrap: balance; }
+    .pcard .back { transform: rotateY(180deg); flex-direction: column; align-items: flex-start; justify-content: flex-start; text-align: left; padding: 9.5% 10.5%; }
+    .pcard .back .l { font: 400 max(11px, 2.4cqw)/1 "DM Mono", monospace; letter-spacing: .06em; margin-bottom: 4.5cqw; }
+    .pcard .back ul { margin: 0; padding: 0; list-style: none; font: 300 max(13px, 3.6cqw)/1.3 "Geom", sans-serif; letter-spacing: -.015em; }
+    .pcard .back li { margin-bottom: 2cqw; }
+    .pcard .back .f { margin-top: auto; display: flex; align-items: center; gap: 2cqw; font: 300 max(11px, 2.7cqw)/1 "Geom", sans-serif; }
+    .pcard .mk { width: 4.8cqw; height: 4.8cqw; flex: none; }
+    .pile-hint { text-align: center; color: var(--muted); font-size: 0.85rem; margin: 18px 0 0; }
+    @media (max-width: 820px) { .deck { grid-template-columns: 1fr; gap: 28px; } }
+    @media (prefers-reduced-motion: reduce) { .pcard { transition: none; } }
 
     /* Toolbar: search + surprise */
     .toolbar {
@@ -306,6 +353,23 @@
 
   <div class="stuck" id="stuck"></div>
 
+
+  <section class="deck" id="draw-a-card" aria-labelledby="deck-title">
+    <div>
+      <h2 id="deck-title">Draw <span>a card</span></h2>
+      <p class="lede">32 small things to make, one per card. Draw one, turn it over for more, and start with whichever makes you grin.</p>
+      <div class="deck-actions">
+        <button type="button" class="primary" id="deck-draw">Draw another</button>
+        <button type="button" id="deck-flip">Turn it over</button>
+      </div>
+      <p class="note">These are the same cards you'll find on the tables at the meetup.</p>
+    </div>
+    <div>
+      <div class="pile" id="pile"><div class="under"></div><div class="under"></div></div>
+      <p class="pile-hint">Tap the card to turn it over. Swipe it away for the next one.</p>
+    </div>
+  </section>
+
   <section class="formats" aria-labelledby="formats-title">
     <h2 id="formats-title">Formats <span>to steal</span></h2>
     <p>One person sets it up, everyone else joins in. Each one starts with something small to answer, and the replies are the post.</p>
@@ -529,6 +593,52 @@
       .map(([thing, action]) => `<div class="prompt">Take ${esc(thing)} and <em>${esc(action)}</em></div>`)
       .join("");
 
+
+    // Draw a card: the printed prompt deck. [front, font, weight, size in pt as printed, italic, backs]
+    const DECK = [["A clock with no numbers.", "Jost", 300, 21, 0, ["A clock whose hands are two people walking.", "An hourglass you flip by turning your phone over."]], ["A garden that grows one flower each time someone opens it.", "Fraunces", 300, 21, 1, ["A hedge maze that grows one turn a day.", "Moss that spreads wherever you tap."]], ["A pattern made from your name.", "Space Mono", 400, 17, 0, ["Your name, written by ants.", "A barcode for each person at the table."]], ["A sky that follows the real time of day.", "Instrument Serif", 400, 24, 0, ["The sky over your mum's house, right now.", "Weather for a city that doesn't exist."]], ["A tiny instrument with three notes.", "Syne", 400, 21, 0, ["A piano where every key is a bird.", "One drum loop and twelve buttons to ruin it."]], ["A creature that follows your finger, a little late.", "DM Serif Display", 400, 22, 0, ["A moth that flies to the brightest thing on screen.", "A cat that sits on whatever you're reading."]], ["A snow globe you shake by dragging.", "Playfair Display", 400, 21, 1, ["Fireflies in a jar that wake when shaken.", "A sandcastle the tide takes back."]], ["A countdown to something you're looking forward to.", "Major Mono Display", 400, 15, 0, ["A paper chain that loses one link each night."]], ["A map of a walk you take every day.", "Overpass", 300, 21, 0, ["The walk to your first school, drawn from memory.", "A tiny town where every house is someone you know."]], ["A night sky with a star for everyone you love.", "Cormorant Garamond", 400, 24, 1, ["A lighthouse blinking your name in Morse."]], ["A weather report for how you feel today.", "Archivo Narrow", 400, 22, 0, ["A forecast for your kitchen.", "A storm small enough for a mug."]], ["A recipe that cooks itself on screen.", "IM Fell English", 400, 22, 0, ["Colours mixed by tilting the glass.", "Toast that browns while you watch."]], ["A door. Something different is behind it every time.", "Newsreader", 300, 22, 1, ["A drawer of odd buttons.", "A cupboard that is always slightly too full."]], ["The colours of a room you love, slowly moving.", "Manrope", 300, 20, 0, ["Your street at 4 pm in December."]], ["A window onto a street you miss.", "Bodoni Moda", 400, 21, 0, ["A bus stop where the bus never comes.", "A café window at closing time."]], ["A pet rock that knows how often you visit.", "Fredoka", 400, 21, 0, ["A snail that crosses the screen once a day.", "A goldfish with a three-second memory."]], ["A poem whose words drift apart when you touch it.", "EB Garamond", 400, 22, 1, ["A sentence that shuffles until it rhymes.", "Fridge magnet poetry."]], ["Wrapping paper for one particular person.", "Young Serif", 400, 20, 0, ["Ribbon you tie by dragging.", "A repeat pattern made from a friend's handwriting."]], ["A sunset that lasts exactly one minute.", "Unbounded", 300, 17, 0, ["Dawn, but only when you open it.", "A whole summer day in ten seconds."]], ["A ball that bounces in time to a song you love.", "Sora", 300, 20, 0, ["Jelly that wobbles when tapped.", "A pinball table with one flipper."]], ["A fish tank for a friend who can't keep pets.", "Big Shoulders Display", 400, 26, 0, ["An ant farm you dig tunnels in.", "A pond where frogs jump when you clap."]], ["A thank-you note that writes itself one letter at a time.", "Caveat", 400, 28, 0, ["A birthday card that sings badly.", "A note you can only read once."]], ["A choir where every tap adds a voice.", "Lora", 400, 21, 1, ["A stadium wave you start with a swipe.", "A dog that barks along, slightly late."]], ["A self-portrait in ten shapes.", "Geom", 300, 21, 0, ["A face made from the letters of your name.", "Yourself as a landscape."]], ["A pet that lives in the corner of someone's screen.", "Rubik", 300, 21, 0, ["A ghost living in a browser tab.", "A pigeon sitting on top of the page."]], ["A button that sends a tiny parade across the screen.", "Bungee", 400, 17, 0, ["A marching band of vegetables.", "A conga line that grows with each visitor."]], ["A love letter that only makes sense upside down.", "Libre Baskerville", 400, 19, 1, ["Invisible ink you reveal by rubbing.", "A crossword where every answer is one person."]], ["A game you can only win by doing nothing.", "Chivo Mono", 300, 18, 0, ["A race the slowest one wins.", "A screensaver you have to earn."]], ["A fireworks show for one person's birthday.", "Dela Gothic One", 400, 18, 0, ["Birthday candles you blow out by tapping."]], ["A painting that changes when two people touch it at once.", "Figtree", 300, 21, 0, ["A seesaw for two fingers.", "A drawing only two hands can finish."]], ["A vending machine that sells feelings.", "Gloock", 400, 22, 0, ["A claw machine that never quite grabs.", "A ticket machine for days off."]], ["An alarm clock that wakes you with compliments.", "Spectral", 300, 22, 1, ["A to-do list that cheers every tick."]]];
+    const MARK = '<svg class="mk" aria-hidden="true" viewBox="0 0 100 100"><rect width="100" height="100" rx="25" fill="#f1b83e"/><path d="M47 22h12a28 28 0 0 1 0 56H47a7 7 0 0 1-7-7V29a7 7 0 0 1 7-7z" fill="#151515"/><path d="M24 47c-5-3.4-8-6.4-8-9.6a4.3 4.3 0 0 1 8-2.2 4.3 4.3 0 0 1 8 2.2c0 3.200-3 6.200-8 9.600z" fill="#151515"/><ellipse cx="24" cy="62" rx="7.500" ry="5.600" fill="#151515"/></svg>';
+    (() => {
+      const pile = document.getElementById("pile");
+      let bag = [], current = null;
+      const next = () => { if (!bag.length) bag = DECK.map((_, i) => i).sort(() => Math.random() - 0.5); return bag.pop(); };
+      const make = (i) => {
+        const [front, font, weight, size, italic, backs] = DECK[i];
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pcard enter";
+        b.setAttribute("aria-label", front + " Press to turn over.");
+        b.innerHTML = `<div class="face"><p></p></div><div class="face back"><div class="l">Or try</div><ul>${backs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><div class="f">${MARK}<span>getdiffer.com</span></div></div>`;
+        const p = b.querySelector("p");
+        p.textContent = front;
+        Object.assign(p.style, { fontFamily: `"${font}", serif`, fontWeight: weight, fontStyle: italic ? "italic" : "normal",
+          fontSize: (size * 0.319).toFixed(2) + "cqw", letterSpacing: font === "Geom" ? "-0.025em" : "normal" });
+        return b;
+      };
+      const flip = () => current && current.classList.toggle("flipped");
+      const draw = () => {
+        const old = current;
+        if (old) { old.classList.remove("flipped"); old.classList.add("gone"); setTimeout(() => old.remove(), 600); }
+        current = make(next());
+        pile.appendChild(current);
+        requestAnimationFrame(() => requestAnimationFrame(() => current.classList.remove("enter")));
+      };
+      let x0 = null;
+      pile.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+      pile.addEventListener("pointerup", (e) => {
+        if (x0 === null) return;
+        const dx = e.clientX - x0; x0 = null;
+        if (Math.abs(dx) > 60) draw(); else flip();
+      });
+      pile.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
+        if (e.key === "ArrowRight") draw();
+      });
+      document.getElementById("deck-draw").addEventListener("click", draw);
+      document.getElementById("deck-flip").addEventListener("click", flip);
+      window.drawCard = draw;
+      draw();
+    })();
+
     // Formats: album cover image
     const ALBUM_COVER = "images/album-cover.jpg";
     document.getElementById("album-cover").style.backgroundImage = `url("${ALBUM_COVER}")`;
@@ -649,6 +759,11 @@
 
     // Surprise me: clear the search, jump to a random idea and highlight it
     document.getElementById("surprise").addEventListener("click", () => {
+      if (Math.random() < 0.25) {
+        window.drawCard();
+        document.getElementById("draw-a-card").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
       if (search.value) { search.value = ""; render(); }
       const all = sections.flatMap((s) => s.ideas);
       const pick = all[Math.floor(Math.random() * all.length)];
