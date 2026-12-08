@@ -194,6 +194,7 @@
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
       gap: 20px;
     }
+    .format[hidden] { display: none; }
     .format {
       background: var(--card);
       border: 2px solid var(--ink);
@@ -420,7 +421,8 @@
         </div>
       </article>
 
-      <article class="format">
+      <!-- Hidden for now; remove "hidden" to bring it back -->
+      <article class="format" hidden>
         <div class="visual reel" aria-hidden="true">
           <div class="clip original">
             <div class="play"></div>
