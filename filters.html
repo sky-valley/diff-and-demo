@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diff &amp; Demo — Filters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&family=Space+Grotesk:wght@400;600;700&family=DM+Mono:wght@400;500&family=Archivo:wght@800&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .use {
+      max-width: 1280px; margin: 0 auto; padding: 0 24px 32px;
+      display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center;
+    }
+    .use p { margin: 0; color: var(--muted); max-width: 62ch; line-height: 1.5; flex: 1 1 320px; }
+    .use code, .slug { font-family: "DM Mono", monospace; }
+    .btn {
+      font: inherit; font-weight: 600; padding: 12px 20px; min-height: 44px; border-radius: 999px; cursor: pointer;
+      border: 2px solid var(--ink); background: transparent; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .btn:active { transform: scale(0.97); }
+    .toolbar { max-width: 1280px; margin: 0 auto; padding: 0 24px 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .toolbar input {
+      flex: 1 1 260px; font: inherit; font-size: 16px; padding: 12px 16px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    }
+    .grid {
+      max-width: 1280px; margin: 0 auto; padding: 0 24px 96px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px;
+    }
+    .filter {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column; scroll-margin-top: 90px; transition: box-shadow .3s, transform .3s;
+    }
+    .filter[hidden] { display: none; }
+    .filter.picked { box-shadow: 0 0 0 3px var(--accent); transform: translateY(-2px); }
+    .art { display: block; width: 100%; aspect-ratio: 1; background: var(--line); }
+    .art canvas { display: block; width: 100%; height: 100%; }
+    .filter .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .filter .top { display: flex; align-items: baseline; gap: 10px; }
+    .filter .num { font: 400 12px/1 "DM Mono", monospace; color: var(--muted); }
+    .filter h2 { font-family: "Geom", sans-serif; font-weight: 400; font-size: 1.35rem; letter-spacing: -0.02em; margin: 0; }
+    .slug {
+      align-self: flex-start; font-size: 0.9rem; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+      background: transparent; color: var(--ink); cursor: pointer; min-height: 32px;
+    }
+    .slug:hover { border-color: var(--ink); }
+    .slug.copied { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .after { font-size: 0.85rem; color: var(--muted); margin: 0; }
+    .recipe { margin: 0; line-height: 1.5; font-size: 0.95rem; }
+    .avoid { margin: auto 0 0; font-size: 0.85rem; color: var(--muted); }
+    .avoid b { font-weight: 600; color: var(--ink); }
+    .empty { display: none; max-width: 1280px; margin: 0 auto; padding: 0 24px 48px; color: var(--muted); }
+    @media (max-width: 600px) { .use, .toolbar, .grid { padding-left: 16px; padding-right: 16px; } }
+    @media (prefers-reduced-motion: reduce) { .filter { transition: none; } }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="inner">
+      <a class="brand" href="index.html">Diff <span>&amp;</span> Demo</a>
+      <a class="link" href="index.html">Inspiration</a>
+      <a class="link" href="ideas.html">Ideas</a>
+      <!-- Memes hidden for now: <a class="link" href="memes.html">Memes</a> -->
+      <a class="link" href="filters.html" aria-current="page">Filters</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Same bit,<br /><span>new look</span></h1>
+    <p>72 looks from the Filter Deck. If your bit looks plain, type a filter's shortcut and your agent restyles it without changing how it works.</p>
+  </header>
+
+  <section class="use">
+    <a class="btn primary" href="skills/filter-deck/SKILL.md" download="SKILL.md">Download SKILL.md</a>
+    <p>Add it as a skill in Claude Code (<code>~/.claude/skills/filter-deck/SKILL.md</code>), or paste it into your agent's instructions. Then type a shortcut like <code>/riso</code>, a card number, or <code>/filter surprise</code>. Click any shortcut below to copy it.</p>
+  </section>
+
+  <div class="toolbar">
+    <input id="search" type="search" autocomplete="off" placeholder="Search filters… (paper, film, game)" aria-label="Search filters" />
+    <button class="btn primary" id="surprise" type="button">🎲 Surprise me</button>
+  </div>
+
+  <main class="grid" id="grid"></main>
+  <p class="empty" id="empty">No filter matches. Try another word, or hit Surprise me.</p>
+
+  <script src="filters-deck/filters.js"></script>
+  <script src="filters-deck/lenses.js"></script>
+  <script src="filters-deck/more.js"></script>
+  <script src="filters-deck/craft.js"></script>
+  <script src="filters-deck/art.js"></script>
+  <script src="filters-deck/polish1.js"></script>
+  <script src="filters-deck/polish2.js"></script>
+  <script src="filters-deck/polish3.js"></script>
+  <script src="filters-deck/polish4.js"></script>
+  <script src="filters-deck/polish5.js"></script>
+  <script src="filters-deck/polish6.js"></script>
+  <script src="filters-deck/polish7.js"></script>
+  <script src="filters-deck/polish8.js"></script>
+  <script src="filters-deck/polish9.js"></script>
+  <script src="filters-deck/polish10.js"></script>
+  <script src="filters-deck/polish11.js"></script>
+  <script src="filters-deck/polish12.js"></script>
+  <script src="filters-deck/polish13.js"></script>
+  <script src="filters-deck/polish14.js"></script>
+  <script src="filters-deck/polish15.js"></script>
+  <script src="filters-deck/polish16.js"></script>
+  <script src="filters-deck/polish17.js"></script>
+  <script src="filters-deck/polish18.js"></script>
+  <script src="filters-deck/polish19.js"></script>
+  <script>
+    // [number, name, slug, after, painter id, recipe, avoid], built from skills/filter-deck/SKILL.md
+    const FILTERS = [[1, "Riso", "riso", "", "place", "Print it in two riso inks, fluoro pink and blue. Let them overprint where they meet, nudge each layer a pixel or two off-register, build tone from coarse grain, and leave the paper as the only white.", "smooth gradients, pure white, drop shadows"], [2, "Screen Print", "screen-print", "", "screen", "Pull it as a two-screen print: big flat blocks of muted terracotta and slate, a little off-register so the paper peeks through, and one warm accent for the light.", "neon, gradients, all-over texture"], [3, "Overprint", "overprint", "", "overprint", "Print it in three riso inks, navy, coral and lilac, and plan where they overlap so the mixes make new colours. Shift one layer slightly off-register.", "a fourth ink, black, neon"], [4, "Woodcut", "woodcut", "", "woodcut", "Carve it: one dark ink on warm paper, with tone made only from the thickness of parallel cut lines that follow the form. Leave the gouge marks rough.", "grey, computer hatching, a second ink"], [5, "Linocut", "linocut", "", "lino", "Cut it as a reduction linocut: print the lightest colour first, carve, print the next, carve again. Three flat colours, and leave the gouge marks showing in every layer.", "gradients, outlines, more than three inks"], [6, "Cut Paper", "cut-paper", "", "cutpaper", "Make it from cut paper: flat coloured pieces with slightly uneven scissor edges, layered but lying flat. Let the paper grain show, and keep every shape simple enough to cut.", "cast shadows, gradients, fine detail"], [7, "Collage", "collage", "paper collage, 1910s–", "collage", "Tear the sky, sun and hills from different printed papers and glue them down slightly crooked, so a white torn edge shows round each piece.", "clean cuts, one paper for everything, perfect alignment"], [8, "Blind Emboss", "blind-emboss", "", "emboss", "Use no ink at all. Press the shapes into the paper so only the raised edges and their soft shadows draw the picture.", "any colour, outlines drawn on, deep shadows"], [9, "Machine Sketch", "machine-sketch", "", "sketch", "Redraw it as a quick hand sketch: a dark ink line that wobbles a little, a pale clay wash, clay-orange diagonal hatching, and cross-hatching only for the darkest parts. Dotted paper behind.", "perfect geometry, gradients, a second hatch colour"], [10, "Pencil Bloom", "pencil-bloom", "", "pencil", "Start on a dark brown ground and draw the light in with coloured pencil: short strokes of coral, marigold and sage, packed tightest where it is brightest. Let the dark show between strokes.", "black, smooth fills, outlines"], [11, "Pencil Doodle", "pencil-doodle", "", "doodle", "Doodle it in coloured pencil on light paper: loose outlines drawn twice, a quick scribble fill in only one or two shapes, and plenty of paper left bare.", "shading everything, black outlines, rulers"], [12, "Charcoal", "charcoal", "", "charcoal", "Draw it in charcoal on toothy paper: block the hills in with the side of the stick, smudge dark cloud into the sky, and leave the sun as a clean disc of bare paper inside the cloud. One hard line along each ridge.", "rays, clean edges, colour"], [13, "Soft Pastel", "soft-pastel", "", "pastel", "Draw it in soft pastel on toned paper. Use the side of the stick in short strokes, let the paper tooth break up every colour, and keep the brightest light for last.", "blending to smooth, white paper, outlines"], [14, "Gouache", "gouache", "", "gouache", "Paint it in gouache: opaque, matte, flat shapes, each laid in one coat with a dry-brush edge and visible strokes. Paint light on top of dark.", "transparent washes, gloss, outlines"], [15, "Painted Wash", "painted-wash", "", "wash", "Paint it in real watercolour: drop a wet sky in around the sun and leave the sun as bare paper. Let one patch dry back into a bloom, let the hill pigment granulate, and keep the hard edge where each wash dried.", "white paint, outlines, flat fills"], [16, "Ink Wash", "ink-wash", "", "inkwash", "Paint it in one ink at three strengths: pale for far away, dark for near. Leave most of the paper empty and add one small red seal.", "outlines, colour washes, filling the frame"], [17, "Silhouette", "silhouette", "", "silhouette", "Cut it from one sheet of black paper and lay it on cream. Only edges carry the picture: no tone, no colour, just shapes and the gaps between them.", "grey, a second colour, inner detail"], [18, "Pigment Wall", "pigment-wall", "", "pigment", "Use only pigments with a history: ultramarine, terre verte, vermilion and ochre on chalky plaster. Flat, matte fields with hand-brushed edges and a little speckle in the wall.", "neon, gloss, perfect digital fills"], [19, "Warm Film", "warm-film", "", "film", "Develop it like warm film: lifted blacks, a soft amber cast, red halation around the brightest light, a gentle vignette and fine grain. It should feel like an afternoon, not an effect.", "teal and orange, heavy blur, fake scratches"], [20, "Light Leak", "light-leak", "", "leak", "Shoot it on a camera that leaks. A soft amber glow comes in from one edge and washes out that corner, lifting the colours where it lands. Keep the rest of the frame calm.", "lens flare, rainbows, a glow in the centre"], [21, "Darkroom", "darkroom", "", "darkroom", "Print it like a photobooth strip from a real darkroom: warm black and white, deep but soft blacks, fine even grain, and a cream paper border with rounded corners.", "cold grey, heavy vignette, fake scratches"], [22, "Cyanotype", "cyanotype", "", "cyano", "Print it with sunlight in Prussian blue. One colour from deep blue to paper white, a hand-brushed edge where the coating stops, and a few stray brush marks.", "a second colour, clean edges, gradients added on top"], [23, "Albumen", "albumen", "landscape photography, 1860s", "albumen", "Make it an 1860s albumen print: the sky blown out to blank cream, each ridge paler with distance, deep warm browns in front, a little foxing, a tiny figure for scale.", "a mount or border, clouds, cool tones"], [24, "Polaroid", "polaroid", "instant film, 1970s", "polaroid", "Make it an instant photo: a soft, slightly faded picture inside a white frame with a thick bottom edge, tilted a little on a table.", "sharp detail, saturated colour, straight placement"], [25, "Stitched", "stitched", "", "stitched", "Embroider it onto linen, edge to edge, and hide small things in it: a satin sun with back-stitched rays, a cottage with smoke, sheep in french knots, a fence, a running-stitch path, fly-stitch birds, lazy-daisy flowers, the needle left in.", "a hoop or frame, smooth fills, printed texture"], [26, "Cross-stitch", "cross-stitch", "", "crossstitch", "Stitch it on aida cloth: one X per square, a single thread colour per square, and the bare cloth left showing where it is lightest.", "half stitches, shading, more than six threads"], [27, "Patchwork", "patchwork", "", "quilt", "Piece it as a quilt: half-square triangles, each cut from a fabric close to the colour underneath, a few with small prints, and a running quilting stitch over the seams.", "curves, gradients, busy prints"], [28, "Mosaic", "mosaic", "", "tesserae", "Set it in hand-cut tiles: small, slightly uneven squares in offset rows, a warm grout line between each, and two or three close shades per colour so the surface shimmers.", "perfect pixels, a black grout, gloss"], [29, "Stained Glass", "stained-glass", "copper-foil glass panels", "glass", "Make it a copper-foil panel hanging in a window: hammered clear glass with the garden blurred behind, the far hills in long feather-cut blues, leaf-cut greens in front, an amber sun ringed with red glass nuggets, and a bevelled clear border.", "black leading, pictures painted on the glass, flat colour"], [30, "Blue and White Tile", "blue-and-white-tile", "Talavera and azulejo tiles, Puebla and Lisbon", "delft", "Lay it as a wall of 36 hand-painted tiles in one cobalt on cream. Sky tiles are blue on cream, hill tiles are cream on blue, and the tiles along the ridge are split corner to corner so the seams draw the V. Paint the sun as one rosette shared by four tiles in the notch. Build every motif from the same petal shape.", "a second colour, perspective, a drawn landscape, grout thicker than a hair"], [31, "Ukiyo-e", "ukiyo-e", "Hokusai and Hiroshige, 1830s to 1850s", "ukiyoe", "Print it as a Japanese woodblock: a key line in dark ink, flat colours from separate blocks, and a bokashi sky that fades from deep blue at the top edge. Add a small red cartouche.", "shading, gradients except the bokashi, black fills"], [32, "Turner Haze", "turner-haze", "Turner, Norham Castle, Sunrise, c. 1845", "turner", "Paint almost nothing: thin washes of lemon, pale blue and ochre on a cream ground, the hills only a blue stain, the sun a paler patch with light falling down the notch. No edges anywhere, and one small dark animal for scale.", "outlines, detail, saturated colour"], [33, "Impression", "impression", "Monet, Valley of the Creuse, Sunset, 1889", "impression", "Paint the light after Monet's Creuse valley at sunset: a sky running violet to rose to gold, a small pale sun low in the notch, dark hills flecked with blue, crimson, green and orange. Use short comma strokes of broken colour and no black.", "outlines, smooth blending, black"], [34, "Pattern Repeat", "pattern-repeat", "William Morris, 1880s", "morris", "Make it a block-printed wallpaper after Morris, built from one motif: two leafy branches open into a V with a marigold sun in the notch and a bud on a stem below. Mirror it down its middle, then repeat it on a strict grid in a half drop on indigo, with faint sprigs in the gaps.", "gradients, empty ground, a visible grid"], [35, "Impasto", "impasto", "Van Gogh, The Starry Night, 1889", "impasto", "Lay it on thick after Van Gogh: a sky that turns in whirlpools, dashes laid end to end along its currents, the sun ringed in yellow, blue hills with a village in the notch, wheat in front, one dark cypress. Every dash keeps a shadow and a lit edge.", "blending, thin paint, straight horizons"], [36, "Fauve", "fauve", "Derain, Mountains at Collioure, 1905", "fauve", "Paint it in wide flat strokes of pure colour with bare canvas between them: a turquoise and yellow sky, a red sun ringed in green, red and pink mountains, a green slope and a blue one, dark blue contours, trees with crimson trunks.", "blending, grey, natural colour"], [37, "Futurist Poetry", "futurist-poetry", "Marinetti, parole in libertà, 1915 to 1919", "futurist", "Set the valley as Futurist words in freedom: one black ink on pink paper and no sentences. Let one word fall down the left slope shrinking as it goes and its echo climb the right slope growing. Make the sun a fat black brushed hook with rays made of repeated letters, and scatter small words, wedges and dashes around it.", "straight lines of text, a second colour, anything drawn that could be a word"], [38, "Constructivist", "constructivist", "Lissitzky, 1919; Rodchenko, 1924", "construct", "Use three inks and only a ruler and compass. Make the land a black plane with a V cut in it, hang a red circle over the notch, and drive a wedge into it from the corner. Put every bar on one of two diagonals. No lettering.", "curves except the circle, gradients, more than three colours"], [39, "Art Deco", "art-deco", "travel posters, 1925 to 1939", "deco", "Make it strictly symmetrical, like a 1930s travel poster: a fan of rays, a sun of stepped rings, faceted peaks with one lit face and one dark, stacked bars for clouds, gold lines running to one point in the notch.", "texture, pastel, hand-drawn line"], [40, "Mid-century", "mid-century", "print design, 1950s", "midcentury", "Print it like a 1950s poster: mountains as flat overlapping triangles that mix where they cross, a sun in rings with a starburst round it, pines made of stacked triangles, three simple birds, and dry patches in the ink.", "gradients, outlines, realism"], [41, "Pop Repeat", "pop-repeat", "Warhol screen prints, 1960s", "pop", "Print the same view four times, two by two, in loud flat colours that change from panel to panel. Lay the colour blocks down slightly off, then print a black photo layer over the top, with gaps where the ink didn't take.", "shading, the same palette twice, subtle colour"], [42, "Psychedelic Poster", "psychedelic-poster", "Fillmore posters, San Francisco, 1966–", "psych", "Melt it into bands of hot colour that ripple out from the sun, with the hills as tighter bands bending the other way. Neighbouring colours should vibrate.", "calm areas, black outlines, straight lines"], [43, "Pulsar Lines", "pulsar-lines", "after Unknown Pleasures, 1979", "pulsar", "Draw the valley as thirty thin white lines stacked down a black square, each a little plot that is high at the sides and dips in the middle. Let neighbouring lines share their bumps so they never tangle. Bulge the back lines into a sun. Fill under every line with black.", "colour, fills, any shape that is not a line"], [44, "Prism", "prism", "after Dark Side of the Moon, 1973", "prism", "On black, draw the ridge as a glowing white line and the sun as a thin ring above it. From the notch, a six-colour spectrum spreads out toward you.", "scenery, gradients in the background, a visible beam"], [45, "Duotone Record", "duotone-record", "Blue Note sleeves, 1950s–60s", "duotone", "Make it a jazz sleeve: a grainy photograph of the valley printed in black and one blue, the sun blown out to white. Under it, a flat orange block with two thin rules and a small square.", "more than three inks, soft edges on the block, centred balance"], [46, "Made of Words", "made-of-words", "concrete poetry, 1950s–", "words", "Draw it with nothing but words. Fill the sky with rows of \"sky\", wind \"sun\" round in circles, and run \"valley\" along the contours of the hills, bolder as they come closer.", "shapes, lines, any letter that is not part of a word"], [47, "Typewriter", "typewriter-art", "typewriter art, 1890s–1970s", "typewriter", "Type the valley on a grid of monospace characters: full stops and commas for the bright sky, dense @ and # for the dark slopes, a blank space for the sun.", "drawn lines, colour, any character off the grid"], [48, "Blackout", "blackout", "Wordsworth, 1807", "blackout", "Set a real public-domain poem as a printed page. Black out the land with a rough marker, leave the sky as printed words, circle the sun in pencil, and let a few words survive in the dark.", "invented text, clean rectangles, grey marker"], [49, "Binary", "binary", "ASCII, 1963", "binary", "Write the valley in ones and zeros: the stream spells \"sky valley\" in ASCII over and over, and each digit takes the colour of the land it falls on, bolder in the hills and the sun.", "random digits, drawn shapes, a single colour"], [50, "Barcode", "barcode", "the UPC, 1974", "barcode", "Draw a real barcode on white. Cut each bar to the height of the land at that point so the bars dip into a V, make the guard bars a little longer, print the digits underneath, and set an orange sun in the gap.", "curves in the bars, colour on the bars, a label or box"], [51, "QR Mosaic", "qr-mosaic", "QR code, 1994", "qr", "Lay it out as a QR code: three finder squares in the corners, then square modules whose density and colour follow the scene, sparse in the sky and packed in the hills.", "shapes off the grid, round modules, gradients"], [52, "Dither Painting", "dither-painting", "", "ditherp", "Paint the light, not the objects. Map tone to four warm colours from rust to cream, with an ordered dither between them. Keep the pixels crisp and visible, like a painting made of grain.", "random noise, cold colours, smoothing"], [53, "Colorway", "colorway", "", "colorway", "Reduce it to a six-by-six grid of plain colour squares, each the colour of the view behind it: blues for the sky, two oranges for the sun, greens deepening toward the front.", "texture, labels, outlines"], [54, "Red Planet", "red-planet", "", "mars", "Move it to Mars: a dusty butterscotch sky, rust and oxide hills, a small pale sun with a blue halo, and scattered rocks on the plain.", "green, blue sky, sci-fi glow"], [55, "Glitch", "glitch", "datamosh, 2000s–", "glitch", "Paint the valley cleanly, then break it: tear rows sideways, split the red and blue channels, pixel-sort the sun down into the valley, smear a few compression blocks.", "random noise all over, unreadable scene, neon"], [56, "8-Bit", "8-bit", "home consoles, 1983 to 1990", "bit8", "Draw it as an 8-bit console screen, 72 pixels square. Use about a dozen flat colours and a one-pixel black outline round every shape. Step the hills like stairs, dot them with a lighter green, lay a brick floor along the bottom and stand a small hero on it. Put three hearts and a score across the top.", "gradients, anti-aliasing, more than a dozen colours, any character from a real game"], [57, "16-Bit", "16-bit", "home consoles, 1989 to 1995", "bit16", "Draw it as a 16-bit console backdrop, 180 pixels square. Band the sunset in eleven colours and dither the joins. Stack four mountain layers that darken toward the front, each shaded in two tones, and give the crests nearest the sun a one-pixel rim of light. Put black pines along the bottom.", "smooth gradients, blur, outlines, anything that moves at the same speed"], [58, "Handheld", "handheld", "pocket consoles, 1989", "handheld", "Draw it on a pocket console screen: 60 dots square, four greens and nothing else, with the gap between dots showing. Outline everything in the darkest green and make the in-between tones by checkering two greens. Finish with a dialogue box that names the place.", "a fifth shade, smooth curves, colour"], [59, "Vector Arcade", "vector-arcade", "vector arcade cabinets, 1979 to 1983", "vector", "Draw it on a vector monitor: a black tube and one glowing beam that can only draw straight lines. Make the valley a wire mesh that hides what is behind it, the sun two amber polygons joined by spokes, the stars single points. Add a score in seven-segment strokes and three spare ships.", "fills, pixels, more than two beam colours"], [60, "Low Poly", "low-poly", "32-bit consoles, 1994 to 1998", "lowpoly", "Build it as early 3D: a height field of about 500 triangles, each one flat colour chosen by its height and how it faces the light. Make the sun an octagon and the clouds six-sided. Render it small, crush it to 15-bit colour with an ordered dither and scale it up without smoothing.", "textures, smooth shading, round things"], [61, "Isometric", "isometric", "isometric strategy and city games, 1989 to 1999", "iso", "Build it from blocks on a 2:1 isometric grid, 14 by 14. Make each column taller the further it is from the river that runs down the diagonal, so the far corner becomes the notch and the sun sits behind it. Light the tops, shade the left faces a little and the right faces more. Colour by height: water, grass, forest, rock, snow.", "perspective, soft shadows, curves"], [62, "Roguelike", "roguelike", "terminal dungeon games, 1980", "rogue", "Draw it in a terminal, 30 characters by 25, sixteen colours on black. Every square is one character: ^ for mountain, & for tree, \" for grass, ~ for the river, o for the sun. Put an @ on the valley floor, a D somewhere worrying, and a status line along the bottom.", "any drawn shape, lowercase mountains, a mouse"], [63, "Bento", "bento", "bento-grid interfaces, 2020s", "bento", "Lay it out like a bento box: rounded tiles on one grid with even gaps. Give the view the biggest tile and let each small tile hold one thing about it, drawn rather than written: a temperature, the arc of the day, the palette, the ridge as bars, a progress ring. No words anywhere.", "labels, borders, more than one idea per tile"], [64, "Desktop Window", "desktop-window", "90s paint programs", "desktop", "Put it in a 1990s paint program: a bevelled grey window with a blue title bar, a tool palette, sixteen colours along the bottom, and the valley as chunky pixels half painted.", "smooth edges, modern flat UI, anti-aliasing"], [65, "Neon", "neon", "neon light, 1910s–", "neon", "Draw it the way a sign-maker would: the sun as one ring inside another, an even fan of straight rays, three chevrons for the valley. Every tube the same width, a tight glow, small clips, a plain dark wall.", "a brick wall, wobbly lines, heavy bloom"], [66, "Holo Sticker", "holo-sticker", "holographic stickers, 1980s–", "holo", "Make it a holographic sticker with rounded corners and a white edge. Use one smooth rainbow sweep at three different angles for the sky and the two hills, rings of the same rainbow for the sun, a few sparkles, one corner lifted.", "blotchy colour, dark tones, a hard shadow"], [67, "Thermal Paper", "thermal-paper", "thermal printers, 1970s–", "thermal", "Print the valley big on a strip of thermal paper: grainy greys, a pale band every few lines from the print head, a strip of barcode, a torn edge, the paper yellowing at the sides.", "colour, solid flat blacks, smooth tone"], [68, "Toy Bricks", "toy-bricks", "brick mosaics, 1960s–", "bricks", "Build it as a top-down mosaic of toy bricks: one colour per stud on a grid, studs catching the light, plates of different lengths joined into rows.", "smooth curves, more than seven colours, gaps"], [69, "Transit Map", "transit-map", "after Harry Beck, London, 1933", "metro", "Redraw the valley as the London Underground diagram: the ridges become a red and a green line that only run at 0, 45 and 90 degrees with rounded corners, the sun a yellow loop, a blue line straight down the middle, the river a pale blue ribbon. White rings where lines meet, small ticks for stations.", "free curves, scale, any scenery, station names"], [70, "Blueprint", "blueprint", "cyanotype drawings, 1840s on", "blueprint", "Draw only the geometry, as a blueprint: a deep blue ground with a faint dot grid, the sun as one circle with its centre marked, each ridge as one white line, dashed centre lines through the sun, and small labels giving the radius, the coordinates and the name of each ridge.", "fills, colour, texture, anything not measured"], [71, "Shipping Box", "shipping-box", "corrugated boxes, 1890s–", "cardboard", "Stamp the valley onto corrugated cardboard in one blue ink with a patchy rubber-stamp texture, add red handling marks and a strip of brown packing tape.", "clean print, gloss, more than two inks"], [72, "City Pop", "city-pop", "Hiroshi Nagai record sleeves, 1980s", "citypop", "Paint it as a 1980s city pop record sleeve at dusk: one airbrushed sky from indigo overhead to pink on the horizon, a flat yellow sun half set, one flat band of sea, and the city as thousands of small dots of light with a few dark towers gridded in lit windows. Stand two tall palms against the sky as crisp silhouettes. Finish with a fine grain over everything, coarsest in the sky, like a printed sleeve.", "outlines, soft glows, reflections in the water, a clean digital finish"]];
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const grid = document.getElementById("grid");
+    grid.innerHTML = FILTERS.map(([n, name, slug, after, id, recipe, avoid]) => `
+      <article class="filter" id="${esc(slug)}">
+        <div class="art" data-id="${esc(id)}" role="img" aria-label="The Sky Valley scene painted as ${esc(name)}"></div>
+        <div class="body">
+          <div class="top"><span class="num">${String(n).padStart(2, "0")}</span><h2>${esc(name)}</h2></div>
+          <button class="slug" type="button" data-slug="/${esc(slug)}" aria-label="Copy shortcut /${esc(slug)}">/${esc(slug)}</button>
+          ${after ? `<p class="after">After ${esc(after)}</p>` : ""}
+          <p class="recipe">${esc(recipe)}</p>
+          ${avoid ? `<p class="avoid"><b>Avoid</b> ${esc(avoid)}</p>` : ""}
+        </div>
+      </article>`).join("");
+    const cards = [...grid.children];
+
+    // Each painting is drawn live by the Filter Deck's own code (filters-deck/*.js), when its card scrolls into view.
+    const paint = (el) => {
+      const k = FC.byId(el.dataset.id);
+      if (k < 0 || el.firstChild) return;
+      el.append(FC.render(k, el.dataset.id === "glitch" ? 560 : 480));
+    };
+    const fonts = ['800 12px Archivo', '500 12px "DM Mono"', 'italic 400 12px "Cormorant Garamond"', '400 12px "Cormorant Garamond"'];
+    Promise.all(fonts.map((f) => document.fonts.load(f))).catch(() => {}).then(() => {
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { io.unobserve(e.target); paint(e.target); }
+      }), { rootMargin: "400px 0px" });
+      grid.querySelectorAll(".art").forEach((el) => io.observe(el));
+    });
+
+    grid.addEventListener("click", async (e) => {
+      const b = e.target.closest(".slug");
+      if (!b) return;
+      try { await navigator.clipboard.writeText(b.dataset.slug); } catch {}
+      b.classList.add("copied");
+      b.textContent = "Copied " + b.dataset.slug;
+      setTimeout(() => { b.classList.remove("copied"); b.textContent = b.dataset.slug; }, 1400);
+    });
+
+    const search = document.getElementById("search");
+    const empty = document.getElementById("empty");
+    search.addEventListener("input", () => {
+      const q = search.value.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((el) => { const hit = !q || el.textContent.toLowerCase().includes(q); el.hidden = !hit; shown += hit; });
+      empty.style.display = shown ? "none" : "block";
+    });
+
+    document.getElementById("surprise").addEventListener("click", () => {
+      if (search.value) { search.value = ""; search.dispatchEvent(new Event("input")); }
+      const pick = cards[Math.floor(Math.random() * cards.length)];
+      cards.forEach((el) => el.classList.remove("picked"));
+      pick.classList.add("picked");
+      pick.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  </script>
+</body>
+</html>
