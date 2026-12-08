@@ -507,7 +507,7 @@ Each filter below was first written as a painting of one scene, a sun in the not
 
 ### 72 · City Pop · `/city-pop`
 - After: Hiroshi Nagai record sleeves, 1980s
-- Palette: #0a2a9a #5fb4ea #19a9c9 #fbf3e2 #f58fb4 #0c4a34
-- Marks: airbrushed sky, pool with a white edge, palms, hard shadows, nobody there
-- Recipe: Paint it as a 1980s city pop record sleeve: one airbrushed sky from deep blue overhead to pale at the horizon, a pool with a white edge, a white wall, a pink one, palms with hard blue shadows, and nobody there. Flat colour everywhere but the sky and the water.
-- Avoid: people, texture, outlines, reflections in the water
+- Palette: #1a1466 #a03cc2 #ee62ae #ffd81e #2b52cf #0e1040
+- Marks: airbrushed dusk sky, film grain, flat sea, city as dots of light, window-grid towers, palm silhouettes
+- Recipe: Paint it as a 1980s city pop record sleeve at dusk: one airbrushed sky from indigo overhead to pink on the horizon, a flat yellow sun half set, one flat band of sea, and the city as thousands of small dots of light with a few dark towers gridded in lit windows. Stand two tall palms against the sky as crisp silhouettes. Finish with a fine grain over everything, coarsest in the sky, like a printed sleeve.
+- Avoid: outlines, soft glows, reflections in the water, a clean digital finish
