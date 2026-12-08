@@ -34,6 +34,7 @@
       display: flex; flex-direction: column; scroll-margin-top: 90px; transition: box-shadow .3s, transform .3s;
     }
     .filter[hidden] { display: none; }
+    .filter .again { align-self: flex-start; margin-top: 6px; }
     .filter.picked { box-shadow: 0 0 0 3px var(--accent); transform: translateY(-2px); }
     .art { display: block; width: 100%; aspect-ratio: 1; background: var(--line); }
     .art canvas { display: block; width: 100%; height: 100%; }
@@ -160,13 +161,21 @@
       empty.style.display = shown ? "none" : "block";
     });
 
-    document.getElementById("surprise").addEventListener("click", () => {
+    // After a surprise, a second button sits on the picked card so they can roll again
+    const again = document.createElement("button");
+    again.type = "button";
+    again.className = "btn primary again";
+    again.textContent = "🎲 Surprise me again";
+    function surprise() {
       if (search.value) { search.value = ""; search.dispatchEvent(new Event("input")); }
       const pick = cards[Math.floor(Math.random() * cards.length)];
       cards.forEach((el) => el.classList.remove("picked"));
       pick.classList.add("picked");
+      pick.querySelector(".body").append(again);
       pick.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
+    }
+    document.getElementById("surprise").addEventListener("click", surprise);
+    again.addEventListener("click", surprise);
   </script>
 </body>
 </html>
