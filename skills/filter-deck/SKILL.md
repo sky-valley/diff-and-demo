@@ -1,11 +1,11 @@
 ---
 name: filter-deck
-description: Restyle a coding project's visuals with one of 72 named filters from the Differ Filter Deck (riso, cut paper, 8-bit, blueprint and more). Use when someone types a filter shortcut like /riso or "filter: 8-bit", names a card number, or asks to stylize, restyle or re-skin a bit, page, canvas or component.
+description: Restyle a coding project's visuals with one of 71 named filters from the Differ Filter Deck (riso, cut paper, 8-bit, blueprint and more). Use when someone types a filter shortcut like /riso or "filter: 8-bit", names a card number, or asks to stylize, restyle or re-skin a bit, page, canvas or component.
 ---
 
 # Filter Deck
 
-The Filter Deck is a set of 72 visual styles. Each one is a recipe: a starting palette, a handful of marks, a way of building the picture, and things to avoid. A filter changes how a project looks. It never changes what the project does.
+The Filter Deck is a set of 71 visual styles. Each one is a recipe: a starting palette, a handful of marks, a way of building the picture, and things to avoid. A filter changes how a project looks. It never changes what the project does.
 
 ## Shortcuts
 
@@ -257,12 +257,12 @@ Each filter below was first written as a painting of one scene, a sun in the not
 - Recipe: Paint the light after Monet's Creuse valley at sunset: a sky running violet to rose to gold, a small pale sun low in the notch, dark hills flecked with blue, crimson, green and orange. Use short comma strokes of broken colour and no black.
 - Avoid: outlines, smooth blending, black
 
-### 34 · Pattern Repeat · `/pattern-repeat`
-- After: William Morris, 1880s
-- Palette: #16203f #3f7a5c #8fbf8a #e4572e #f3b23c #f2a7a0
-- Marks: one motif, half drop, mirrored down the middle, marigold sun, tone-on-tone sprigs
-- Recipe: Make it a block-printed wallpaper after Morris, built from one motif: two leafy branches open into a V with a marigold sun in the notch and a bud on a stem below. Mirror it down its middle, then repeat it on a strict grid in a half drop on indigo, with faint sprigs in the gaps.
-- Avoid: gradients, empty ground, a visible grid
+### 34 · City Pop · `/city-pop`
+- After: Hiroshi Nagai record sleeves, 1980s
+- Palette: #1a1466 #a03cc2 #ee62ae #ffd81e #2b52cf #0e1040
+- Marks: airbrushed dusk sky, film grain, flat sea, city as dots of light, window-grid towers, palm silhouettes
+- Recipe: Paint it as a 1980s city pop record sleeve at dusk: one airbrushed sky from indigo overhead to pink on the horizon, a flat yellow sun half set, one flat band of sea, and the city as thousands of small dots of light with a few dark towers gridded in lit windows. Stand two tall palms against the sky as crisp silhouettes. Finish with a fine grain over everything, coarsest in the sky, like a printed sleeve.
+- Avoid: outlines, soft glows, reflections in the water, a clean digital finish
 
 ### 35 · Impasto · `/impasto`
 - After: Van Gogh, The Starry Night, 1889
@@ -519,10 +519,3 @@ Each filter below was first written as a painting of one scene, a sun in the not
 - Marks: rubber stamp, one ink, corrugated card, handling marks, packing tape
 - Recipe: Stamp the valley onto corrugated cardboard in one blue ink with a patchy rubber-stamp texture, add red handling marks and a strip of brown packing tape.
 - Avoid: clean print, gloss, more than two inks
-
-### 72 · City Pop · `/city-pop`
-- After: Hiroshi Nagai record sleeves, 1980s
-- Palette: #1a1466 #a03cc2 #ee62ae #ffd81e #2b52cf #0e1040
-- Marks: airbrushed dusk sky, film grain, flat sea, city as dots of light, window-grid towers, palm silhouettes
-- Recipe: Paint it as a 1980s city pop record sleeve at dusk: one airbrushed sky from indigo overhead to pink on the horizon, a flat yellow sun half set, one flat band of sea, and the city as thousands of small dots of light with a few dark towers gridded in lit windows. Stand two tall palms against the sky as crisp silhouettes. Finish with a fine grain over everything, coarsest in the sky, like a printed sleeve.
-- Avoid: outlines, soft glows, reflections in the water, a clean digital finish

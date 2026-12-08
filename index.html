@@ -173,6 +173,12 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
     }
+    button.again {
+      font: inherit; font-weight: 600; font-size: 0.9rem; margin-top: 12px; padding: 8px 16px; min-height: 40px;
+      border-radius: 999px; border: 0; background: var(--accent); color: var(--on-accent); cursor: pointer;
+    }
+    .band .deck-actions button.again { margin-top: 0; padding: 12px 20px; min-height: 44px; font-size: 1rem; border: 2px solid var(--accent); color: #1a1a1a; }
+    button.again:active { transform: scale(0.97); }
 
     .no-results { color: var(--muted); padding: 24px 0; display: none; }
 
@@ -978,9 +984,16 @@
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
     // Surprise me: clear the search, jump to a random idea and highlight it
-    document.getElementById("surprise").addEventListener("click", () => {
+    // After a surprise, a second button sits right by the pick so they can roll again
+    const again = document.createElement("button");
+    again.type = "button";
+    again.className = "again";
+    again.textContent = "🎲 Surprise me again";
+    function surprise() {
       if (Math.random() < 0.25) {
         window.drawCard();
+        document.querySelectorAll(".idea.picked").forEach((el) => el.classList.remove("picked"));
+        document.querySelector(".deck-actions").append(again);
         document.getElementById("draw-a-card").scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
@@ -989,8 +1002,11 @@
       const pick = all[Math.floor(Math.random() * all.length)];
       document.querySelectorAll(".idea.picked").forEach((el) => el.classList.remove("picked"));
       pick.li.classList.add("picked");
+      pick.li.append(again);
       pick.li.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
+    }
+    document.getElementById("surprise").addEventListener("click", surprise);
+    again.addEventListener("click", surprise);
 
     // Highlight the category currently in view
     const observer = new IntersectionObserver((entries) => {
