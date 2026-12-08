@@ -350,6 +350,80 @@
       .stuck, .toolbar, .layout { padding-left: 16px; padding-right: 16px; }
       .toc { margin: 0 -16px; padding: 10px 16px; }
     }
+
+    /* ---------- Visual pass (Dec 2026): Differ deck look ---------- */
+    h1, h2, .format h3 { font-family: "Geom", "Space Grotesk", sans-serif; }
+    header.hero { padding: 88px 24px 40px; }
+    header.hero h1 { font-weight: 300; font-size: clamp(3rem, 9vw, 7.5rem); letter-spacing: -0.045em; line-height: 0.92; margin-bottom: 0; }
+    header.hero p { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); }
+
+    /* Six ways in: light, numbered, editorial */
+    .stuck { counter-reset: way; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; padding: 8px 24px 96px; }
+    .stuck .prompt {
+      counter-increment: way;
+      background: none; color: var(--ink); border-radius: 0;
+      border-top: 1px solid var(--line);
+      padding: 18px 0 30px;
+      font: 300 clamp(1.15rem, 1.7vw, 1.45rem)/1.25 "Geom", sans-serif; letter-spacing: -0.015em;
+    }
+    .stuck .prompt::before {
+      content: counter(way, decimal-leading-zero);
+      display: block; margin-bottom: 14px;
+      font: 400 0.75rem/1 "DM Mono", monospace; letter-spacing: 0.08em; color: var(--muted);
+    }
+    .stuck .prompt em {
+      color: var(--ink); font-weight: 400;
+      background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 55%, transparent) 62%);
+    }
+    @media (max-width: 820px) { .stuck { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .stuck { grid-template-columns: 1fr; padding-bottom: 64px; } }
+
+    /* Draw a card sits on a dark band so the white card reads as an object */
+    .band { background: #1a1a1a; color: #f5f3ef; }
+    .band .deck { padding: 96px 24px; }
+    .band .deck h2 { font-weight: 300; font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -0.035em; margin-bottom: 14px; }
+    .band .deck .lede { color: #b9b4ab; font-size: 1.1rem; margin-bottom: 28px; }
+    .band .deck-actions button { border-color: #f5f3ef; color: #f5f3ef; }
+    .band .deck-actions button.primary { border-color: var(--accent); color: #1a1a1a; }
+    .band .pile .under { background: #eceae4; box-shadow: none; }
+    .band .pcard .face { box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.7); }
+
+    /* Formats: wide two-up cards, picture on the left */
+    .formats { padding: 104px 24px 80px; }
+    .formats > h2 { font-weight: 300; font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -0.035em; margin-bottom: 12px; }
+    .formats > p { font-size: 1.1rem; margin-bottom: 40px; }
+    .format-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .format {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      border: 1px solid var(--line); border-radius: 22px; box-shadow: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .format:hover { transform: translateY(-3px); box-shadow: 0 22px 40px -28px rgba(0, 0, 0, 0.35); }
+    .format .visual { aspect-ratio: auto; min-height: 300px; height: 100%; border-bottom: 0; border-right: 1px solid var(--line); }
+    .format .body { padding: 26px 26px 24px; display: flex; flex-direction: column; }
+    .format .tag {
+      background: none; color: var(--muted); padding: 0; border-radius: 0; margin-bottom: 16px;
+      font: 400 0.72rem/1 "DM Mono", monospace; letter-spacing: 0.08em;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .format .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .format h3 { font-weight: 400; font-size: clamp(1.3rem, 1.9vw, 1.6rem); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .format .body p { font-size: 0.95rem; }
+    .format .body p.join { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+    .format .visual.bit img { height: 84%; top: 8%; }
+    @media (max-width: 1080px) { .format-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .format { grid-template-columns: 1fr; }
+      .format .visual { aspect-ratio: 4 / 3; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+    }
+
+    /* Ideas list */
+    .toolbar { padding-top: 24px; border-top: 1px solid var(--line); padding-bottom: 40px; }
+    section.cat h2 { font-weight: 300; font-size: 2rem; letter-spacing: -0.03em; }
+    .idea { border-radius: 16px; padding: 18px 20px; }
+    .idea strong { font: 400 1.05rem/1.25 "Geom", sans-serif; letter-spacing: -0.01em; margin-bottom: 6px; }
+    .idea:hover { border-color: color-mix(in srgb, var(--ink) 25%, var(--line)); }
+    @media (prefers-reduced-motion: reduce) { .format { transition: none; } .format:hover { transform: none; } }
   </style>
 </head>
 <body>
@@ -365,12 +439,12 @@
 
   <header class="hero">
     <h1>Stuck?<br /><span>Start here.</span></h1>
-    <p>Ideas for what to build at the meetup. Take one as it is, or mash two together.</p>
   </header>
 
   <div class="stuck" id="stuck"></div>
 
 
+  <div class="band">
   <section class="deck" id="draw-a-card" aria-labelledby="deck-title">
     <div>
       <h2 id="deck-title">Draw <span>a card</span></h2>
@@ -384,6 +458,7 @@
       <div class="pile" id="pile"><div class="under"></div><div class="under"></div></div>
     </div>
   </section>
+  </div>
 
   <section class="formats" aria-labelledby="formats-title">
     <h2 id="formats-title">Formats <span>to steal</span></h2>
