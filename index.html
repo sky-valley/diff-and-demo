@@ -177,7 +177,7 @@
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
       gap: 20px;
     }
-    .format[hidden] { display: none; }
+    .format[hidden], .formats[hidden] { display: none; }
     .format {
       background: var(--card);
       border: 2px solid var(--ink);
@@ -451,7 +451,7 @@
   </section>
   </div>
 
-  <section class="formats" aria-labelledby="formats-title">
+  <section class="formats" aria-labelledby="formats-title" hidden>
     <h2 id="formats-title">Formats <span>to steal</span></h2>
     <p>Someone makes the first one. Everyone else diffs it: same idea, their own photos, words and people.</p>
     <div class="format-grid">
