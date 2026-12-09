@@ -624,7 +624,7 @@
       ["a joke or a meme", "make it interactive", "leather-jacket.jpg", "erica", "c268ed46-6f14-4f38-a575-c023c13f16cd", "Leather Jacket Effect", "A cartoon dad in a Nvidia jacket with Whole Foods bags and a button that says rip his shirt off"],
       ["a niche interest", "make it something to play with", "cosmic-distance-ladder.jpg", "erica", "f284e41c-59d1-44a8-b5a0-5b320596b91d", "Cosmic Distance Ladder, after Terence Tao", "Cosmic Distance Ladder: measuring the sky with a stick"],
       ["something you know by heart", "make it a quiz", "topped-out.jpg", "masoncameron", "715cee68-90b7-4516-8a6c-3953b60c4ce2", "Topped Out, a landmark quiz", "A drawn skyline quiz called Topped Out, question 1 of 10"],
-      ["data or heavy information", "make it fun", "anthropic-2t.jpg", "erica", "220c4e9d-2986-4a14-8efe-d2bc617a2ac2", "Is Anthropic worth $2 trillion?", "A machine diagram of price, compute and revenue, asking Is Anthropic worth $2 trillion?"],
+      ["data", "something fun", "anthropic-2t.jpg", "erica", "220c4e9d-2986-4a14-8efe-d2bc617a2ac2", "Is Anthropic worth $2 trillion?", "A machine diagram of price, compute and revenue, asking Is Anthropic worth $2 trillion?", "Turn data into"],
       ["an old format", "make it new", "the-orange.jpg", "erica", "e2961c3a-e469-450c-a766-f54b245fcd4e", "The Orange by Wendy Cope, a poem to walk through", "A pixel-art park with the title The Orange, Wendy Cope"],
       ["a feeling", "make a toy that feels like it", "breathe.jpg", "ion", "2eb00034-c3e5-4daf-a4fd-fab00164381d", "Still, a bubble to breathe with", "A glowing bubble on a pastel sky with the words Breathe in"],
       ["a toy you loved as a kid", "build it again", "brick-yard.jpg", "jules", "3afe7e1a-2914-4a64-be1c-145180f0a4c3", "Brick Yard, a box of building blocks", "A toy brick garden with a red brick and a button: Tap to build"],
@@ -759,9 +759,9 @@
 
     // Stuck prompts
     document.getElementById("stuck").innerHTML = STUCK
-      .map(([thing, action, img, handle, id, what, alt]) => `<a class="prompt" href="https://app.getdiffer.com/@${handle}/bit/${id}" target="_blank" rel="noopener">
+      .map(([thing, action, img, handle, id, what, alt, lead]) => `<a class="prompt" href="https://app.getdiffer.com/@${handle}/bit/${id}" target="_blank" rel="noopener">
         <div class="still"><img src="images/bits/${img}" alt="${esc(alt)}" /></div>
-        <div class="cap"><p>Take ${esc(thing)} and <em>${esc(action)}</em></p></div>
+        <div class="cap"><p>${lead ? esc(lead) : `Take ${esc(thing)} and`} <em>${esc(action)}</em></p></div>
         <small>${esc(what)} · @${handle}</small>
       </a>`)
       .join("");
