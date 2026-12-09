@@ -340,8 +340,8 @@
     .stuck .prompt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.5s; }
     .stuck .prompt:hover img { transform: scale(1.03); }
     .stuck .prompt .cap {
-      position: absolute; left: 0; right: 0; bottom: 0; padding: 64px 22px 20px;
-      background: linear-gradient(transparent, rgba(16,16,16,0.55) 35%, rgba(16,16,16,0.88));
+      position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 18px 18px 16px; border-radius: 14px; backdrop-filter: blur(8px);
+      background: rgba(18,18,18,0.86);
     }
     .stuck .prompt .cap::before {
       content: counter(way, decimal-leading-zero); display: block; margin-bottom: 10px;
@@ -623,11 +623,11 @@
 
   <script>
     const STUCK = [
-      ["a meme you love", "make it interactive", "hunter.jpg", "n", "45c80ce3-8c5e-430b-949a-d24976876f0b", "Hunter, the meme you can play", "A meme that reads: when I was a freshman our RA's name was Hunter, but he was vegan"],
-      ["something you complain about", "turn it into a game", "find-my-payback.jpg", "n", "dcb4f0d7-cbfc-4326-bfe2-e3222da1ecf0", "Find My Payback", "A Find My map with a big red Detonate button under lost AirPods"],
-      ["something only your friend group gets", "make it a quiz", "topped-out.jpg", "masoncameron", "715cee68-90b7-4516-8a6c-3953b60c4ce2", "Topped Out, a landmark quiz", "A drawn skyline quiz called Topped Out, question 1 of 10"],
-      ["a boring form", "make it fun", "cookbook.jpg", "erica", "0fd7a3d0-ceeb-455c-b23f-3786f1af75b1", "Paste links, get a cookbook", "A spiral-bound cookbook made from pasted recipe links"],
-      ["your job", "make a satire of it", "promptly.jpg", "iris", "5825162e-f384-4350-b159-82aedd182fb9", "Your year of prompting, wrapped", "A year-in-review report titled Your year of prompting, wrapped"],
+      ["a joke or a meme", "make it interactive", "leather-jacket.jpg", "erica", "c268ed46-6f14-4f38-a575-c023c13f16cd", "Leather Jacket Effect", "A cartoon dad in a Nvidia jacket with Whole Foods bags and a button that says rip his shirt off"],
+      ["a niche interest", "make it something to play with", "cosmic-distance-ladder.jpg", "erica", "f284e41c-59d1-44a8-b5a0-5b320596b91d", "Cosmic Distance Ladder, after Terence Tao", "Cosmic Distance Ladder: measuring the sky with a stick"],
+      ["something you know by heart", "make it a quiz", "topped-out.jpg", "masoncameron", "715cee68-90b7-4516-8a6c-3953b60c4ce2", "Topped Out, a landmark quiz", "A drawn skyline quiz called Topped Out, question 1 of 10"],
+      ["data or heavy information", "make it fun", "anthropic-2t.jpg", "erica", "220c4e9d-2986-4a14-8efe-d2bc617a2ac2", "Is Anthropic worth $2 trillion?", "A machine diagram of price, compute and revenue, asking Is Anthropic worth $2 trillion?"],
+      ["an old format", "make it new", "the-orange.jpg", "erica", "e2961c3a-e469-450c-a766-f54b245fcd4e", "The Orange by Wendy Cope, a poem to walk through", "A pixel-art park with the title The Orange, Wendy Cope"],
       ["a feeling", "make a toy that feels like it", "breathe.jpg", "ion", "2eb00034-c3e5-4daf-a4fd-fab00164381d", "Still, a bubble to breathe with", "A glowing bubble on a pastel sky with the words Breathe in"],
     ];
 
