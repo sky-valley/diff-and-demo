@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Open when…</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&family=DM+Mono&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: #67b5fa; color: #3b2620; font-family: "Fraunces", serif; display: grid; place-items: center; overflow: hidden; touch-action: manipulation; }
+  .stack { position: relative; width: min(82vw, 340px); height: min(110vw, 460px); }
+  .env { position: absolute; left: 0; right: 0; height: 34%; border: 0; padding: 0; cursor: pointer; background: none; font: inherit; color: inherit;
+    transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s; }
+  .env .body { position: absolute; inset: 0; border-radius: 6px; background: #f6efe4; box-shadow: 0 2px 0 rgba(0,0,0,.08), 0 10px 24px rgba(30,40,80,.18); overflow: hidden; }
+  .env .body::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 58%; background: #ece2d2;
+    clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .env .seal { position: absolute; left: 50%; top: 58%; width: 30px; height: 30px; margin: -15px; border-radius: 50%; background: var(--seal); box-shadow: inset 0 0 0 4px rgba(255,255,255,.18); }
+  .env .lab { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font: italic 300 clamp(17px, 5vw, 22px)/1 "Fraunces", serif; }
+  .env:hover { transform: translateY(-6px) rotate(var(--r)); }
+  .letter { position: absolute; inset: 0; background: #fffaf2; border-radius: 6px; padding: 30px 26px; box-shadow: 0 14px 40px rgba(30,40,80,.25);
+    transform: translateY(110%) rotate(2deg); transition: transform .6s cubic-bezier(.2,.8,.2,1); display: flex; flex-direction: column; }
+  .letter.on { transform: none; }
+  .letter small { font: 400 11px/1 "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; opacity: .55; }
+  .letter p { font-size: clamp(19px, 5.4vw, 24px); line-height: 1.35; margin: 18px 0 0; }
+  .letter .sign { margin-top: auto; font-style: italic; }
+  .letter button { position: absolute; right: 18px; top: 18px; border: 0; background: none; font: 400 11px/1 "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; color: inherit; opacity: .6; padding: 8px; }
+</style>
+</head>
+<body>
+<div class="stack" id="stack"></div>
+<script>
+// Edit these four when you diff it: one letter for each moment.
+const LETTERS = [
+  ["you can't sleep", "#7c5cc4", "Count the times you made me laugh this year instead of sheep. You'll be out before you reach the good ones."],
+  ["you need a laugh", "#e8735a", "Remember the umbrella. Remember the bus driver's face. You're welcome."],
+  ["you miss me", "#c9577a", "I'm probably thinking about you too. Call me, even if it's late, even if it's only to say nothing."],
+  ["it's your birthday", "#f1af0f", "Another year of you. The world got lucky again. Go and eat the biggest slice."],
+];
+const stack = document.getElementById("stack");
+LETTERS.forEach(([when, seal], i) => {
+  const b = document.createElement("button");
+  b.className = "env"; b.style.top = `${i * 22}%`; b.style.setProperty("--seal", seal); b.style.setProperty("--r", `${(i % 2 ? 1 : -1) * 1.5}deg`);
+  b.style.transform = `rotate(${(i % 2 ? 1 : -1) * 1.5}deg)`; b.style.zIndex = i;
+  b.innerHTML = `<span class="body"></span><span class="seal"></span><span class="lab">Open when ${when}</span>`;
+  b.onclick = () => open(i);
+  stack.appendChild(b);
+});
+const letter = document.createElement("div");
+letter.className = "letter"; letter.style.zIndex = 10;
+stack.appendChild(letter);
+function open(i) {
+  const [when, , text] = LETTERS[i];
+  letter.innerHTML = `<button type="button">Close</button><small>Open when ${when}</small><p>${text}</p><p class="sign">Love, me</p>`;
+  letter.querySelector("button").onclick = () => letter.classList.remove("on");
+  requestAnimationFrame(() => letter.classList.add("on"));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A bouquet, one tap at a time</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,300&family=DM+Mono&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; height: 100%; background: #f3ece2; overflow: hidden; touch-action: manipulation; }
+  canvas { display: block; width: 100%; height: 100%; cursor: pointer; }
+  .tag { position: absolute; left: 50%; top: 9%; transform: translateX(-50%); text-align: center; color: #3b2620; pointer-events: none; }
+  .tag h1 { margin: 0; font: italic 300 clamp(26px, 8vw, 44px)/1.05 "Fraunces", serif; }
+  .tag p { margin: 10px 0 0; font: 400 11px/1 "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; opacity: .6; transition: opacity .6s; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="tag"><h1 id="t">Tap to pick a flower</h1><p id="n">0 of 7</p></div>
+<script>
+// A bouquet painted in short brush dabs (after the Filter Deck's Impression card):
+// every flower is a colour study first, then strokes that sample it.
+const cv = document.getElementById("c"), c = cv.getContext("2d");
+const PAL = [["#e8735a", "#f4a28c"], ["#f1af0f", "#f7cf6a"], ["#c9577a", "#e894ae"], ["#7c5cc4", "#a991e0"], ["#f5f0ea", "#ffffff"], ["#e84f3c", "#f08a6f"], ["#f3b6c6", "#fbd9e2"]];
+const LEAF = ["#5d7f4f", "#7fa069", "#46663c"];
+let W, H, dpr, flowers = [], t0 = performance.now();
+function size() { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); }
+addEventListener("resize", size); size();
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+function dab(x, y, len, ang, col, w) {
+  c.save(); c.translate(x, y); c.rotate(ang); c.fillStyle = col; c.globalAlpha = 0.85;
+  c.beginPath(); c.ellipse(0, 0, len, w, 0, 0, Math.PI * 2); c.fill(); c.restore();
+}
+
+function addFlower(tx, ty) {
+  if (flowers.length >= 7) return;
+  const i = flowers.length, base = { x: W / 2 + rnd(-10, 10), y: H * 0.86 };
+  const top = { x: Math.max(W * 0.18, Math.min(W * 0.82, tx)), y: Math.max(H * 0.28, Math.min(H * 0.64, ty)) };
+  const [a, b] = PAL[i % PAL.length], petals = Math.floor(rnd(5, 9)), r = rnd(22, 34) * Math.min(1, W / 420);
+  const strokes = [];
+  for (let k = 0; k < 90; k++) { // the study: petals as soft shapes, then dabs that sample them
+    const p = Math.floor(Math.random() * petals), ang = p / petals * Math.PI * 2 + rnd(-0.25, 0.25), d = rnd(0.25, 1) * r;
+    strokes.push([Math.cos(ang) * d, Math.sin(ang) * d, rnd(4, 9), ang + rnd(-0.4, 0.4), Math.random() < 0.35 ? b : a, rnd(2, 4)]);
+  }
+  for (let k = 0; k < 14; k++) strokes.push([rnd(-5, 5), rnd(-5, 5), rnd(2, 4), rnd(0, 6), k % 2 ? "#3b2620" : "#f1af0f", rnd(1.5, 3)]);
+  const leaves = [0.45, 0.65].map((f) => ({ f, side: Math.random() < 0.5 ? -1 : 1, col: LEAF[Math.floor(rnd(0, 3))] }));
+  flowers.push({ base, top, strokes, leaves, born: performance.now(), bend: rnd(-40, 40) });
+  document.getElementById("n").textContent = `${flowers.length} of 7`;
+  if (flowers.length === 7) setTimeout(() => { document.getElementById("t").textContent = "I picked these for you"; document.getElementById("n").style.opacity = 0; }, 1400);
+}
+
+function stemPoint(f, s) {
+  const mx = (f.base.x + f.top.x) / 2 + f.bend, my = (f.base.y + f.top.y) / 2;
+  const u = 1 - s; return { x: u * u * f.base.x + 2 * u * s * mx + s * s * f.top.x, y: u * u * f.base.y + 2 * u * s * my + s * s * f.top.y };
+}
+
+function frame(now) {
+  c.clearRect(0, 0, W, H);
+  // paper wrap
+  if (flowers.length) {
+    c.fillStyle = "#e7d9c4"; c.beginPath();
+    c.moveTo(W / 2 - W * 0.2, H * 0.7); c.lineTo(W / 2 + W * 0.2, H * 0.7); c.lineTo(W / 2 + 22, H * 0.95); c.lineTo(W / 2 - 22, H * 0.95); c.closePath(); c.fill();
+  }
+  for (const f of flowers) {
+    const g = Math.min(1, (now - f.born) / 900), sway = Math.sin(now / 1400 + f.bend) * 3;
+    c.strokeStyle = "#5d7f4f"; c.lineWidth = 3; c.lineCap = "round"; c.beginPath();
+    for (let s = 0; s <= g; s += 0.02) { const p = stemPoint(f, s); s ? c.lineTo(p.x + sway * s, p.y) : c.moveTo(p.x, p.y); }
+    c.stroke();
+    for (const l of f.leaves) if (g > l.f) { const p = stemPoint(f, l.f); dab(p.x + l.side * 12 + sway * l.f, p.y, 13, l.side * 0.6, l.col, 5); }
+    if (g >= 1) {
+      const o = Math.min(1, (now - f.born - 900) / 600), p = stemPoint(f, 1);
+      for (let k = 0; k < f.strokes.length * o; k++) { const [x, y, len, ang, col, w] = f.strokes[k]; dab(p.x + x + sway, p.y + y, len, ang, col, w); }
+    }
+  }
+  if (flowers.length) { // ribbon
+    c.fillStyle = "#c9577a"; c.fillRect(W / 2 - 26, H * 0.79, 52, 9);
+    dab(W / 2 - 16, H * 0.79 + 4, 14, -0.5, "#c9577a", 6); dab(W / 2 + 16, H * 0.79 + 4, 14, 0.5, "#c9577a", 6);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+cv.addEventListener("pointerdown", (e) => addFlower(e.clientX, e.clientY));
+</script>
+</body>
+</html>

@@ -26,15 +26,16 @@
     section.g h2 { font-weight: 300; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; margin: 0 0 28px; }
 
     /* Make it for someone: prompts above real bits (same shape as Start here) */
-    .stuck { counter-reset: way; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+    .stuck { counter-reset: way; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
     .stuck .prompt { counter-increment: way; display: flex; flex-direction: column; color: var(--ink); text-decoration: none; }
     .stuck .prompt .cap { order: -1; padding: 0 2px 14px; }
     .stuck .prompt .cap::before { content: counter(way, decimal-leading-zero); display: block; margin-bottom: 10px; font: 400 0.8rem/1 "DM Mono", monospace; color: var(--muted); }
-    .stuck .prompt p { margin: 0; font: 300 clamp(1.15rem, 1.6vw, 1.4rem)/1.2 "Geom", sans-serif; letter-spacing: -0.015em; min-height: 3.6em; }
+    .stuck .prompt p { margin: 0; font: 300 clamp(1.15rem, 1.8vw, 1.5rem)/1.2 "Geom", sans-serif; letter-spacing: -0.015em; min-height: 2.4em; }
     .stuck .prompt em { font-style: normal; background: linear-gradient(transparent 58%, color-mix(in srgb, var(--pink) 80%, transparent) 58%); }
-    .stuck .prompt .still { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 22px; background: #ddd; }
-    .stuck .prompt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.5s; }
-    .stuck .prompt:hover img { transform: scale(1.03); }
+    .stuck .prompt .still { position: relative; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 22px; background: #efe9e2; }
+    .stuck .prompt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .stuck .prompt small a { color: inherit; text-decoration: none; }
+    .stuck .prompt small a:hover { color: var(--ink); text-decoration: underline; }
     .stuck .prompt small { display: block; margin-top: 10px; font: 400 0.78rem/1.3 "DM Mono", monospace; color: var(--muted); }
 
     /* Start from a photo: the poster's blue half */
@@ -93,7 +94,7 @@
       section.g, .back { padding-left: 16px; padding-right: 16px; }
       ul.more { grid-template-columns: 1fr; }
     }
-    @media (max-width: 520px) { .stuck { grid-template-columns: 1fr; } .stuck .prompt .still { aspect-ratio: 1 / 1; } .stuck .prompt p { min-height: 0; } }
+    @media (max-width: 520px) { .stuck { grid-template-columns: 1fr; } .stuck .prompt p { min-height: 0; } }
   </style>
 </head>
 <body>
@@ -120,6 +121,11 @@
   <section class="g" aria-labelledby="for-someone">
     <h2 id="for-someone">Make it for someone</h2>
     <div class="stuck" id="gifts"></div>
+  </section>
+
+  <section class="g" aria-labelledby="new-bits">
+    <h2 id="new-bits">Three new ones to start from</h2>
+    <div class="stuck" id="fresh"></div>
   </section>
 
   <div class="blue">
@@ -177,18 +183,32 @@
   <script>
     const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-    // [take, make, img, handle, id, what, alt]
+    // [take, make, handle, id, what]: each one is the live bit, framed from Differ's embed
     const GIFTS = [
-      ["a friend's bad day", "make them an emergency kit for it", "friend-dispenser.jpg", "iris", "0e8d93aa-cd6b-4f5e-8c3c-d605cea1f6bb", "Emergency friend dispenser", "A pastel vending machine of letters for a friend"],
-      ["your inside jokes", "hang them in a museum", "museum-of-us.jpg", "masoncameron", "44a91342-71b3-47a3-bf0b-51ccf774afd9", "The Museum of Us", "A gallery wall label reading The Museum of Us, 001, The Incident"],
-      ["a wish for someone", "send it up as a lantern", "lanterns.jpg", "junaid", "026dca08-d504-459c-8cea-4dccf3e1d5d7", "Lanterns", "Lanterns rising over a field at night"],
-      ["the years you shared", "build a hall for them", "memory-hall.jpg", "jules", "91b9dc5a-303e-4b76-9c62-71cd9adbff02", "Memory hall", "A hall of framed memories"],
+      ["a friend's bad day", "make them an emergency kit for it", "iris", "0e8d93aa-cd6b-4f5e-8c3c-d605cea1f6bb", "Emergency friend dispenser"],
+      ["what they love", "pack it in a little basket", "erica", "748daca0-4c95-4118-819d-66f0a3d29370", "Gift basket"],
+      ["a dinner you're hosting", "let everyone claim a dish", "erica", "cb185851-6151-4e29-b0c0-32be1f95d9dc", "Dinner party"],
+      ["something you've meant to say", "type it out as a letter", "josephw", "9615c4fc-5749-48c5-8b82-024b7184148b", "Say it from the heart"],
+      ["your inside jokes", "hang them in a museum", "masoncameron", "44a91342-71b3-47a3-bf0b-51ccf774afd9", "The Museum of Us"],
+      ["a wish for someone", "send it up as a lantern", "junaid", "026dca08-d504-459c-8cea-4dccf3e1d5d7", "Lanterns"],
     ];
-    document.getElementById("gifts").innerHTML = GIFTS.map(([take, make, img, handle, id, what, alt]) => `<a class="prompt" href="https://app.getdiffer.com/@${handle}/bit/${id}" target="_blank" rel="noopener">
-      <div class="still"><img src="images/bits/${img}" alt="${esc(alt)}" loading="lazy" /></div>
+    document.getElementById("gifts").innerHTML = GIFTS.map(([take, make, handle, id, what]) => `<div class="prompt">
+      <div class="still"><iframe src="https://app.getdiffer.com/embed/@${handle}/bit/${id}" title="${esc(what)} by @${handle}" loading="lazy" allow="autoplay; fullscreen; microphone; camera; clipboard-write" allowfullscreen></iframe></div>
       <div class="cap"><p>Take ${esc(take)} and <em>${esc(make)}</em></p></div>
-      <small>${esc(what)} · @${handle}</small>
-    </a>`).join("");
+      <small><a href="https://app.getdiffer.com/@${handle}/bit/${id}" target="_blank" rel="noopener">${esc(what)} · @${handle}</a></small>
+    </div>`).join("");
+
+    // New gift bits made for today, served from this site
+    const FRESH = [
+      ["seven taps", "grow them a bouquet", "bouquet", "A bouquet, painted"],
+      ["four moments", "write a letter for each", "open-when", "Open when…"],
+      ["their birthday", "let them blow out the candles", "candles", "Make a wish"],
+    ];
+    document.getElementById("fresh").innerHTML = FRESH.map(([take, make, file, what]) => `<div class="prompt">
+      <div class="still"><iframe src="bits/${file}.html" title="${esc(what)}" loading="lazy" allow="microphone"></iframe></div>
+      <div class="cap"><p>Take ${esc(take)} and <em>${esc(make)}</em></p></div>
+      <small><a href="bits/${file}.html" target="_blank" rel="noopener">${esc(what)} · open full screen</a></small>
+    </div>`).join("");
 
     // Wrap a photo
     const box = document.getElementById("box"), pic = document.getElementById("pic");
