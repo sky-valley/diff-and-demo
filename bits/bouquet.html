@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A bouquet, one tap at a time</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300&family=DM+Mono&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; height: 100%; background: #f2eadf; overflow: hidden; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+  .tag { position: absolute; left: 0; right: 0; top: 7%; text-align: center; color: #3b2620; pointer-events: none; }
+  .tag h1 { margin: 0; font: italic 300 clamp(26px, 7.6vw, 42px)/1.05 "Fraunces", serif; letter-spacing: -0.01em; transition: opacity .5s; }
+  .tag p { margin: 10px 0 0; font: 400 10px/1 "DM Mono", monospace; letter-spacing: .16em; text-transform: uppercase; opacity: .55; transition: opacity .5s; }
+  .again { position: absolute; left: 50%; bottom: 3.5%; transform: translateX(-50%); border: 0; background: none; color: #3b2620; opacity: 0; pointer-events: none;
+    font: 400 10px/1 "DM Mono", monospace; letter-spacing: .16em; text-transform: uppercase; padding: 10px; cursor: pointer; transition: opacity .6s; }
+  .again.on { opacity: .55; pointer-events: auto; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="tag"><h1 id="t">Make someone a bouquet</h1><p id="n">Tap to add a flower</p></div>
+<button class="again" id="again" type="button">Start again</button>
+<script>
+// A bouquet painted the way the Filter Deck's Impression card paints:
+// every flower is a soft colour study first, then short brush dabs that sample it.
+const cv = document.getElementById("c"), c = cv.getContext("2d");
+const MAX = 7;
+let W, H, dpr, S, flowers = [], grain, done = false;
+
+const KINDS = ["poppy", "daisy", "rose", "tulip", "cosmos", "sprig", "daisy", "poppy", "rose"];
+const COLS = {
+  poppy: [["#e4573f", "#f39a7c", "#2a1d1a"], ["#f1af0f", "#f8d77a", "#3b2620"], ["#e88a9e", "#f6c4cf", "#4a2a35"]],
+  daisy: [["#fbf7f0", "#ffffff", "#f1af0f"], ["#f6d4dc", "#fdeef1", "#f1af0f"]],
+  rose: [["#c9577a", "#e894ae", "#8e2f52"], ["#f2a07f", "#f9cdb7", "#c8603f"], ["#f4e6d8", "#fff8ef", "#d9b9a0"]],
+  tulip: [["#e84f3c", "#f58c6f", "#a3301f"], ["#7c5cc4", "#a991e0", "#4e3590"]],
+  cosmos: [["#d96ba0", "#f0a8c8", "#f1af0f"], ["#fbfaf6", "#ffffff", "#e3a417"]],
+  sprig: [["#a991e0", "#cbbcf0", "#7c5cc4"], ["#f7f1e6", "#ffffff", "#e6d6bf"]],
+};
+const LEAVES = ["#5f7d4f", "#7b9a63", "#4a653d", "#8aa874"];
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const back = (x) => { x = Math.min(1, Math.max(0, x)); const k = 1.6; return 1 + (k + 1) * Math.pow(x - 1, 3) + k * Math.pow(x - 1, 2); };
+
+function size() {
+  dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; S = Math.min(W / 400, H / 540);
+  cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  grain = makeGrain();
+}
+
+function makeGrain() {
+  const g = document.createElement("canvas"); g.width = 160; g.height = 160; const x = g.getContext("2d");
+  const d = x.createImageData(160, 160);
+  for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 14; }
+  x.putImageData(d, 0, 0); return c.createPattern(g, "repeat");
+}
+
+// ---------- painting one head, once, into its own canvas ----------
+function dab(x, cx, cy, len, w, ang, col, a) {
+  x.save(); x.translate(cx, cy); x.rotate(ang); x.globalAlpha = a; x.fillStyle = col;
+  x.beginPath(); x.ellipse(0, 0, len, w, 0, 0, Math.PI * 2); x.fill(); x.restore();
+}
+function mix(a, b, t) {
+  const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",")})`;
+}
+function petalPath(x, len, wid, ruffle) {
+  x.beginPath(); x.moveTo(0, 0);
+  x.bezierCurveTo(wid * 0.9, -len * 0.25, wid * 1.05, -len * 0.8, ruffle ? wid * 0.5 : wid * 0.25, -len);
+  if (ruffle) { x.quadraticCurveTo(wid * 0.2, -len * 1.05, 0, -len * 0.96); x.quadraticCurveTo(-wid * 0.2, -len * 1.05, -wid * 0.5, -len); }
+  else x.quadraticCurveTo(0, -len * 1.06, -wid * 0.25, -len);
+  x.bezierCurveTo(-wid * 1.05, -len * 0.8, -wid * 0.9, -len * 0.25, 0, 0); x.closePath();
+}
+
+function paintHead(kind, [base, light, deep], R) {
+  const pad = R * (kind === "tulip" ? 1.75 : 1.4), sz = Math.ceil(pad * 2), off = document.createElement("canvas");
+  off.width = off.height = sz * 2; const x = off.getContext("2d"); x.scale(2, 2); x.translate(pad, pad);
+  const petals = []; // [angle, len, width, ruffle, tilt]
+  if (kind === "poppy") for (let i = 0; i < 5; i++) petals.push([i / 5 * 6.283 + rnd(-.15, .15), R * rnd(.92, 1.05), R * .62, true]);
+  if (kind === "cosmos") for (let i = 0; i < 8; i++) petals.push([i / 8 * 6.283 + rnd(-.08, .08), R * rnd(.9, 1.02), R * .3, true]);
+  if (kind === "daisy") { for (let i = 0; i < 18; i++) petals.push([i / 18 * 6.283 + rnd(-.05, .05), R * rnd(.85, 1), R * .13, false]); }
+  if (kind === "rose") for (let ring = 0; ring < 4; ring++) { const n = 5 + ring; for (let i = 0; i < n; i++) petals.push([i / n * 6.283 + ring * .5 + rnd(-.1, .1), R * (1 - ring * .2), R * (.62 - ring * .08), true, ring]); }
+  if (kind === "tulip") { [[-.34, 1.0], [.34, 1.0], [0, 1.12]].forEach(([a, l]) => petals.push([a, R * l, R * .44, false])); }
+  if (kind === "sprig") { for (let i = 0; i < 11; i++) { const t = i / 10; petals.push([rnd(-.3, .3), t, R * .17, false, i]); } }
+
+  // 1. the colour study: soft filled shapes
+  x.shadowColor = "rgba(60,30,20,.16)"; x.shadowBlur = R * .18; x.shadowOffsetY = R * .06;
+  petals.forEach(([a, len, wid, ruffle, ring], i) => {
+    x.save();
+    if (kind === "sprig") {
+      const yy = R * .9 - len * R * 1.8, xx = Math.sin(len * 5 + a) * R * .12;
+      x.fillStyle = mix(base, light, .3 + Math.random() * .4);
+      x.beginPath(); x.ellipse(xx + (i % 2 ? 1 : -1) * R * .12, yy, wid * (1.1 - len * .5), wid * 1.3 * (1.1 - len * .5), a, 0, 7); x.fill();
+      x.restore(); return;
+    }
+    if (kind === "tulip") x.translate(0, R * .55);
+    x.rotate(a);
+    const g = x.createLinearGradient(0, 0, 0, -len);
+    const shade = kind === "rose" ? ring * .18 : 0;
+    g.addColorStop(0, mix(deep, base, .45 + shade)); g.addColorStop(.55, base); g.addColorStop(1, mix(base, light, .7));
+    x.fillStyle = g;
+    if (kind === "tulip") {
+      x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(wid * 1.1, -len * .15, wid * .95, -len * .8, 0, -len); x.bezierCurveTo(-wid * .95, -len * .8, -wid * 1.1, -len * .15, 0, 0); x.closePath(); x.fill();
+      x.shadowColor = "transparent"; x.strokeStyle = mix(deep, base, .2); x.globalAlpha = .45; x.lineWidth = R * .025; x.stroke(); x.globalAlpha = 1;
+    } else { petalPath(x, len, wid, ruffle); x.fill(); }
+    x.restore();
+  });
+  x.shadowColor = "transparent";
+
+  // 2. brush dabs that sample the study, following each petal
+  const strokes = kind === "sprig" ? 0 : 26;
+  petals.forEach(([a, len, wid, , ring]) => {
+    if (kind === "sprig") return;
+    for (let k = 0; k < strokes; k++) {
+      const t = rnd(.15, .95), side = rnd(-.55, .55) * (1 - t * .4);
+      x.save(); if (kind === "tulip") x.translate(0, R * .55); x.rotate(a);
+      const px = side * wid, py = -t * len;
+      const col = Math.random() < .5 ? mix(base, light, rnd(.3, 1)) : mix(deep, base, rnd(.5, 1));
+      dab(x, px, py, R * rnd(.07, .13), R * rnd(.02, .035), Math.PI / 2 + side * .5, col, rnd(.25, .5));
+      x.restore();
+    }
+  });
+
+  // 3. the centre
+  if (kind === "poppy") { for (let k = 0; k < 40; k++) { const a = rnd(0, 6.283), d = rnd(0, R * .2); dab(x, Math.cos(a) * d, Math.sin(a) * d, R * .05, R * .03, a, k % 3 ? deep : "#4a3b2a", .9); }
+    for (let k = 0; k < 22; k++) { const a = rnd(0, 6.283), d = R * rnd(.2, .3); dab(x, Math.cos(a) * d, Math.sin(a) * d, R * .03, R * .015, a, "#2a1d1a", .8); } }
+  if (kind === "daisy" || kind === "cosmos") { const r = kind === "daisy" ? R * .24 : R * .2;
+    x.fillStyle = deep; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill();
+    for (let k = 0; k < 50; k++) { const a = rnd(0, 6.283), d = Math.sqrt(Math.random()) * r; dab(x, Math.cos(a) * d, Math.sin(a) * d, R * .025, R * .025, 0, Math.random() < .5 ? "#c98a0a" : "#f7cf6a", .8); } }
+  if (kind === "rose") { x.strokeStyle = mix(deep, base, .3); x.lineWidth = R * .035; x.lineCap = "round";
+    for (let k = 0; k < 3; k++) { x.beginPath(); x.arc(rnd(-2, 2), rnd(-2, 2), R * (.08 + k * .07), rnd(0, 6), rnd(2.5, 4.5) + 3); x.stroke(); } }
+  if (kind === "tulip") { x.strokeStyle = mix(deep, base, .2); x.lineWidth = R * .03; x.beginPath(); x.moveTo(0, R * .55); x.lineTo(0, -R * .1); x.stroke(); }
+  return { img: off, pad };
+}
+
+// ---------- arranging: heads sit on a dome above the gathered stems ----------
+function slots() {
+  const cx = W / 2, cy = H * .43, rx = Math.min(W * .27, 122 * S), ry = 82 * S;
+  return [[0, -1.02], [-.62, -.62], [.62, -.66], [-.98, -.08], [.98, -.06], [-.32, .05], [.34, .02], [0, -.36], [-.32, -.9], [.34, -.92]]
+    .map(([u, v]) => ({ x: cx + u * rx, y: cy + v * ry, used: false }));
+}
+let SLOTS = [];
+
+function addFlower(tx, ty) {
+  if (flowers.length >= MAX) return;
+  let best = null, bd = Infinity;
+  for (const s of SLOTS) if (!s.used) { const d = Math.hypot(s.x - tx, s.y - ty); if (d < bd) { bd = d; best = s; } }
+  best.used = true;
+  const kind = KINDS[flowers.length + Math.floor(rnd(0, 3))] || pick(KINDS);
+  const R = (kind === "sprig" ? 40 : kind === "daisy" ? 44 : kind === "rose" ? 50 : 54) * S * rnd(.92, 1.08);
+  const head = paintHead(kind, pick(COLS[kind]), R);
+  const leaves = Array.from({ length: kind === "sprig" ? 2 : 3 }, (_, i) => ({ t: i === 2 ? rnd(.8, .9) : rnd(.35, .7), side: i % 2 ? 1 : -1, len: rnd(26, 38) * S, col: pick(LEAVES), a: rnd(.5, 1) }));
+  flowers.push({ slot: best, kind, R, head, leaves, born: performance.now(), phase: rnd(0, 6.28), tilt: (best.x - W / 2) / W * .9 });
+  flowers.sort((a, b) => a.slot.y - b.slot.y); // the back row is painted first
+  const n = flowers.length;
+  document.getElementById("n").textContent = n < MAX ? `${n} of ${MAX}` : "";
+  if (n === MAX) { done = true; setTimeout(() => {
+    document.getElementById("t").textContent = "I picked these for you";
+    document.getElementById("again").classList.add("on"); }, 1500); }
+}
+
+// ---------- drawing ----------
+const gather = () => ({ x: W / 2, y: H * .64 });
+function stemPts(f, now) {
+  const g = gather(), sway = Math.sin(now / 1600 + f.phase) * 3 * S;
+  const hx = f.slot.x + sway, hy = f.slot.y;
+  return { g, hx, hy, mx: (g.x + hx) / 2 + (hx - g.x) * .12, my: (g.y + hy) / 2 };
+}
+function at(p, t) { const u = 1 - t; return { x: u * u * p.g.x + 2 * u * t * p.mx + t * t * p.hx, y: u * u * p.g.y + 2 * u * t * p.my + t * t * p.hy }; }
+
+function leaf(x, y, len, ang, col) {
+  c.save(); c.translate(x, y); c.rotate(ang); c.fillStyle = col;
+  c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(len * .5, -len * .32, len, 0); c.quadraticCurveTo(len * .5, len * .32, 0, 0); c.fill();
+  c.strokeStyle = "rgba(255,255,255,.22)"; c.lineWidth = 1; c.beginPath(); c.moveTo(len * .1, 0); c.lineTo(len * .85, 0); c.stroke(); c.restore();
+}
+
+function wrapBack() {
+  const g = gather(), w = 160 * S;
+  const gr = c.createLinearGradient(0, H * .3, 0, g.y); gr.addColorStop(0, "#e2cfb2"); gr.addColorStop(1, "#cfb490");
+  c.save(); c.fillStyle = gr; c.beginPath();
+  c.moveTo(g.x - 18 * S, g.y + 6 * S); c.lineTo(g.x - w, H * .4);
+  const n = 6; for (let i = 1; i <= n; i++) { const x0 = g.x - w + 2 * w * (i - .5) / n, x1 = g.x - w + 2 * w * i / n, arc = Math.sin(Math.PI * i / n);
+    c.quadraticCurveTo(x0, H * .4 - arc * H * .07 - 12 * S, x1, H * .4 - Math.sin(Math.PI * i / n) * H * .07 + (i === n ? 0 : 4 * S)); }
+  c.lineTo(g.x + 18 * S, g.y + 6 * S); c.closePath(); c.fill();
+  c.restore();
+}
+function wrapFront() {
+  const g = gather(), w = 118 * S, bot = H * .9;
+  c.save(); c.shadowColor = "rgba(60,30,20,.18)"; c.shadowBlur = 14 * S; c.shadowOffsetY = 4 * S;
+  const gr = c.createLinearGradient(g.x - w, 0, g.x + w, 0); gr.addColorStop(0, "#e9d8bd"); gr.addColorStop(.5, "#f3e7d3"); gr.addColorStop(1, "#dcc6a5");
+  c.fillStyle = gr; c.beginPath();
+  c.moveTo(g.x - w, H * .55); c.quadraticCurveTo(g.x - w * .2, H * .59, g.x, H * .55); c.quadraticCurveTo(g.x + w * .3, H * .6, g.x + w, H * .54);
+  c.lineTo(g.x + 20 * S, bot); c.lineTo(g.x - 20 * S, bot); c.closePath(); c.fill();
+  c.shadowColor = "transparent"; c.strokeStyle = "rgba(120,90,60,.18)"; c.lineWidth = 1.2;
+  c.beginPath(); c.moveTo(g.x - w * .35, H * .575); c.lineTo(g.x - 6 * S, bot); c.moveTo(g.x + w * .4, H * .57); c.lineTo(g.x + 8 * S, bot); c.stroke();
+  c.restore();
+}
+function bow(now) {
+  const g = gather(), y = H * .7, s = S * 1.35, wob = Math.sin(now / 900) * .04;
+  c.save(); c.translate(g.x, y); c.rotate(wob);
+  c.fillStyle = "#b64a6c";
+  c.beginPath(); c.moveTo(-4 * s, 4 * s); c.quadraticCurveTo(-14 * s, 40 * s, -24 * s, 58 * s); c.lineTo(-14 * s, 56 * s); c.quadraticCurveTo(-6 * s, 34 * s, 2 * s, 6 * s); c.fill();
+  c.beginPath(); c.moveTo(4 * s, 4 * s); c.quadraticCurveTo(12 * s, 38 * s, 26 * s, 54 * s); c.lineTo(16 * s, 56 * s); c.quadraticCurveTo(6 * s, 32 * s, -2 * s, 6 * s); c.fill();
+  c.fillStyle = "#c9577a";
+  for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(sd * 34 * s, -26 * s, sd * 40 * s, 18 * s, 0, 0); c.fill(); }
+  c.fillStyle = "rgba(255,255,255,.25)";
+  for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(sd * 6 * s, -3 * s); c.quadraticCurveTo(sd * 22 * s, -14 * s, sd * 30 * s, -6 * s); c.quadraticCurveTo(sd * 20 * s, -9 * s, sd * 6 * s, -3 * s); c.fill(); }
+  c.fillStyle = "#a63f60"; c.beginPath(); c.ellipse(0, 0, 7 * s, 8 * s, 0, 0, 7); c.fill();
+  c.restore();
+}
+
+function frame(now) {
+  c.fillStyle = "#f2eadf"; c.fillRect(0, 0, W, H);
+  const g = gather();
+  c.fillStyle = "rgba(80,50,30,.08)"; c.beginPath(); c.ellipse(W / 2, H * .925, 70 * S, 8 * S, 0, 0, 7); c.fill();
+  if (flowers.length) wrapBack();
+  for (const f of flowers) { // stems and leaves
+    const p = stemPts(f, now), grow = ease((now - f.born) / 700);
+    c.strokeStyle = "#5f7d4f"; c.lineWidth = 3 * S; c.lineCap = "round"; c.beginPath();
+    const bot = { x: g.x + (f.slot.x - g.x) * -.08, y: H * .85 };
+    c.moveTo(bot.x, bot.y); c.lineTo(g.x, g.y);
+    for (let t = 0; t <= grow + .001; t += .04) { const q = at(p, Math.min(t, grow)); c.lineTo(q.x, q.y); }
+    c.stroke();
+    for (const l of f.leaves) if (grow > l.t) { const q = at(p, l.t), k = ease((grow - l.t) / .3); leaf(q.x, q.y, l.len * k, l.side < 0 ? Math.PI + l.a * .6 : -l.a * .6, l.col); }
+  }
+  for (const f of flowers) { // heads, blooming open
+    const p = stemPts(f, now), b = back((now - f.born - 550) / 750);
+    if (b <= 0) continue;
+    const { img, pad } = f.head;
+    c.save(); c.translate(p.hx, p.hy); c.rotate(f.tilt + Math.sin(now / 1600 + f.phase) * .03); c.scale(b, b);
+    c.globalAlpha = Math.min(1, (now - f.born - 550) / 300);
+    c.drawImage(img, -pad, -pad, pad * 2, pad * 2); c.restore();
+  }
+  if (flowers.length) { wrapFront(); bow(now); }
+  c.fillStyle = grain; c.fillRect(0, 0, W, H);
+  requestAnimationFrame(frame);
+}
+
+function reset() {
+  flowers = []; done = false; SLOTS = slots();
+  document.getElementById("t").textContent = "Make someone a bouquet";
+  document.getElementById("n").textContent = "Tap to add a flower";
+  document.getElementById("again").classList.remove("on");
+}
+addEventListener("resize", () => { size(); const old = flowers; SLOTS = slots(); old.forEach((f, i) => { const s = SLOTS.find((s) => !s.used); s.used = true; f.slot = s; }); });
+size(); SLOTS = slots();
+cv.addEventListener("pointerdown", (e) => addFlower(e.clientX, e.clientY));
+document.getElementById("again").onclick = reset;
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
