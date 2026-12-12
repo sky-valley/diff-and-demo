@@ -18,7 +18,7 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div class="tag"><h1 id="t">Pick someone a bouquet</h1><p id="n">Tap to add a flower</p></div>
+<div class="tag"><h1 id="t">Make someone a bouquet</h1><p id="n">Tap to add a flower</p></div>
 <button class="again" id="again" type="button">Start again</button>
 <script>
 // A bouquet painted the way the Filter Deck's Impression card paints:
@@ -238,7 +238,7 @@ function frame(now) {
 
 function reset() {
   flowers = []; done = false; SLOTS = slots();
-  document.getElementById("t").textContent = "Pick someone a bouquet";
+  document.getElementById("t").textContent = "Make someone a bouquet";
   document.getElementById("n").textContent = "Tap to add a flower";
   document.getElementById("again").classList.remove("on");
 }
