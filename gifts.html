@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diff &amp; Demo — I made this for you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&family=Space+Grotesk:wght@400;600;700&family=DM+Mono:wght@400&family=Fredoka:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root { --pink: #f7b2a4; --blue: #67b5fa; --brown: #3b2620; --gift: #7c5cc4; --ribbon: #f5b935; }
+
+    /* Hero: the poster's pink half */
+    .gift-hero { background: var(--pink); color: var(--brown); }
+    .gift-hero .inner {
+      max-width: 1280px; margin: 0 auto; padding: 24px 24px 0;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end;
+    }
+    .gift-hero img { display: block; width: 100%; max-width: 560px; height: auto; }
+    .gift-hero .words { padding-bottom: 56px; }
+    .gift-hero .when { font: 400 0.85rem/1.3 "DM Mono", monospace; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 18px; }
+    .gift-hero h1 { color: var(--brown); }
+    .gift-hero h1 span { color: #fff; }
+
+    section.g { max-width: 1280px; margin: 0 auto; padding: 72px 24px 24px; }
+    section.g h2 { font-weight: 300; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; margin: 0 0 28px; }
+
+    /* Make it for someone: prompts above real bits (same shape as Start here) */
+    .stuck { counter-reset: way; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+    .stuck .prompt { counter-increment: way; display: flex; flex-direction: column; color: var(--ink); text-decoration: none; }
+    .stuck .prompt .cap { order: -1; padding: 0 2px 14px; }
+    .stuck .prompt .cap::before { content: counter(way, decimal-leading-zero); display: block; margin-bottom: 10px; font: 400 0.8rem/1 "DM Mono", monospace; color: var(--muted); }
+    .stuck .prompt p { margin: 0; font: 300 clamp(1.15rem, 1.6vw, 1.4rem)/1.2 "Geom", sans-serif; letter-spacing: -0.015em; min-height: 3.6em; }
+    .stuck .prompt em { font-style: normal; background: linear-gradient(transparent 58%, color-mix(in srgb, var(--pink) 80%, transparent) 58%); }
+    .stuck .prompt .still { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 22px; background: #ddd; }
+    .stuck .prompt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.5s; }
+    .stuck .prompt:hover img { transform: scale(1.03); }
+    .stuck .prompt small { display: block; margin-top: 10px; font: 400 0.78rem/1.3 "DM Mono", monospace; color: var(--muted); }
+
+    /* Start from a photo: the poster's blue half */
+    .blue { background: var(--blue); color: var(--brown); margin-top: 72px; }
+    .blue > img { display: block; width: 100%; max-width: 1280px; margin: 0 auto; height: auto; }
+    .blue section.g { padding-top: 48px; padding-bottom: 80px; }
+    .blue h2 { color: var(--brown); }
+    .photo-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+    ol.photo { list-style: none; counter-reset: ph; margin: 0; padding: 0; display: grid; gap: 12px; }
+    ol.photo li { counter-increment: ph; background: #fff; border-radius: 18px; padding: 18px 20px; display: flex; gap: 16px; align-items: baseline;
+      font: 300 clamp(1.1rem, 1.5vw, 1.3rem)/1.25 "Geom", sans-serif; letter-spacing: -0.01em; }
+    ol.photo li::before { content: counter(ph, decimal-leading-zero); font: 400 0.8rem/1 "DM Mono", monospace; color: #8a7a74; flex: none; }
+    ol.photo a { color: inherit; text-decoration-color: var(--ribbon); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+    /* Try it: wrap a photo */
+    .wrapper { background: #fff; border-radius: 26px; padding: 22px; }
+    .wrapper h3 { margin: 0 0 4px; font: 500 1.35rem/1.2 "Fredoka", sans-serif; }
+    .wrapper .note { margin: 0 0 16px; font-size: 0.92rem; color: #6d5d57; }
+    .box { position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: var(--pink); cursor: pointer; border: 0; padding: 0; width: 100%; display: block; }
+    .box .pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .box .say { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); background: #fff; color: var(--brown); border-radius: 999px; padding: 10px 18px;
+      font: 500 1.1rem/1 "Fredoka", sans-serif; white-space: nowrap; opacity: 0; transition: opacity 0.4s 0.5s; }
+    .box .paper { position: absolute; inset: 0; background: var(--gift); transition: transform 0.7s cubic-bezier(.5,0,.3,1); }
+    .box .paper::before, .box .paper::after { content: ""; position: absolute; background: var(--ribbon); }
+    .box .paper::before { left: calc(50% - 22px); top: 0; bottom: 0; width: 44px; }
+    .box .paper::after { top: calc(50% - 22px); left: 0; right: 0; height: 44px; }
+    .box .bow { position: absolute; left: 50%; top: 50%; width: 150px; height: 88px; filter: drop-shadow(0 3px 0 rgba(0,0,0,.18)); transform: translate(-50%, -78%); transition: transform 0.7s cubic-bezier(.5,0,.3,1); }
+    .box .hint { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; color: #fff; font: 500 1.05rem/1 "Fredoka", sans-serif; transition: opacity 0.3s; }
+    .box.open .paper { transform: translateY(-104%); }
+    .box.open .bow { transform: translate(-50%, -78%) translateY(-120vh) rotate(-30deg); }
+    .box.open .hint { opacity: 0; }
+    .box.open .say { opacity: 1; }
+    .box.empty .paper, .box.empty .bow { display: none; }
+    .box.empty .say { display: none; }
+    .box.empty .hint { display: none; }
+    .box .pick { position: absolute; inset: 0; display: none; place-items: center; text-align: center; color: var(--brown); font: 500 1.15rem/1.35 "Fredoka", sans-serif; padding: 24px; }
+    .box.empty .pick { display: grid; }
+    .wrapper .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .wrapper button.b, .wrapper label.b { font: inherit; font-weight: 600; padding: 11px 18px; min-height: 44px; border-radius: 999px; cursor: pointer;
+      border: 2px solid var(--brown); background: transparent; color: var(--brown); display: inline-flex; align-items: center; }
+    .wrapper button.b.primary { background: var(--brown); color: #fff; }
+    .wrapper button.b[disabled] { opacity: 0.35; cursor: default; }
+    .wrapper input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+    /* More gifts to make */
+    ul.more { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+    ul.more li { padding: 16px 0; border-top: 1px solid var(--line); font: 300 clamp(1.05rem, 1.4vw, 1.25rem)/1.3 "Geom", sans-serif; }
+    .back { max-width: 1280px; margin: 0 auto; padding: 32px 24px 96px; }
+    .back a { color: var(--ink); }
+
+    @media (max-width: 980px) { .stuck { grid-template-columns: 1fr 1fr; gap: 28px 14px; } .photo-wrap { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      .gift-hero .inner { grid-template-columns: 1fr; gap: 0; padding: 32px 16px 0; }
+      .gift-hero .words { order: -1; padding-bottom: 8px; }
+      .gift-hero img { max-width: 360px; margin: 0 auto; }
+      section.g, .back { padding-left: 16px; padding-right: 16px; }
+      ul.more { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) { .stuck { grid-template-columns: 1fr; } .stuck .prompt .still { aspect-ratio: 1 / 1; } .stuck .prompt p { min-height: 0; } }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="inner">
+      <a class="brand" href="index.html">Diff <span>&amp;</span> Demo</a>
+      <a class="link" href="index.html" aria-current="page">Ideas</a>
+      <a class="link" href="inspiration.html">Inspiration</a>
+      <!-- Memes hidden for now: <a class="link" href="memes.html">Memes</a> -->
+      <a class="link" href="filters.html">Filters</a>
+    </div>
+  </nav>
+
+  <header class="gift-hero">
+    <div class="inner">
+      <img src="images/gifts/bunny-laptop.jpg" alt="A white bunny typing on a laptop, surrounded by crayon doodles: a lightbulb, a rainbow, a paper plane, a gift, hearts and a butterfly" />
+      <div class="words">
+        <p class="when">Gift-making afternoon · <span style="white-space:nowrap">Sat 12 Dec</span> · <span style="white-space:nowrap">2–5pm</span></p>
+        <h1>I made this<br /><span>for you.</span></h1>
+      </div>
+    </div>
+  </header>
+
+  <section class="g" aria-labelledby="for-someone">
+    <h2 id="for-someone">Make it for someone</h2>
+    <div class="stuck" id="gifts"></div>
+  </section>
+
+  <div class="blue">
+    <img src="images/gifts/give.jpg" alt="The bunny, in a yellow scarf, hands a purple present to a bear with star eyes and says: I made this for you!" />
+    <section class="g" aria-labelledby="from-photo">
+      <h2 id="from-photo">Start from a photo</h2>
+      <div class="photo-wrap">
+        <ol class="photo">
+          <li><span>Cut a photo of you two into a jigsaw they have to finish.</span></li>
+          <li><span>Hide their photo under a scratch card.</span></li>
+          <li><span>Let a photo develop slowly, like a Polaroid, the first time they open it.</span></li>
+          <li><span>Paint their photo in one of the <a href="filters.html">filters</a>.</span></li>
+          <li><span>Put the place you met inside a snow globe they can shake.</span></li>
+          <li><span>Make a sticker sheet of their face pulling every expression.</span></li>
+          <li><span>Pick one photo from each year you've known them and flip through them like a flipbook.</span></li>
+        </ol>
+
+        <div class="wrapper">
+          <h3>Wrap a photo</h3>
+          <p class="note">Pick a photo, then tap the present to open it. Your photo stays on your device.</p>
+          <button class="box empty" id="box" type="button" aria-label="Open the present">
+            <img class="pic" id="pic" alt="" hidden />
+            <span class="say">I made this for you!</span>
+            <span class="paper"></span>
+            <svg class="bow" viewBox="0 0 120 70" aria-hidden="true"><path d="M60 52 C40 20 6 10 10 36 C14 60 44 54 60 52 Z M60 52 C80 20 114 10 110 36 C106 60 76 54 60 52 Z" fill="none" stroke="#f5b935" stroke-width="12" stroke-linejoin="round"/><circle cx="60" cy="52" r="11" fill="#f5b935"/></svg>
+            <span class="hint">Tap to open</span>
+            <span class="pick">Pick a photo of someone<br />and wrap it up.</span>
+          </button>
+          <div class="row">
+            <label class="b">Pick a photo<input type="file" id="file" accept="image/*" /></label>
+            <button class="b" id="rewrap" type="button" disabled>Wrap it again</button>
+            <button class="b primary" id="save" type="button" disabled>Save as a card</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="g" aria-labelledby="more">
+    <h2 id="more">More gifts to make today</h2>
+    <ul class="more">
+      <li>A coupon book: one hug, one dinner, one morning off the dishes.</li>
+      <li>A birthday countdown that only opens on the day.</li>
+      <li>A compliment machine that talks the way you talk.</li>
+      <li>A tiny game where they're the main character.</li>
+      <li>Their city's weather, except it's always sunny when they look.</li>
+      <li>An advent calendar with one memory behind each door.</li>
+      <li>A song you wrote together, as buttons they can play.</li>
+      <li>A map of every place you've been together, with a note on each pin.</li>
+    </ul>
+  </section>
+
+  <p class="back"><a href="index.html">← Back to all ideas</a></p>
+
+  <script>
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+    // [take, make, img, handle, id, what, alt]
+    const GIFTS = [
+      ["a friend's bad day", "make them an emergency kit for it", "friend-dispenser.jpg", "iris", "0e8d93aa-cd6b-4f5e-8c3c-d605cea1f6bb", "Emergency friend dispenser", "A pastel vending machine of letters for a friend"],
+      ["your inside jokes", "hang them in a museum", "museum-of-us.jpg", "masoncameron", "44a91342-71b3-47a3-bf0b-51ccf774afd9", "The Museum of Us", "A gallery wall label reading The Museum of Us, 001, The Incident"],
+      ["a wish for someone", "send it up as a lantern", "lanterns.jpg", "junaid", "026dca08-d504-459c-8cea-4dccf3e1d5d7", "Lanterns", "Lanterns rising over a field at night"],
+      ["the years you shared", "build a hall for them", "memory-hall.jpg", "jules", "91b9dc5a-303e-4b76-9c62-71cd9adbff02", "Memory hall", "A hall of framed memories"],
+    ];
+    document.getElementById("gifts").innerHTML = GIFTS.map(([take, make, img, handle, id, what, alt]) => `<a class="prompt" href="https://app.getdiffer.com/@${handle}/bit/${id}" target="_blank" rel="noopener">
+      <div class="still"><img src="images/bits/${img}" alt="${esc(alt)}" loading="lazy" /></div>
+      <div class="cap"><p>Take ${esc(take)} and <em>${esc(make)}</em></p></div>
+      <small>${esc(what)} · @${handle}</small>
+    </a>`).join("");
+
+    // Wrap a photo
+    const box = document.getElementById("box"), pic = document.getElementById("pic");
+    const file = document.getElementById("file"), rewrap = document.getElementById("rewrap"), save = document.getElementById("save");
+    file.addEventListener("change", () => {
+      const f = file.files[0]; if (!f) return;
+      const url = URL.createObjectURL(f);
+      pic.onload = () => { box.classList.remove("empty", "open"); pic.hidden = false; rewrap.disabled = false; save.disabled = false; };
+      pic.src = url;
+    });
+    box.addEventListener("click", () => { if (box.classList.contains("empty")) file.click(); else box.classList.add("open"); });
+    rewrap.addEventListener("click", () => box.classList.remove("open"));
+
+    function roundRect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+    save.addEventListener("click", async () => {
+      await document.fonts.load('500 64px "Fredoka"');
+      const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const c = cv.getContext("2d");
+      c.fillStyle = "#f7b2a4"; c.fillRect(0, 0, W, H * 0.62);
+      c.fillStyle = "#67b5fa"; c.fillRect(0, H * 0.62, W, H * 0.38);
+      const fx = 120, fy = 110, fw = W - 240, fh = 900;
+      c.save(); roundRect(c, fx, fy, fw, fh, 40); c.clip();
+      const s = Math.max(fw / pic.naturalWidth, fh / pic.naturalHeight);
+      const dw = pic.naturalWidth * s, dh = pic.naturalHeight * s;
+      c.drawImage(pic, fx + (fw - dw) / 2, fy + (fh - dh) / 2, dw, dh); c.restore();
+      c.fillStyle = "#3b2620"; c.font = '500 72px "Fredoka", sans-serif'; c.textAlign = "center";
+      c.fillText("I made this for you!", W / 2, 1150);
+      c.font = '400 28px "DM Mono", monospace'; c.fillText("getdiffer.com", W / 2, 1250);
+      const a = document.createElement("a"); a.download = "i-made-this-for-you.png"; a.href = cv.toDataURL("image/png"); a.click();
+    });
+  </script>
+</body>
+</html>
