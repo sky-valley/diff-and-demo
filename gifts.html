@@ -38,16 +38,6 @@
     .stuck .prompt small a:hover { color: var(--ink); text-decoration: underline; }
     .stuck .prompt small { display: block; margin-top: 10px; font: 400 0.78rem/1.3 "DM Mono", monospace; color: var(--muted); }
 
-    /* New today: one bit, larger */
-    .fresh { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 40px; align-items: center; }
-    .fresh .frame { position: relative; aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden; background: #f2eadf; }
-    .fresh iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .fresh p { margin: 0; font: 300 clamp(1.5rem, 3vw, 2.4rem)/1.15 "Geom", sans-serif; letter-spacing: -0.02em; max-width: 16ch; }
-    .fresh em { font-style: normal; background: linear-gradient(transparent 58%, color-mix(in srgb, var(--pink) 80%, transparent) 58%); }
-    .fresh small { display: block; margin-top: 16px; font: 400 0.8rem/1.3 "DM Mono", monospace; }
-    .fresh small a { color: var(--muted); }
-    @media (max-width: 720px) { .fresh { grid-template-columns: 1fr; gap: 20px; } .fresh .side { order: -1; } }
-
     /* Start from a photo: the poster's blue half */
     .blue { background: var(--blue); color: var(--brown); margin-top: 72px; }
     .blue > img { display: block; width: 100%; max-width: 1280px; margin: 0 auto; height: auto; }
@@ -133,16 +123,6 @@
     <div class="stuck" id="gifts"></div>
   </section>
 
-  <section class="g" aria-labelledby="new-bits">
-    <h2 id="new-bits">New today</h2>
-    <div class="fresh">
-      <div class="frame"><iframe src="bits/bouquet.html" title="A bouquet, one tap at a time" loading="lazy"></iframe></div>
-      <div class="side">
-        <p>Take seven taps and <em>grow them a bouquet</em></p>
-        <small><a href="bits/bouquet.html" target="_blank" rel="noopener">Open it full screen</a></small>
-      </div>
-    </div>
-  </section>
 
   <div class="blue">
     <img src="images/gifts/give.jpg" alt="The bunny, in a yellow scarf, hands a purple present to a bear with star eyes and says: I made this for you!" />
@@ -204,13 +184,16 @@
       ["a friend's bad day", "make them an emergency kit for it", "iris", "0e8d93aa-cd6b-4f5e-8c3c-d605cea1f6bb", "Emergency friend dispenser"],
       ["what they love", "pack it in a little basket", "erica", "748daca0-4c95-4118-819d-66f0a3d29370", "Gift basket"],
       ["a dinner you're hosting", "let everyone claim a dish", "erica", "cb185851-6151-4e29-b0c0-32be1f95d9dc", "Dinner party"],
+      ["seven taps", "grow them a bouquet", "", "bits/bouquet.html", "I picked these for you"],
       ["your inside jokes", "hang them in a museum", "masoncameron", "44a91342-71b3-47a3-bf0b-51ccf774afd9", "The Museum of Us"],
       ["a wish for someone", "send it up as a lantern", "junaid", "026dca08-d504-459c-8cea-4dccf3e1d5d7", "Lanterns"],
     ];
+    const src = (h, id) => h ? `https://app.getdiffer.com/embed/@${h}/bit/${id}` : id;
+    const href = (h, id) => h ? `https://app.getdiffer.com/@${h}/bit/${id}` : id;
     document.getElementById("gifts").innerHTML = GIFTS.map(([take, make, handle, id, what]) => `<div class="prompt">
-      <div class="still"><iframe src="https://app.getdiffer.com/embed/@${handle}/bit/${id}" title="${esc(what)} by @${handle}" loading="lazy" allow="autoplay; fullscreen; microphone; camera; clipboard-write" allowfullscreen></iframe></div>
+      <div class="still"><iframe src="${src(handle, id)}" title="${esc(what)}${handle ? ` by @${handle}` : ""}" loading="lazy" allow="autoplay; fullscreen; microphone; camera; clipboard-write" allowfullscreen></iframe></div>
       <div class="cap"><p>Take ${esc(take)} and <em>${esc(make)}</em></p></div>
-      <small><a href="https://app.getdiffer.com/@${handle}/bit/${id}" target="_blank" rel="noopener">${esc(what)} · @${handle}</a></small>
+      <small><a href="${href(handle, id)}" target="_blank" rel="noopener">${esc(what)}${handle ? ` · @${handle}` : " · new today"}</a></small>
     </div>`).join("");
 
     // Wrap a photo
