@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=390, initial-scale=1" />
+<title>Could you pass the Life in the UK test?</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<style>
+  html, body { width: 390px; height: 520px; overflow: hidden; touch-action: pan-y; }
+  .wrap { position: absolute; inset: 0; padding: 30px 22px 22px; display: flex; flex-direction: column; }
+  h1 { font: 600 34px/1 var(--serif); letter-spacing: -.025em; margin: 12px 56px 18px 0; font-variation-settings: "SOFT" 50, "WONK" 1; }
+  h1 em { font-style: italic; font-weight: 400; color: var(--red); }
+  .card { border-radius: 16px; background: #fbf6ea; padding: 16px 14px 14px; box-shadow: inset 0 0 0 1px var(--line), 0 14px 24px -16px rgba(29,42,68,.5); }
+  .card .kicker { margin-bottom: 8px; }
+  .q { font: 500 19px/1.22 var(--serif); margin: 0 0 14px; }
+  .opts { grid-template-columns: 1fr 1fr; }
+  .opt { justify-content: center; font-size: 17px; padding: 14px; }
+  .fact { font: italic 400 14px/1.35 var(--serif); color: var(--ink2); margin: 12px 2px 0; min-height: 38px; opacity: 0; transition: opacity .3s; }
+  .fact.on { opacity: 1; }
+  .go { margin-top: auto; }
+  .go.on .btn { animation: nudge 1.4s ease-in-out .3s 2; }
+  @keyframes nudge { 50% { transform: translateY(-3px); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Practice paper · 24 questions</div>
+  <h1>Could <em>you</em> pass the Life in the UK test?</h1>
+  <div class="card">
+    <div class="kicker">Question 1 · True or false?</div>
+    <p class="q">The Channel Islands and the Isle of Man are part of the United Kingdom.</p>
+    <div class="opts" id="opts">
+      <button class="opt" type="button" data-v="True">True</button>
+      <button class="opt" type="button" data-v="False">False</button>
+    </div>
+    <div class="fact" id="fact"></div>
+  </div>
+  <div class="go" id="go" data-differ-open='{"start":true}'>
+    <button class="btn" type="button">Sit the full test</button>
+  </div>
+</div>
+<script>
+const opts = document.getElementById("opts"), fact = document.getElementById("fact");
+opts.addEventListener("click", (e) => {
+  const b = e.target.closest(".opt"); if (!b || opts.classList.contains("locked")) return;
+  opts.classList.add("locked");
+  const ok = b.dataset.v === "False";
+  [...opts.children].forEach((o) => o.classList.add(o.dataset.v === "False" ? "right" : (o === b ? "wrong" : "dim")));
+  fact.textContent = (ok ? "Right: they're " : "False: they're ") + "Crown dependencies with their own governments. 23 to go.";
+  fact.classList.add("on"); document.getElementById("go").classList.add("on");
+});
+</script>
+</body>
+</html>

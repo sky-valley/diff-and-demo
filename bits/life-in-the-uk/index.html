@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Could you pass the Life in the UK test?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<style>
+  body { overflow: hidden; }
+  .screen { position: absolute; inset: 0; display: flex; flex-direction: column; padding: calc(28px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom));
+    max-width: 520px; margin: 0 auto; opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .35s, transform .35s; }
+  .screen.on { opacity: 1; pointer-events: auto; transform: none; }
+
+  /* intro */
+  #intro h1 { font: 600 clamp(38px, 11.5vw, 56px)/.98 var(--serif); letter-spacing: -.025em; margin: 18px 0 16px; font-variation-settings: "SOFT" 50, "WONK" 1; }
+  #intro h1 em { font-style: italic; font-weight: 400; color: var(--red); }
+  #intro .lede { font-size: 17px; color: var(--ink2); margin: 0 0 22px; max-width: 30ch; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line); margin-bottom: auto; }
+  .facts div { padding: 14px 0 13px; }
+  .facts div + div { border-left: 1px solid var(--line); padding-left: 12px; }
+  .facts b { display: block; font: 600 30px/1 var(--serif); margin-bottom: 6px; }
+  .facts span { font: 400 10px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
+  .illus { flex: 1; min-height: 120px; display: grid; place-items: center; }
+  .illus svg { width: min(78%, 300px); height: auto; max-height: 100%; }
+  .small { text-align: center; font: 400 10px/1.4 var(--mono); letter-spacing: .08em; color: var(--ink2); opacity: .8; margin-top: 12px; }
+
+  /* quiz */
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; margin-bottom: 26px; }
+  .bar i { display: block; height: 100%; background: var(--ink); width: 0; transition: width .4s; }
+  #qtext { font: 500 clamp(22px, 6.4vw, 28px)/1.18 var(--serif); letter-spacing: -.01em; margin: 0 0 22px; min-height: 3.5em; }
+  .fact { margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--ink); font: italic 400 15px/1.4 var(--serif); color: var(--ink2);
+    opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+  .fact.on { opacity: 1; transform: none; }
+  #quiz .grow { flex: 1; }
+  #next { opacity: 0; pointer-events: none; transition: opacity .25s; }
+  #next.on { opacity: 1; pointer-events: auto; }
+  .tally { font: 500 11px/1 var(--mono); letter-spacing: .12em; }
+  .tally .ok { color: var(--green); } .tally .no { color: var(--red); }
+
+  /* result */
+  #result { align-items: stretch; overflow-y: auto; }
+  .cert { position: relative; margin-top: 8px; padding: 30px 20px 22px; border-radius: 6px; background: #fbf6ea;
+    box-shadow: inset 0 0 0 1px var(--line), inset 0 0 0 7px #fbf6ea, inset 0 0 0 8px var(--line), 0 18px 30px -18px rgba(29,42,68,.45); text-align: center; }
+  .cert .kicker { margin-bottom: 14px; }
+  .big { font: 600 86px/.9 var(--serif); letter-spacing: -.04em; }
+  .big small { font-size: 34px; color: var(--ink2); font-weight: 400; }
+  .need { font: 400 12px/1.3 var(--mono); letter-spacing: .08em; color: var(--ink2); margin-top: 8px; }
+  .stamp { position: absolute; right: 12px; top: 16px; transform: rotate(-12deg) scale(2.4); opacity: 0;
+    font: 700 17px/1 var(--mono); letter-spacing: .14em; padding: 7px 10px 6px; border: 3px solid currentColor; border-radius: 6px;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .stamp.pass { color: var(--green); } .stamp.fail { color: var(--red); }
+  .stamp.on { animation: thump .45s cubic-bezier(.3,1.6,.5,1) forwards; }
+  @keyframes thump { to { opacity: .9; transform: rotate(-12deg) scale(1); } }
+  .verdict { font: italic 400 19px/1.3 var(--serif); margin: 18px 0 0; }
+  .actions { display: grid; gap: 10px; margin: 20px 0 6px; }
+  .review h2 { font: 500 10.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink2); margin: 24px 0 10px; }
+  .miss { padding: 13px 0; border-top: 1px solid var(--line); }
+  .miss p { margin: 0 0 6px; font-size: 15px; }
+  .miss .you { font: 400 12px/1.4 var(--mono); color: var(--red); text-decoration: line-through; }
+  .miss .ans { font: 500 12px/1.4 var(--mono); color: var(--green); }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--ink); color: var(--paper);
+    font: 500 11px/1 var(--mono); letter-spacing: .1em; padding: 12px 16px; border-radius: 99px; opacity: 0; transition: all .3s; pointer-events: none; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+
+<section class="screen on" id="intro">
+  <div class="kicker">Practice paper · 24 questions</div>
+  <h1>Could <em>you</em> pass the Life in the UK test?</h1>
+  <p class="lede">It's the test people take to settle in Britain. Most people born here have never sat it.</p>
+  <div class="facts">
+    <div><b>24</b><span>Questions</span></div>
+    <div><b>18</b><span>To pass</span></div>
+    <div><b>75%</b><span>Pass mark</span></div>
+  </div>
+  <div class="illus" aria-hidden="true">
+    <!-- pillar box, teacup and bunting -->
+    <svg viewBox="0 0 300 190">
+      <defs>
+        <linearGradient id="pb" x1="0" x2="1"><stop offset="0" stop-color="#9e211d"/><stop offset=".35" stop-color="#d0392f"/><stop offset=".7" stop-color="#c4302b"/><stop offset="1" stop-color="#8a1c19"/></linearGradient>
+        <linearGradient id="cup" x1="0" x2="1"><stop offset="0" stop-color="#dfe4ee"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#c9d0de"/></linearGradient>
+      </defs>
+      <path d="M8 22 Q150 52 292 22" fill="none" stroke="#1d2a44" stroke-width="1.2"/>
+      <g stroke="none">
+        <path d="M24 25l10 22 10-19z" fill="#c4302b"/><path d="M56 31l9 22 11-18z" fill="#f4ecdc" stroke="#1d2a44" stroke-width=".8"/>
+        <path d="M89 36l9 21 11-17z" fill="#1d2a44"/><path d="M122 38l9 21 10-19z" fill="#c4302b"/>
+        <path d="M156 38l9 21 10-20z" fill="#f4ecdc" stroke="#1d2a44" stroke-width=".8"/><path d="M190 36l9 21 10-19z" fill="#1d2a44"/>
+        <path d="M223 32l9 21 10-19z" fill="#c4302b"/><path d="M256 26l9 21 10-19z" fill="#f4ecdc" stroke="#1d2a44" stroke-width=".8"/>
+      </g>
+      <ellipse cx="96" cy="183" rx="56" ry="5" fill="#1d2a44" opacity=".14"/>
+      <path d="M62 92 Q62 66 96 66 Q130 66 130 92 Z" fill="url(#pb)"/>
+      <rect x="58" y="90" width="76" height="9" rx="2" fill="#7e1a17"/>
+      <rect x="64" y="99" width="64" height="74" fill="url(#pb)"/>
+      <rect x="58" y="171" width="76" height="11" rx="2" fill="#7e1a17"/>
+      <rect x="78" y="106" width="36" height="5" rx="2.5" fill="#2a0b0a"/>
+      <rect x="80" y="120" width="32" height="20" rx="2" fill="#f4ecdc" opacity=".92"/>
+      <path d="M84 126h24M84 131h18M84 135h21" stroke="#1d2a44" stroke-width="1.2" opacity=".55"/>
+      <ellipse cx="216" cy="183" rx="50" ry="5" fill="#1d2a44" opacity=".14"/>
+      <ellipse cx="214" cy="179" rx="44" ry="6" fill="#e6eaf2" stroke="#b8c0d0"/>
+      <path d="M182 136 h64 q-2 40 -32 42 q-30 -2 -32 -42z" fill="url(#cup)" stroke="#b8c0d0"/>
+      <path d="M246 146 q18 0 14 14 q-4 10 -18 8" fill="none" stroke="#c9d0de" stroke-width="5"/>
+      <ellipse cx="214" cy="137" rx="32" ry="5" fill="#9a5a2c"/>
+      <path d="M190 152 h48" stroke="#1d2a44" stroke-width="2" opacity=".75"/><path d="M193 157 h42" stroke="#c4302b" stroke-width="2" opacity=".75"/>
+      <path d="M204 126 q-6 -10 2 -18 q6 -8 -2 -16" fill="none" stroke="#1d2a44" stroke-width="1.3" opacity=".25" stroke-linecap="round"/>
+      <path d="M222 126 q-6 -10 2 -18 q6 -8 -2 -16" fill="none" stroke="#1d2a44" stroke-width="1.3" opacity=".18" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <button class="btn" id="start" type="button">Start the test</button>
+  <div class="small">Unofficial practice questions. Not affiliated with the Home Office.</div>
+</section>
+
+<section class="screen" id="quiz" aria-live="polite">
+  <div class="top"><span class="kicker" id="qnum">Question 1 of 24</span><span class="tally" id="tally"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <h2 id="qtext"></h2>
+  <div class="opts" id="opts"></div>
+  <div class="fact" id="fact"></div>
+  <div class="grow"></div>
+  <button class="btn" id="next" type="button">Next question</button>
+</section>
+
+<section class="screen" id="result">
+  <div class="cert">
+    <div class="kicker">Your result</div>
+    <div class="big" id="score">0<small>/24</small></div>
+    <div class="need">18 needed to pass</div>
+    <div class="stamp" id="stamp">PASS</div>
+    <p class="verdict" id="verdict"></p>
+  </div>
+  <div class="actions">
+    <button class="btn" id="share" type="button">Challenge a friend</button>
+    <button class="btn ghost" id="again" type="button">New set of questions</button>
+  </div>
+  <div class="review" id="review"></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script src="questions.js"></script>
+<script>
+const N = 24, PASS = 18;
+const $ = (id) => document.getElementById(id);
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let set = [], i = 0, right = 0, misses = [];
+
+function show(id) { document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("on", s.id === id)); }
+
+function start(first) {
+  let pool = shuffle(QUESTIONS);
+  if (first) pool = [first, ...pool.filter((q) => q !== first)];
+  set = pool.slice(0, N); i = 0; right = 0; misses = [];
+  show("quiz"); ask();
+}
+
+function ask() {
+  const q = set[i];
+  $("qnum").textContent = `Question ${i + 1} of ${N}`;
+  $("prog").style.width = (i / N * 100) + "%";
+  $("tally").innerHTML = i ? `<span class="ok">${right} ✓</span>&nbsp; <span class="no">${i - right} ✗</span>` : "";
+  $("qtext").textContent = q.q;
+  $("fact").classList.remove("on"); $("next").classList.remove("on");
+  const opts = q.tf ? ["True", "False"] : shuffle(q.a);
+  const box = $("opts"); box.className = "opts"; box.innerHTML = "";
+  opts.forEach((text, k) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "opt";
+    b.innerHTML = `<span class="key">${"ABCD"[k]}</span><span></span>`;
+    b.lastChild.textContent = text;
+    b.onclick = () => answer(b, text);
+    box.appendChild(b);
+  });
+}
+
+function answer(btn, text) {
+  const q = set[i], ok = text === q.a[0];
+  $("opts").classList.add("locked");
+  [...$("opts").children].forEach((b) => {
+    const t = b.lastChild.textContent;
+    if (t === q.a[0]) b.classList.add("right");
+    else if (b === btn) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  if (ok) right++; else misses.push({ q, you: text });
+  if (navigator.vibrate) navigator.vibrate(ok ? 12 : [20, 40, 20]);
+  $("fact").textContent = (ok ? "Right. " : "Not quite. ") + q.f;
+  $("fact").classList.add("on");
+  $("next").textContent = i === N - 1 ? "See my result" : "Next question";
+  $("next").classList.add("on");
+}
+
+$("next").onclick = () => { i++; if (i < N) ask(); else finish(); };
+$("start").onclick = () => start();
+$("again").onclick = () => start();
+
+function finish() {
+  const pass = right >= PASS;
+  $("score").innerHTML = `${right}<small>/${N}</small>`;
+  const st = $("stamp"); st.className = "stamp " + (pass ? "pass" : "fail"); st.textContent = pass ? "PASS" : "NOT YET";
+  $("verdict").textContent = right === N ? "A perfect paper. Tea's on you." :
+    pass ? "You'd be through. Now send it to someone who thinks they know Britain." :
+    `${PASS - right} more and you'd have passed. Most people born here find it harder than they expect.`;
+  const r = $("review"); r.innerHTML = "";
+  if (misses.length) {
+    const h = document.createElement("h2"); h.textContent = `The ${misses.length} you missed`; r.appendChild(h);
+    misses.forEach((m) => {
+      const d = document.createElement("div"); d.className = "miss";
+      const p = document.createElement("p"); p.textContent = m.q.q;
+      const y = document.createElement("div"); y.className = "you"; y.textContent = m.you;
+      const a = document.createElement("div"); a.className = "ans"; a.textContent = "✓ " + m.q.a[0];
+      d.append(p, y, a); r.appendChild(d);
+    });
+  }
+  show("result"); $("result").scrollTop = 0;
+  setTimeout(() => st.classList.add("on"), 350);
+}
+
+$("share").onclick = async () => {
+  const text = `I got ${right}/${N} on the Life in the UK practice test${right >= PASS ? " and passed" : ""}. Could you pass?`;
+  const url = location.href.split("#")[0];
+  try {
+    if (navigator.share) { await navigator.share({ text, url }); return; }
+    await navigator.clipboard.writeText(`${text} ${url}`); toast("Copied: send it to a friend");
+  } catch (e) { if (e && e.name !== "AbortError") toast("Couldn't share from here"); }
+};
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 2200); }
+
+// Opened from the preview's "Sit the full test": go straight into the questions.
+if (window.differ) differ.on("open", (state) => { if (state && state.start) start(); });
+</script>
+</body>
+</html>
