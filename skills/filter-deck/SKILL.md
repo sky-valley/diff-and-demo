@@ -20,9 +20,25 @@ People pick a filter in any of these ways:
 
 If the name is close to more than one filter, pick the closest and say which.
 
+## Clean up first
+
+A filter laid over a messy base stays messy. Before applying one, strip the default look that generated code tends to carry, so the filter starts from a plain, honest version of the project. This pass removes decoration only. It never touches what the project does, its layout, or the creator's words.
+
+- Take out decoration with no job: gradient backgrounds and gradient text, glows, glass blur, drop shadows stacked on everything, sparkles, floating blobs, borders and frames round things that need none.
+- Flatten the wrappers. A card inside a card inside a card becomes one surface. Remove pills, badges and dividers that label nothing.
+- Replace emoji used as icons or bullets with a plain shape or a word. Leave emoji the creator wrote as content.
+- Bring type down to one or two families and a few sizes. Drop all-caps eyebrow labels, letter-spaced filler and centred body text that only exists to look designed.
+- Quiet the motion. Keep movement that answers a touch or shows a change. Remove hover lifts, pulsing, bouncing and entrance animations on everything.
+- Even out the spacing and corner radii to a small set, so the filter has one rhythm to restyle.
+- Delete the dead weight: unused styles, duplicated rules, commented-out blocks, leftover placeholder images and lorem text.
+- Leave the copy alone. If there is filler text (a tagline that says nothing, a footer claim), name it in the final line and let the creator decide.
+
+Keep anything the creator clearly chose on purpose, and anything the picked filter wants anyway (a glow under `/neon`, a frame under `/polaroid`). If the project is already plain, skip the pass. If the person says to keep the base as it is, skip it too.
+
+
 ## How to apply a filter
 
-1. Look at the project first. Find where its look is decided: CSS variables, a theme object, canvas or SVG drawing code, shaders, fonts, image assets.
+1. Look at the project first and do the clean-up pass above. Find where its look is decided: CSS variables, a theme object, canvas or SVG drawing code, shaders, fonts, image assets.
 2. Keep the content, layout, interactions and accessibility as they are. Change colour, texture, line, shape language, type and motion feel.
 3. Start from the filter's palette. Map roles onto it first (background, ink, accent, muted) and let it set the mood. It is a starting point, not a limit: keep colours the project needs (a brand colour, status colours, data series, the creator's own pick) and add others when the piece asks for them, tuned to sit with the palette in saturation and temperature. Where a recipe counts its inks (one ink, two inks, four greens), the count is the style, so swap the hues freely and keep the count. Check that text still has enough contrast.
 4. Build the texture in code, the way the recipe describes: grain from noise, off-register by offsetting layers, dither with a Bayer matrix, hand wobble by jittering points. Do not fetch images or add dependencies for it.
@@ -30,7 +46,7 @@ If the name is close to more than one filter, pick the closest and say which.
 6. For a drawing or generative piece, re-draw the subject the way that style would see it. Do not lay a texture over the old picture.
 7. For an interface, style the surfaces, borders, buttons and type. Keep controls recognisable and hit areas the same size.
 8. Put the style in one place (a theme block, a `filter` object, a single stylesheet section) so the next filter can replace it cleanly. If a filter is already applied, remove it before applying the new one.
-9. Finish with one line: which filter, and the two or three changes that carry it.
+9. Finish with one line: which filter, the two or three changes that carry it, and what the clean-up removed.
 
 ## Rules that keep a filtered project good
 
