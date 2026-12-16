@@ -1,0 +1,35 @@
+/* Bitnuary banner, shared by january.html and community.html.
+   A tidy January grid: each day's tile pops in one after another, holds, then lifts off in the same order. */
+.bnb { --b0: #ff5a36; --b1: #67b5fa; --b2: #f1af0f; --b3: #f7b2a4; position: relative; overflow: hidden; border-radius: 28px; background: var(--b1); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: clamp(24px, 5vw, 72px); align-items: center; padding: clamp(32px, 5vw, 64px); min-height: clamp(380px, 44vw, 520px); }
+.bnb .bnb-when, .bnb .bnb-cap { color: #fff; }
+.bnb.bnb .bnb-when { margin: 0 0 16px; font: 500 0.8rem/1 "DM Mono", monospace; letter-spacing: 0.06em; text-transform: uppercase; }
+.bnb.bnb .bnb-title { margin: 0; font: 400 clamp(3.4rem, 8.4vw, 7rem)/0.95 "Geom", sans-serif; letter-spacing: -0.045em; color: #fff; }
+.bnb.bnb .bnb-title span { color: var(--b2); }
+.bnb.bnb .bnb-cap { margin: 14px 0 0; font: 300 clamp(1.3rem, 2.4vw, 1.9rem)/1.2 "Geom", sans-serif; letter-spacing: -0.02em; }
+.bnb.bnb .bnb-count { display: inline-flex; align-items: center; margin-top: 26px; font: 500 0.8rem/1 "DM Mono", monospace; letter-spacing: 0.04em; text-transform: uppercase; background: #1a1a1a; color: #fff; padding: 11px 15px; border-radius: 999px; }
+.bnb.bnb .bnb-count i { width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--b0); animation: bnb-pulse 1.4s ease-in-out infinite; }
+@keyframes bnb-pulse { 50% { opacity: .25; } }
+
+.bnb-month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(5px, 0.8vw, 9px); }
+.bnb-month b { font: 500 0.66rem/1 "DM Mono", monospace; text-align: center; opacity: .75; padding-bottom: 4px; }
+.bnb-month s { aspect-ratio: 1; }
+.bnb-month span { position: relative; aspect-ratio: 1; border-radius: 26%; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); }
+.bnb-month span em { position: absolute; top: 12%; left: 14%; font: 500 0.6rem/1 "DM Mono", monospace; font-style: normal; opacity: .6; }
+.bnb-month span i { position: absolute; inset: 0; border-radius: inherit; background: var(--tc); display: grid; place-items: center; transform: scale(0); opacity: 0; animation: bnb-day 12s cubic-bezier(.3, 1.5, .5, 1) infinite; animation-delay: calc(var(--n) * .24s); }
+.bnb-month span i svg { width: 56%; height: 56%; fill: var(--sc); }
+@keyframes bnb-day {
+  0% { transform: scale(0) rotate(-25deg); opacity: 0; }
+  3% { transform: scale(1) rotate(0); opacity: 1; }
+  78% { transform: scale(1) rotate(0); opacity: 1; }
+  83% { transform: translateY(-40%) rotate(14deg) scale(.6); opacity: 0; }
+  100% { transform: scale(0); opacity: 0; }
+}
+@media (max-width: 760px) {
+  .bnb { grid-template-columns: minmax(0, 1fr); text-align: center; border-radius: 20px; padding: 28px 20px 32px; gap: 26px; }
+  .bnb.bnb .bnb-when { font-size: 0.68rem; }
+  .bnb-month { order: -1; max-width: 330px; margin: 0 auto; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bnb-month span i { animation: none; transform: none; opacity: 1; }
+  .bnb-count i { animation: none; }
+}
