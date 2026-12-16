@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Differ Studio — Calendar lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&family=Space+Grotesk:wght@400;600;700&family=DM+Mono:wght@400&family=Fredoka:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root { --bg: #1a1a1a; --ink: #f5f3ef; --muted: #9a958c; --card: #242322; --line: #2f2e2c; --paper: #f5f3ef; --yolk: #f1af0f; color-scheme: dark; }
+    .lab-head { max-width: 1280px; margin: 0 auto; padding: 56px 24px 8px; }
+    .lab-head p { margin: 0; color: var(--muted); font: 400 0.85rem/1.5 "DM Mono", monospace; }
+    section.c { max-width: 1280px; margin: 0 auto; padding: 64px 24px 40px; border-bottom: 1px solid var(--line); }
+    section.c header { display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; margin-bottom: 26px; }
+    section.c header .k { font: 400 0.8rem/1 "DM Mono", monospace; color: var(--muted); }
+    section.c header h2 { margin: 0; font: 300 clamp(1.8rem, 4vw, 2.6rem)/1 "Geom", sans-serif; letter-spacing: -0.02em; }
+    section.c header p { flex-basis: 100%; margin: 6px 0 0; max-width: 62ch; color: var(--muted); line-height: 1.5; }
+    .dow, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+    .dow { margin-bottom: 8px; }
+    .dow span { font: 400 0.72rem/1 "DM Mono", monospace; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-left: 4px; }
+    .grid > * { aspect-ratio: 1; }
+    .say { margin-top: 18px; min-height: 3.2em; font: 300 clamp(1.2rem, 2.2vw, 1.7rem)/1.3 "Geom", sans-serif; }
+    .say b { font-weight: 300; color: var(--yolk); }
+
+    /* 1 Paintings */
+    .pt { position: relative; border: 0; padding: 0; border-radius: 14px; overflow: hidden; background: #2a2927; color: var(--paper); cursor: pointer; font: inherit; }
+    .pt .n { position: absolute; top: 9px; left: 11px; font: 300 clamp(1rem, 2.4vw, 1.9rem)/1 "Geom", sans-serif; z-index: 2; }
+    .pt canvas { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); transition: clip-path 0.9s cubic-bezier(.3,0,.2,1); }
+    .pt.open canvas { clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); }
+    .pt.open .n { text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+    .pt .w { position: absolute; left: 8px; bottom: 8px; z-index: 2; max-width: calc(100% - 16px); background: rgba(20,20,20,.78); color: #fff; border-radius: 999px; padding: 5px 9px; font: 500 clamp(0.6rem, 1.1vw, 0.85rem)/1 "Fredoka", sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity 0.3s 0.6s; }
+    .pt.open .w { opacity: 1; }
+    .pt.today { background: var(--paper); color: #1a1a1a; box-shadow: 0 0 0 3px var(--yolk); }
+    .pt.today::after { content: "tap"; position: absolute; right: 10px; bottom: 9px; font: 400 0.7rem/1 "DM Mono", monospace; color: #8a857c; }
+    .pt.today.open::after { display: none; }
+    .pt.locked { background: #222120; color: #4c4945; cursor: default; }
+
+    /* 2 Tear-off pad */
+    .pad-wrap { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 48px; align-items: start; }
+    .pad { position: relative; aspect-ratio: 4 / 5; user-select: none; touch-action: none; }
+    .sheet { position: absolute; inset: 0; border-radius: 6px 6px 18px 18px; background: var(--paper); color: #1a1a1a; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 2px 0 #d8d3c8, 0 4px 0 #c9c3b6, 0 6px 0 #b9b2a4; }
+    .sheet::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 26px; border-radius: 6px 6px 0 0; background: repeating-linear-gradient(90deg, transparent 0 10px, rgba(0,0,0,.18) 10px 12px) bottom / 100% 2px no-repeat, #e6e1d5; }
+    .sheet .m { font: 400 0.8rem/1 "DM Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #8a857c; }
+    .sheet .big { font: 300 clamp(7rem, 18vw, 11rem)/0.9 "Geom", sans-serif; letter-spacing: -0.06em; margin: 8px 0; }
+    .sheet .dw { font: 400 0.95rem/1 "Space Grotesk", sans-serif; }
+    .sheet.under { box-shadow: none; }
+    .sheet.under .word { font: 300 clamp(2rem, 5vw, 3rem)/1 "Geom", sans-serif; letter-spacing: -0.03em; padding: 0 24px; text-align: center; }
+    .sheet.under .line { margin-top: 14px; padding: 0 30px; text-align: center; color: #5d5951; line-height: 1.4; }
+    .sheet.top { cursor: grab; transform-origin: 50% 0; transition: transform 0.15s; }
+    .sheet.top.gone { transition: transform 0.9s cubic-bezier(.5,0,.8,.6), opacity 0.9s; transform: translate(var(--dx, 40px), 120%) rotate(var(--rot, 14deg)); opacity: 0; pointer-events: none; }
+    .pad .hint { position: absolute; left: 0; right: 0; bottom: -34px; text-align: center; font: 400 0.8rem/1 "DM Mono", monospace; color: var(--muted); }
+    .pile { display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; }
+    .pile .stub { width: 92px; padding: 10px; border-radius: 6px; background: var(--paper); color: #1a1a1a; transform: rotate(var(--r)); box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+    .pile .stub b { display: block; font: 300 1.5rem/1 "Geom", sans-serif; }
+    .pile .stub span { font: 500 0.72rem/1.2 "Fredoka", sans-serif; }
+    .tomorrow { margin-top: 18px; font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; min-height: 44px; }
+
+    /* 3 Scratch */
+    .sc { position: relative; border-radius: 14px; overflow: hidden; background: var(--yolk); color: #1b1b1b; touch-action: none; }
+    .sc .w { position: absolute; inset: 0; padding: 10px; display: flex; flex-direction: column; justify-content: flex-end; font: 500 clamp(0.62rem, 1.4vw, 1.05rem)/1.05 "Fredoka", sans-serif; }
+    .sc .w i { position: absolute; top: 8px; left: 10px; font: 400 0.7rem/1 "DM Mono", monospace; font-style: normal; opacity: .6; }
+    .sc canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; transition: opacity 0.5s; }
+    .sc.done canvas { opacity: 0; pointer-events: none; }
+    .sc.locked { background: #222120; }
+    .sc.locked .w { display: none; }
+    .sc.locked canvas { cursor: default; opacity: .25; }
+
+    /* 4 Constellation */
+    .sky { position: relative; border-radius: 22px; overflow: hidden; background: radial-gradient(120% 90% at 50% 110%, #24304f 0%, #121626 55%, #0b0d16 100%); }
+    .sky svg { display: block; width: 100%; height: auto; }
+    .sky .star { cursor: pointer; }
+    .sky .star circle.core { fill: #fff; transition: r 0.4s, opacity 0.4s; }
+    .sky .star.locked { cursor: default; }
+    .sky .star.locked circle.core { opacity: 0.25; }
+    .sky .star.today circle.halo { fill: none; stroke: var(--yolk); stroke-width: 1.5; animation: halo 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes halo { 50% { opacity: 0.25; transform: scale(1.6); } }
+    .sky .star.lit circle.core { filter: drop-shadow(0 0 6px #fff7d6); }
+    .sky text { fill: #d9d6cc; font: 400 11px "DM Mono", monospace; pointer-events: none; }
+    .sky text.word { fill: #fff; font: 500 15px "Fredoka", sans-serif; }
+    .sky path.link { fill: none; stroke: var(--yolk); stroke-width: 1.5; stroke-linecap: round; opacity: 0.85; }
+    .sky .legend { position: absolute; left: 18px; bottom: 14px; font: 400 0.78rem/1.4 "DM Mono", monospace; color: #9aa3bd; }
+
+    @media (max-width: 760px) {
+      .pad-wrap { grid-template-columns: minmax(0, 1fr); }
+      .pad { max-width: 320px; margin: 0 auto; }
+    }
+    @media (max-width: 600px) {
+      section.c { padding: 48px 14px 32px; }
+      .dow, .grid { gap: 5px; }
+      .pt, .sc { border-radius: 9px; }
+      .pt .n { top: 5px; left: 6px; }
+      .pt .w { left: 3px; bottom: 3px; padding: 3px 5px; font-size: 0.5rem; }
+      .pt.today::after { display: none; }
+      .sc .w { padding: 4px; font-size: 0.55rem; }
+      .sc .w i { display: none; }
+      .sky text { font-size: 18px; }
+      .sky text.word { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="inner">
+      <a class="brand" href="index.html" aria-label="Differ Studio"><span class="logo"></span><span class="sub">studio</span></a>
+      <a class="link" href="index.html">Ideas</a>
+      <a class="link" href="january.html" aria-current="page">January</a>
+      <a class="link" href="inspiration.html">Inspiration</a>
+      <a class="link" href="filters.html">Filters</a>
+    </div>
+  </nav>
+
+  <div class="lab-head"><p>Calendar lab · four ways to open a day · pretending today is Tuesday 12 January</p></div>
+
+  <section class="c" id="paintings">
+    <header><span class="k">01</span><h2>Thirty-one paintings</h2>
+      <p>Each day is the Sky Valley scene in a different Filter Deck style. Tap today and the painting opens out from your finger. By the 31st the month is a gallery.</p></header>
+    <div class="dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <div class="grid" id="g1"></div>
+    <p class="say" id="say1"></p>
+  </section>
+
+  <section class="c" id="tearoff">
+    <header><span class="k">02</span><h2>Tear-off pad</h2>
+      <p>One page a day, like a desk calendar. Pull today's page down and it tears off. The word is underneath, and the torn pages pile up beside the pad.</p></header>
+    <div class="pad-wrap">
+      <div>
+        <div class="pad" id="pad"></div>
+        <div style="margin-top:46px;text-align:center"><button class="tomorrow" id="tmr">Pretend it's tomorrow</button></div>
+      </div>
+      <div class="pile" id="pile"></div>
+    </div>
+  </section>
+
+  <section class="c" id="scratch">
+    <header><span class="k">03</span><h2>Scratch card</h2>
+      <p>Every day is a scratch-off. Rub today's tile with your finger or mouse to find the word. The days you've already scratched stay yellow.</p></header>
+    <div class="dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <div class="grid" id="g3"></div>
+  </section>
+
+  <section class="c" id="sky">
+    <header><span class="k">04</span><h2>Your January sky</h2>
+      <p>Each day is a star. Today's star blinks until you tap it. Every bit you make draws a line to the last one, so by February your days have made a constellation of their own.</p></header>
+    <div class="sky" id="skybox"></div>
+    <p class="say" id="say4"></p>
+  </section>
+
+  <script src="filters-deck/filters.js"></script>
+  <script src="filters-deck/lenses.js"></script>
+  <script src="filters-deck/more.js"></script>
+  <script src="filters-deck/craft.js"></script>
+  <script src="filters-deck/art.js"></script>
+  <script src="filters-deck/polish1.js"></script>
+  <script src="filters-deck/polish2.js"></script>
+  <script src="filters-deck/polish3.js"></script>
+  <script src="filters-deck/polish4.js"></script>
+  <script src="filters-deck/polish5.js"></script>
+  <script src="filters-deck/polish6.js"></script>
+  <script src="filters-deck/polish7.js"></script>
+  <script src="filters-deck/polish8.js"></script>
+  <script src="filters-deck/polish9.js"></script>
+  <script src="filters-deck/polish10.js"></script>
+  <script src="filters-deck/polish11.js"></script>
+  <script src="filters-deck/polish12.js"></script>
+  <script src="filters-deck/polish13.js"></script>
+  <script src="filters-deck/polish14.js"></script>
+  <script src="filters-deck/polish15.js"></script>
+  <script src="filters-deck/polish16.js"></script>
+  <script src="filters-deck/polish17.js"></script>
+  <script src="filters-deck/polish18.js"></script>
+  <script src="filters-deck/polish19.js"></script>
+  <script>
+    // Same 31 words as january.html
+    const DAYS = [
+      ["Fresh start", "Something that starts over every time it's opened."], ["Tiny", "The smallest bit you can make. One shape, one tap."],
+      ["Diff day", "Diff a bit someone posted this week. Change one thing."], ["Weather", "The weather inside a room, a mug or a person."],
+      ["Ten minutes", "Set a timer for ten minutes. Post whatever exists when it rings."], ["Two hands", "Something that needs two fingers, or two people."],
+      ["Kitchen", "A thing from your kitchen that does something it shouldn't."], ["Slow", "Something that takes a whole minute to happen."],
+      ["Collection", "Things you keep. Buttons, tickets, stones, voice notes."], ["Diff day", "Diff a bit from this week that you wish you'd made."],
+      ["One sound", "A bit that makes one noise, and makes it well."], ["Mistake", "Start with something broken and keep the bug."],
+      ["For someone", "Make it for one person, then send it to them."], ["Map", "A map of somewhere that only exists to you."],
+      ["One rule", "A game with exactly one rule."], ["Night", "Turn the lights off."],
+      ["Diff day", "Diff your own day 1. What do you know now that you didn't?"], ["Grow", "Something that is a little bigger every time you come back."],
+      ["Ugly", "Make it ugly on purpose. Commit."], ["Letters", "Words you can touch, pull or knock over."],
+      ["Copycat", "Something that copies whatever you do, badly."], ["Useless machine", "A machine whose only job is something pointless."],
+      ["Tilt", "Something that lives in your pocket and moves when you do."], ["Diff day", "Diff a stranger's bit, one you'd never have thought of."],
+      ["Memory", "A moment you don't want to forget."], ["Crowd", "Something that gets better the more people tap it."],
+      ["Paper", "Fold it, tear it, crumple it."], ["Secret", "Hide something. Let people find it."],
+      ["Loop", "Something with no end."], ["Again", "Remake your favourite bit from this month, from scratch."],
+      ["Next January", "A bit to open on 1 January 2028."],
+    ];
+    const TODAY = 12;
+    const PADS = "<span></span>".repeat(4); // 1 Jan 2027 is a Friday
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const weekday = (d) => new Date(Date.UTC(2027, 0, d)).toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" });
+    const line = (d) => `<b>${d} · ${esc(DAYS[d - 1][0])}.</b> ${esc(DAYS[d - 1][1])}`;
+
+    // 1 Paintings: one Filter Deck style per day
+    const STYLE = ["riso", "cutpaper", "woodcut", "gouache", "ukiyoe", "blueprint", "stitched", "cyano", "pastel", "delft", "bauhaus", "dither", "inkwash", "morris", "nouveau", "neon", "deco", "lino", "washi", "fauve", "plotter", "charcoal", "midcentury", "crossstitch", "turner", "citypop", "swiss", "tesserae", "bit16", "goldleaf", "polaroid"];
+    const g1 = document.getElementById("g1"), say1 = document.getElementById("say1");
+    g1.innerHTML = PADS + DAYS.map(([w], i) => {
+      const d = i + 1, cls = d < TODAY ? "open" : d === TODAY ? "today" : "locked";
+      return `<button class="pt ${cls}" data-d="${d}" aria-label="Day ${d}"><span class="n">${d}</span><span class="w">${esc(w)}</span></button>`;
+    }).join("");
+    const paint = (btn) => {
+      if (btn.querySelector("canvas")) return;
+      const d = +btn.dataset.d, c = FC.render(FC.byId(STYLE[d - 1]), 240);
+      c.setAttribute("aria-hidden", "true"); btn.prepend(c);
+    };
+    // paint the opened days lazily, a few per frame
+    const queue = [...g1.querySelectorAll(".pt.open, .pt.today")];
+    (function next() { const b = queue.shift(); if (!b) return; paint(b); requestAnimationFrame(next); })();
+    say1.innerHTML = "Today is circled. Tap it.";
+    g1.addEventListener("click", (e) => {
+      const b = e.target.closest(".pt"); if (!b || b.classList.contains("locked")) return;
+      const r = b.getBoundingClientRect();
+      b.style.setProperty("--x", `${e.clientX - r.left}px`); b.style.setProperty("--y", `${e.clientY - r.top}px`);
+      paint(b); requestAnimationFrame(() => b.classList.add("open"));
+      say1.innerHTML = line(+b.dataset.d) + ` <span style="color:var(--muted);font-size:.7em">· ${STYLE[+b.dataset.d - 1]}</span>`;
+    });
+
+    // 2 Tear-off pad
+    let padDay = TODAY;
+    const pad = document.getElementById("pad"), pile = document.getElementById("pile");
+    const stub = (d) => `<div class="stub" style="--r:${((d * 37) % 11) - 5}deg"><b>${d}</b><span>${esc(DAYS[d - 1][0])}</span></div>`;
+    pile.innerHTML = Array.from({ length: TODAY - 1 }, (_, i) => stub(i + 1)).join("");
+    function drawPad() {
+      pad.innerHTML = `<div class="sheet under"><div class="m">Day ${padDay}</div><div class="word">${esc(DAYS[padDay - 1][0])}</div><div class="line">${esc(DAYS[padDay - 1][1])}</div></div>
+        <div class="sheet top"><div class="m">January</div><div class="big">${padDay}</div><div class="dw">${weekday(padDay)}</div></div>
+        <div class="hint">pull down to tear</div>`;
+      const top = pad.querySelector(".sheet.top");
+      let y0 = null;
+      top.addEventListener("pointerdown", (e) => { y0 = e.clientY; top.setPointerCapture(e.pointerId); top.style.transition = "none"; });
+      top.addEventListener("pointermove", (e) => { if (y0 === null) return; const dy = Math.max(0, e.clientY - y0); top.style.transform = `rotate(${Math.min(dy / 8, 10)}deg) translateY(${dy / 4}px)`; });
+      const end = (e) => {
+        if (y0 === null) return; const dy = e.clientY - y0; y0 = null; top.style.transition = "";
+        if (dy > 60 || Math.abs(dy) < 4) { top.style.setProperty("--rot", `${10 + Math.random() * 14}deg`); top.style.setProperty("--dx", `${40 + Math.random() * 60}px`); top.style.transform = ""; top.classList.add("gone"); pad.querySelector(".hint").textContent = ""; }
+        else top.style.transform = "";
+      };
+      top.addEventListener("pointerup", end); top.addEventListener("pointercancel", end);
+    }
+    drawPad();
+    document.getElementById("tmr").onclick = () => {
+      if (padDay >= 31) return;
+      pile.insertAdjacentHTML("beforeend", stub(padDay)); padDay++; drawPad();
+      if (padDay === 31) document.getElementById("tmr").disabled = true;
+    };
+
+    // 3 Scratch cards
+    const g3 = document.getElementById("g3");
+    g3.innerHTML = PADS + DAYS.map(([w], i) => {
+      const d = i + 1, cls = d < TODAY ? "done" : d === TODAY ? "" : "locked";
+      return `<div class="sc ${cls}" data-d="${d}"><div class="w"><i>${d}</i>${esc(w)}</div><canvas aria-label="Scratch day ${d}"></canvas></div>`;
+    }).join("");
+    g3.querySelectorAll(".sc").forEach((tile) => {
+      const c = tile.querySelector("canvas"), d = +tile.dataset.d;
+      const W = 200; c.width = c.height = W; const g = c.getContext("2d");
+      // foil: grey with a fine grain, number on top
+      g.fillStyle = "#b9b6af"; g.fillRect(0, 0, W, W);
+      for (let k = 0; k < 2600; k++) { g.fillStyle = Math.random() < 0.5 ? "#cfccc5" : "#a3a09a"; g.fillRect(Math.random() * W, Math.random() * W, 2, 2); }
+      g.fillStyle = "#3a3936"; g.font = "300 64px Geom, sans-serif"; g.fillText(String(d), 18, 78);
+      if (tile.classList.contains("locked") || tile.classList.contains("done")) return;
+      g.font = "400 15px 'DM Mono', monospace"; g.fillText("scratch me", 18, 182);
+      let down = false;
+      const rub = (e) => {
+        if (!down) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * W / r.height;
+        g.globalCompositeOperation = "destination-out"; g.beginPath(); g.arc(x, y, 18, 0, 7); g.fill();
+      };
+      c.addEventListener("pointerdown", (e) => { down = true; c.setPointerCapture(e.pointerId); rub(e); });
+      c.addEventListener("pointermove", rub);
+      c.addEventListener("pointerup", () => {
+        down = false; const px = g.getImageData(0, 0, W, W).data; let clear = 0;
+        for (let k = 3; k < px.length; k += 16) if (px[k] === 0) clear++;
+        if (clear / (px.length / 16) > 0.45) tile.classList.add("done");
+      });
+    });
+
+    // 4 Sky: 31 stars on a seeded scatter, today blinks, made days join up
+    const box = document.getElementById("skybox"), say4 = document.getElementById("say4");
+    const W4 = 1200, H4 = 560;
+    let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const P = []; // spread with rejection so stars don't crowd
+    while (P.length < 31) { const p = [70 + rnd() * (W4 - 140), 60 + rnd() * (H4 - 150)]; if (P.every((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) > 110)) P.push(p); }
+    const MADE = new Set([1, 2, 4, 5, 7, 8, 11]); // a pretend person's made days so far
+    const dust = Array.from({ length: 140 }, () => `<circle cx="${(rnd() * W4).toFixed(0)}" cy="${(rnd() * H4).toFixed(0)}" r="${(rnd() * 0.9 + 0.3).toFixed(2)}" fill="#fff" opacity="${(rnd() * 0.35 + 0.1).toFixed(2)}"/>`).join("");
+    function drawSky(sel) {
+      const made = [...MADE].sort((a, b) => a - b);
+      const path = made.length > 1 ? `<path class="link" d="M${made.map((d) => P[d - 1].join(" ")).join(" L")}"/>` : "";
+      const stars = P.map(([x, y], i) => {
+        const d = i + 1, st = d > TODAY ? "locked" : d === TODAY ? "today" : "lit";
+        const r = d > TODAY ? 2 : MADE.has(d) ? 5 : 3.4;
+        return `<g class="star ${st}" data-d="${d}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)})">
+          <circle r="22" fill="transparent"/>${d === TODAY ? '<circle class="halo" r="12"/>' : ""}<circle class="core" r="${r}"/>
+          <text x="9" y="-9">${d}</text>${sel === d ? `<text class="word" x="9" y="16">${esc(DAYS[d - 1][0])}</text>` : ""}</g>`;
+      }).join("");
+      box.innerHTML = `<svg viewBox="0 0 ${W4} ${H4}" role="img" aria-label="January as a night sky">${dust}${path}${stars}</svg><div class="legend">yellow line · the days you made something</div>`;
+    }
+    drawSky(null);
+    say4.innerHTML = "Tap today's blinking star.";
+    box.addEventListener("click", (e) => {
+      const s = e.target.closest(".star"); if (!s || s.classList.contains("locked")) return;
+      const d = +s.dataset.d;
+      if (d === TODAY) MADE.add(d); // in the real page this would follow "I made this one"
+      drawSky(d); say4.innerHTML = line(d);
+    });
+  </script>
+</body>
+</html>
