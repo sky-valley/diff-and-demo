@@ -1,6 +1,6 @@
-# Diff & Demo
+# Differ Studio
 
-Pages for the Diff & Demo meetup.
+Pages for Differ Studio (started as the Diff & Demo meetup site).
 
 - `index.html`: Ideas (the landing page), prompts for people who are stuck on what to build, a "Draw a card" deck (the printed creative coding prompt cards, in the `DECK` list), plus "Formats to steal" (participation formats with visuals). Images live in `images/`
 - `january.html`: A bit a day, the January 2027 creativity challenge. A door per day opens on its date (London time); the words are the `DAYS` list. Add `?peek` to the URL to open every door early. Pace and "made" ticks are kept in the visitor's browser only
