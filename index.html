@@ -352,6 +352,7 @@
     .hero.prim .board { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; justify-self: end; }
     .hero.prim .board i { position: absolute; left: 0; top: 0; transition: transform .9s cubic-bezier(.7,-0.25,.25,1.3), width .9s cubic-bezier(.7,-0.25,.25,1.3), height .9s cubic-bezier(.7,-0.25,.25,1.3), border-radius .9s, clip-path .9s cubic-bezier(.7,-0.25,.25,1.3), background .6s, opacity .6s; }
     .stuck .prompt[hidden] { display: none; }
+    .stuck.by-kind .prompt .cap { display: none; }
     .kind-ex { max-width: 1280px; margin: 0 auto; padding: 8px 24px 28px; font: 300 clamp(1.2rem, 1.8vw, 1.5rem)/1.4 "Geom", sans-serif; }
     .kind-ex a { color: var(--ink); text-decoration: underline 1.5px var(--accent); text-underline-offset: 5px; }
     .kind-ex .tk { display: block; margin-bottom: 18px; font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.02em; max-width: 34ch; }
@@ -830,7 +831,7 @@
       ["a question for your group chat", "make a wall where everyone answers", "lanterns.jpg", "junaid", "026dca08-d504-459c-8cea-4dccf3e1d5d7", "Light your wish for 2027", "Lanterns with wishes floating up together"],
       ["a work in-joke", "make it a button people can press", "hunter.jpg", "n", "45c80ce3-8c5e-430b-949a-d24976876f0b", "Hunter · move the steak", "A meme where you move the steak"],
     ];
-    const live = (h, id) => `https://app.getdiffer.com/embed/@${h}/bit/${id}`;
+    const live = (h, id) => `https://app.getdiffer.com/embed/@${h}/bit/${id}?play=1`; // ?play=1 (differ-app PR 240): runs at once, no foot
     document.getElementById("stuck").innerHTML = STUCK.concat(KIND_EXTRA.map((b) => [...b, "", true]))
       .map(([thing, action, img, handle, id, what, alt, lead, extra]) => `<div class="prompt" data-kind="${KIND_OF[img] || ""}"${extra ? " data-extra hidden" : ""}>
         <div class="still">${extra ? `<iframe data-src="${live(handle, id)}"` : `<iframe src="${live(handle, id)}"`} title="${esc(what)} by @${handle}" loading="lazy" allow="autoplay; fullscreen; microphone; camera; clipboard-write" allowfullscreen></iframe></div>
@@ -882,6 +883,52 @@
           st.borderRadius = r; st.clipPath = clip; st.background = c === "ink" ? "var(--ink)" : `var(--c${c})`; st.opacity = o; st.zIndex = k === 0 && sunBehind ? 0 : k + 1;
         });
       };
+      // Loops for the other kinds: each frame is a pose; pieces left out fade away
+      const HD = "999px 999px 0 0", R = "18px";
+      const bar = (x, h, c) => [x, 96 - h, 18, h, "8px 8px 0 0", SQ, c, 1];
+      const dot = (x, h) => [x + 3, 82 - h, 12, 12, "50%", SQ, "ink", 1];
+      const dataFrame = (hs) => [bar(6, hs[0], 0), bar(29, hs[1], 1), bar(52, hs[2], 3), bar(75, hs[3], 2), dot([6, 29, 52, 75][hs.indexOf(Math.max(...hs))], Math.max(...hs))];
+      const grid = [[4, 4], [52, 4], [52, 52], [4, 52]];
+      const gameFrame = (n) => [0, 1, 2, 3].map((k) => { const [x, y] = grid[(k + n) % 4]; return [x, y, 44, 44, k % 2 ? "50%" : R, SQ, k, 1, n * 90]; });
+      const CL = [[30, 30, 40, 40, 0], [6, 12, 34, 34, 1], [60, 8, 34, 34, 2], [8, 58, 34, 34, 3], [58, 58, 34, 34, 1], [38, 2, 24, 24, 3]];
+      const IN = [[30, 30], [-40, 10], [110, 0], [-40, 70], [110, 70], [38, -40]];
+      const sharedFrame = (n) => CL.map(([x, y, w, h, c], k) => k < n ? [x, y, w, h, "50%", SQ, c, 0.92] : [IN[k][0], IN[k][1], w, h, "50%", SQ, c, 0]);
+      const LOOPS = {
+        Worlds: [
+          [[30, 28, 40, 62, HD, SQ, 1, 1], [44, 42, 12, 12, "50%", SQ, 2, 1], [30, 66, 40, 24, "0", VUP, 0, 1], [43, 76, 14, 14, HD, SQ, 3, 1]],
+          [[0, 0, 100, 100, HD, SQ, 1, 1], [20, 18, 22, 22, "50%", SQ, 2, 1], [-10, 50, 120, 50, "0", VUP, 0, 1], [40, 80, 20, 20, HD, SQ, 3, 0]],
+          [[0, 0, 100, 100, "0", SQ, 1, 1], [64, 10, 22, 22, "50%", SQ, 2, 1], [-24, 54, 96, 46, "0", VUP, 0, 1], [36, 60, 84, 40, "0", VUP, 3, 1]],
+          [[0, 0, 100, 100, "0", SQ, 1, 1], [76, 40, 22, 22, "50%", SQ, 2, 1], [-40, 54, 96, 46, "0", VUP, 0, 1], [16, 56, 84, 44, "0", VUP, 3, 1]],
+        ],
+        Data: [dataFrame([36, 62, 48, 84]), dataFrame([70, 30, 80, 44]), dataFrame([24, 46, 68, 90]), dataFrame([56, 82, 30, 60])],
+        Gifts: [
+          [[10, 44, 80, 52, "14px", SQ, 0, 1], [44, 44, 12, 52, "0", SQ, 2, 1], [6, 36, 88, 14, "10px", SQ, 3, 1], [30, 10, 40, 28, HD, SQ, 2, 1], [40, 56, 20, 20, "50%", SQ, 1, 0]],
+          [[10, 44, 80, 52, "14px", SQ, 0, 1], [44, 44, 12, 52, "0", SQ, 2, 1], [6, 22, 88, 14, "10px", SQ, 3, 1, -10], [30, -4, 40, 28, HD, SQ, 2, 1, -10], [40, 40, 20, 20, "50%", SQ, 1, 1]],
+          [[10, 44, 80, 52, "14px", SQ, 0, 1], [44, 44, 12, 52, "0", SQ, 2, 1], [58, 4, 44, 12, "10px", SQ, 3, 1, 28], [70, -14, 24, 18, HD, SQ, 2, 1, 28], [32, 8, 36, 36, "50%", SQ, 1, 1]],
+          [[10, 44, 80, 52, "14px", SQ, 0, 1], [44, 44, 12, 52, "0", SQ, 2, 1], [58, 4, 44, 12, "10px", SQ, 3, 1, 28], [70, -14, 24, 18, HD, SQ, 2, 1, 28], [26, 2, 48, 42, "0", VUP, 1, 1]],
+        ],
+        Shared: [sharedFrame(1), sharedFrame(2), sharedFrame(3), sharedFrame(4), sharedFrame(5), sharedFrame(6)],
+        Quizzes: [
+          [[22, 2, 56, 78, "50%", SQ, 1, 1], [40, 26, 20, 20, "50%", SQ, 2, 0], [6, 86, 40, 10, "99px", SQ, 3, 1], [54, 86, 40, 10, "99px", SQ, 3, 1]],
+          [[22, 2, 56, 78, "50%", SQ, 1, 1], [40, 26, 20, 20, "50%", SQ, 2, 0], [4, 84, 44, 14, "99px", SQ, 0, 1], [54, 86, 40, 10, "99px", SQ, 3, 0.4]],
+          [[22, 2, 56, 78, "50%", SQ, 1, 1], [32, 18, 36, 36, "50%", SQ, 2, 1], [4, 84, 44, 14, "99px", SQ, 0, 1], [54, 86, 40, 10, "99px", SQ, 3, 0.4]],
+          [[22, 2, 56, 78, "50%", SQ, 1, 1], [36, 22, 28, 28, "50%", SQ, 2, 0], [6, 86, 40, 10, "99px", SQ, 3, 0.4], [52, 84, 44, 14, "99px", SQ, 0, 1]],
+          [[22, 2, 56, 78, "50%", SQ, 1, 1], [30, 20, 40, 34, "0", VUP, 0, 1], [6, 86, 40, 10, "99px", SQ, 3, 0.4], [52, 84, 44, 14, "99px", SQ, 0, 1]],
+        ],
+        Toys: [
+          [[28, 62, 44, 34, R, SQ, 0, 1], [33, 32, 34, 30, R, SQ, 1, 1], [38, 6, 24, 26, R, SQ, 2, 1], [76, 76, 18, 18, "50%", SQ, 3, 1]],
+          [[28, 62, 44, 34, R, SQ, 0, 1], [36, 32, 34, 30, R, SQ, 1, 1, 6], [54, 2, 24, 26, R, SQ, 2, 1, 30], [44, 76, 18, 18, "50%", SQ, 3, 1]],
+          [[10, 58, 38, 38, R, SQ, 0, 1, -8], [50, 56, 40, 40, R, SQ, 1, 1, 12], [70, 26, 26, 28, R, SQ, 2, 1, 70], [8, 30, 18, 18, "50%", SQ, 3, 1]],
+          [[10, 58, 38, 38, R, SQ, 0, 1, -8], [24, 24, 36, 32, R, SQ, 1, 1, -4], [48, 4, 26, 28, R, SQ, 2, 1, 8], [70, 76, 18, 18, "50%", SQ, 3, 1]],
+        ],
+        Jokes: [
+          [[10, 66, 80, 22, "99px", SQ, 3, 1], [22, 34, 56, 44, HD, SQ, 0, 1], [44, 40, 12, 12, "50%", SQ, 2, 0], [44, 40, 12, 12, "50%", SQ, 1, 0], [44, 40, 12, 12, "50%", SQ, 2, 0], [44, 40, 12, 12, "50%", SQ, 1, 0]],
+          [[10, 66, 80, 22, "99px", SQ, 3, 1], [22, 58, 56, 20, HD, SQ, 0, 1], [8, 12, 14, 14, "50%", SQ, 2, 1], [78, 6, 12, 12, "50%", SQ, 1, 1], [20, 36, 10, 10, "50%", SQ, 1, 1], [70, 32, 16, 16, "50%", SQ, 2, 1]],
+          [[10, 66, 80, 22, "99px", SQ, 3, 1], [22, 34, 56, 44, HD, SQ, 0, 1], [-4, -4, 8, 8, "50%", SQ, 2, 0], [96, -6, 8, 8, "50%", SQ, 1, 0], [-6, 30, 8, 8, "50%", SQ, 1, 0], [98, 26, 8, 8, "50%", SQ, 2, 0]],
+        ],
+        Games: [gameFrame(0), gameFrame(1), gameFrame(2), gameFrame(3)],
+      };
+      KINDS.forEach((k) => { if (LOOPS[k[0]]) k[2] = LOOPS[k[0]]; });
       // A kind's picture is one pose, or a list of frames that loop while the kind is picked
       const frames = (k) => (Array.isArray(KINDS[k][2][0][0]) ? KINDS[k][2] : [KINDS[k][2]]);
       kbar.innerHTML = KINDS.map(([n], i) => `<button type="button" data-k="${i}">${n}</button>`).join("");
@@ -893,6 +940,7 @@
       const loop = (k) => { clearInterval(timer); f = 0; pose(frames(k)[0], false); if (still || frames(k).length < 2) return; timer = setInterval(() => { f = (f + 1) % frames(k).length; pose(frames(k)[f], false); }, 1500); };
       const showKind = (i) => {
         kind = i; const name = KINDS[i][0];
+        document.getElementById("stuck").classList.toggle("by-kind", i > 0);
         kbar.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.k === i));
         document.querySelectorAll("#stuck .prompt").forEach((a) => {
           a.hidden = i === 0 ? a.hasAttribute("data-extra") : !a.dataset.kind.split(" ").includes(name);
@@ -900,7 +948,7 @@
         });
         const ex = EX[name], exEl = document.querySelector(".kind-ex");
         exEl.hidden = !ex;
-        if (ex) exEl.innerHTML = `<span class="tk">${ex[0]}</span><small>The best ones so far</small><div class="stuck kind-best">` + ex[1].map(([t, h, id]) => `<div class="prompt"><div class="still"><iframe src="https://app.getdiffer.com/embed/@${h}/bit/${id}" title="${t} by @${h}" loading="lazy" allow="autoplay; fullscreen; microphone; camera; clipboard-write" allowfullscreen></iframe></div><small><a href="https://app.getdiffer.com/@${h}/bit/${id}" target="_blank" rel="noopener">${t} · @${h}</a></small></div>`).join("") + `</div>`;
+        if (ex) exEl.innerHTML = `<span class="tk">${ex[0]}</span><small>The best ones so far</small><div class="stuck kind-best">` + ex[1].map(([t, h, id]) => `<div class="prompt"><div class="still"><iframe src="https://app.getdiffer.com/embed/@${h}/bit/${id}?play=1" title="${t} by @${h}" loading="lazy" allow="autoplay; fullscreen; microphone; camera; clipboard-write" allowfullscreen></iframe></div><small><a href="https://app.getdiffer.com/@${h}/bit/${id}" target="_blank" rel="noopener">${t} · @${h}</a></small></div>`).join("") + `</div>`;
         say.textContent = KINDS[i][1]; cyc = 0;
         if (i === 0) { pose(frames(0)[0], false); auto(); } else loop(i);
       };
