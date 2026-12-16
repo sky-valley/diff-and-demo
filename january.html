@@ -7,27 +7,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&family=Space+Grotesk:wght@400;600;700&family=DM+Mono:wght@400&family=Fredoka:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="bitnuary.css" />
+  <script src="bitnuary.js"></script>
   <style>
     /* January wears the site's Primitives colours (Dec 2026): coral, sky, sun, pink */
     :root { --c0: #ff5a36; --c1: #67b5fa; --c2: #f1af0f; --c3: #f7b2a4; --yolk: #f1af0f; --card: rgba(127,127,127,.09); }
 
-    /* Hero: the same sky banner as on Community, days lighting up */
-    .jhero { position: relative; overflow: hidden; max-width: 1232px; margin: 40px auto 0; border-radius: 28px; background: var(--c1); color: #fff; min-height: clamp(380px, 46vw, 540px); display: grid; place-items: center; text-align: center; isolation: isolate; }
-    .jhero .days { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(16, 1fr); gap: 14px; padding: 28px; align-content: space-between; z-index: -1; }
-    .jhero .days i { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 24%; background: var(--tc); transform: rotate(var(--t)); animation: hop 6s infinite; animation-delay: calc(var(--n) * .18s); }
-    .jhero .days i svg { position: absolute; width: 85%; height: 85%; right: -20%; bottom: -20%; fill: rgba(255,255,255,.5); }
-    .jhero .days i.w svg { fill: var(--c1); opacity: .55; }
-    @keyframes hop { 0%, 72%, 100% { transform: rotate(var(--t)); } 80% { transform: translateY(-22%) rotate(calc(var(--t) * -3)); } 88% { transform: translateY(3%) rotate(var(--t)); } }
-    @media (prefers-reduced-motion: reduce) { .jhero .days i { animation: none; } }
-    .jhero h1 { margin: 0; color: #fff; }
-    .jhero h1 span { color: var(--c2); }
-    .jhero .when { margin: 0 0 14px; font: 500 0.8rem/1 "DM Mono", monospace; letter-spacing: 0.06em; text-transform: uppercase; }
-    .jhero .lede { margin: 18px auto 0; max-width: 32ch; font: 300 clamp(1.15rem, 1.8vw, 1.45rem)/1.35 "Geom", sans-serif; }
-    .jhero .count { display: inline-block; margin-top: 22px; font: 500 0.8rem/1 "DM Mono", monospace; letter-spacing: 0.04em; text-transform: uppercase; background: #1a1a1a; color: #fff; padding: 11px 15px; border-radius: 999px; }
-    .jhero .count i { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--c0); animation: pulse 1.4s ease-in-out infinite; }
-    @keyframes pulse { 50% { opacity: .25; } }
-    @media (max-width: 720px) { .jhero { margin: 16px 16px 0; border-radius: 20px; min-height: 420px; } .jhero .days { grid-template-columns: repeat(8, 1fr); gap: 8px; padding: 14px; } .jhero .days i:nth-child(n+17) { display: none; } }
-    @media (prefers-reduced-motion: reduce) { .jhero * { animation: none !important; } }
+    /* Hero: the shared Bitnuary banner (bitnuary.css) */
+    .jhero { max-width: 1232px; margin: 40px auto 0; }
+    @media (max-width: 720px) { .jhero { margin: 16px 16px 0; } }
 
 
     section.j { max-width: 1280px; margin: 0 auto; padding: 72px 24px 24px; }
@@ -157,15 +145,7 @@
     </div>
   </nav>
 
-  <header class="jhero">
-    <span class="days" aria-hidden="true"></span>
-    <div>
-      <p class="when">1–31 January 2027 · On Differ</p>
-      <h1>Bit<span>nuary.</span></h1>
-      <p class="lede">A bit a day.</p>
-      <span class="count" id="count"><i></i><span></span></span>
-    </div>
-  </header>
+  <header class="jhero" id="jhero"></header>
 
   <section class="j intro" aria-label="What this is">
     <p>Poets have NaPoWriMo. Illustrators have Inktober. Songwriters have FAWM. Creative software is a new medium, and it doesn't have one yet.</p>
@@ -374,12 +354,8 @@
       pace = +b.dataset.i; store.set("pace", pace); renderPaces(); renderTally();
     });
 
-    const TILE_SHAPES = ['<circle cx="50" cy="50" r="48"/>', '<path d="M0 100 Q50 0 100 100Z"/>', '<path d="M0 0 L50 100 L100 0 L78 0 L50 58 L22 0Z"/>', '<path d="M0 100 V50 A50 50 0 0 1 100 50 V100Z"/>', '<path d="M50 0 L61 38 L100 38 L68 61 L80 100 L50 76 L20 100 L32 61 L0 38 L39 38Z"/>', '<path d="M0 60 Q25 30 50 60 T100 60 V100 H0Z"/>', '<path d="M50 100 A50 50 0 0 1 50 0 A30 30 0 0 0 50 100Z"/>'];
-    const TILE_COLS = ["#ff5a36", "#f1af0f", "#f7b2a4", "#ffffff"];
-    const tiles = () => Array.from({ length: 31 }, (_, n) => `<i style="--n:${n};--t:${((n * 37) % 7 - 3) * 2}deg;--tc:${TILE_COLS[(n * 5) % 4]}"${(n * 5) % 4 === 3 ? ' class="w"' : ""}><svg viewBox="0 0 100 100">${TILE_SHAPES[(n * 3) % TILE_SHAPES.length]}</svg></i>`).join("");
-    document.querySelector(".jhero .days").innerHTML = tiles();
     const status = document.getElementById("status");
-    document.querySelector("#count span").textContent = todayN ? `Day ${todayN} of 31` : today < "2027-01-01" ? `Starts in ${Math.ceil((Date.parse("2027-01-01T00:00:00Z") - Date.parse(today + "T00:00:00Z")) / 864e5)} days` : "All 31 doors open";
+    document.getElementById("jhero").innerHTML = bitnuaryBanner({ tag: "h1", count: todayN ? `Day ${todayN} of 31` : today < "2027-01-01" ? `Starts in ${Math.ceil((Date.parse("2027-01-01T00:00:00Z") - Date.parse(today + "T00:00:00Z")) / 864e5)} days` : "All 31 doors open" });
     status.innerHTML = peek ? "<b>Peek mode</b>, every door open" : todayN ? `Day <b>${todayN}</b> of 31` : today < "2027-01-01" ? `Starts in <b>${Math.ceil((Date.parse("2027-01-01T00:00:00Z") - Date.parse(today + "T00:00:00Z")) / 864e5)}</b> days` : "All 31 doors open";
 
     renderCal(); renderCard(); renderPaces(); renderTally();
