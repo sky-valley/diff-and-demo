@@ -338,7 +338,7 @@
         
     .pills.kinds button.on { background: #ff5a36; border-color: #ff5a36; color: #fff; }
     .hero.prim .say { margin: 14px 0 0; color: var(--muted); font-size: 1.05rem; line-height: 1.4; min-height: 2.8em; max-width: 34ch; }
-    .hero.prim .board { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; justify-self: end; }
+    .hero.prim .board { position: relative; width: 100%; max-width: 360px; aspect-ratio: 1; justify-self: end; margin-right: 24px; }
     .hero.prim .board i { position: absolute; left: 0; top: 0; transition: transform .9s cubic-bezier(.7,-0.25,.25,1.3), width .9s cubic-bezier(.7,-0.25,.25,1.3), height .9s cubic-bezier(.7,-0.25,.25,1.3), border-radius .9s, clip-path .9s cubic-bezier(.7,-0.25,.25,1.3), background .6s, opacity .6s; }
     .stuck .prompt[hidden] { display: none; }
     .stuck.by-kind .prompt .cap { display: none; }
@@ -347,7 +347,7 @@
     .kind-ex .tk { display: block; margin-bottom: 18px; font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.02em; max-width: 34ch; }
     .kind-ex small { display: block; font: 400 0.78rem/1.3 "DM Mono", monospace; color: var(--muted); margin-bottom: 8px; }
     .stuck .prompt .still { aspect-ratio: 3 / 4 !important; }
-    .stuck .prompt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .stuck .prompt iframe { position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); border: 0; display: block; }
     .stuck .prompt small a { color: inherit; text-decoration: none; }
     .stuck .prompt small a:hover { color: var(--ink); }
     .kind-best { margin-top: 8px; padding: 0 !important; }
@@ -373,7 +373,7 @@
       font-style: normal; font-weight: 400;
       background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 55%, transparent) 62%);
     }
-    .stuck .prompt .still { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 22px; background: #ddd; }
+    .stuck .prompt .still { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 22px; background: transparent; isolation: isolate; transform: translateZ(0); }
     .stuck .prompt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.5s; }
     .stuck .prompt:hover img { transform: scale(1.03); }
     .stuck .prompt small { display: block; margin-top: 10px; font: 400 0.78rem/1.3 "DM Mono", monospace; color: var(--muted); }
@@ -463,7 +463,7 @@
 
   <header class="hero prim">
     <div>
-      <h1>Stuck?<br /><span>Start here.</span></h1>
+      <h1>Every kind<br /><span>of bit.</span></h1>
       <div class="pills kinds" aria-label="Kinds of bit"></div>
       <p class="say"></p>
     </div>
@@ -659,16 +659,17 @@
   </div>
 
   <script>
+    // Start here, ranked 16 Dec from all live bits: craft first, then likes and comments on Differ as the tiebreak, one kind per card
     const STUCK = [
-      ["a joke or a meme", "make it interactive", "leather-jacket.jpg", "erica", "c268ed46-6f14-4f38-a575-c023c13f16cd", "Leather Jacket Effect", "A cartoon dad in a Nvidia jacket with Whole Foods bags and a button that says rip his shirt off"],
-      ["a niche interest", "make it something to play with", "cosmic-distance-ladder.jpg", "erica", "f284e41c-59d1-44a8-b5a0-5b320596b91d", "Cosmic Distance Ladder, after Terence Tao", "Cosmic Distance Ladder: measuring the sky with a stick"],
-      ["something you know by heart", "make it a quiz", "topped-out.jpg", "masoncameron", "715cee68-90b7-4516-8a6c-3953b60c4ce2", "Topped Out, a landmark quiz", "A drawn skyline quiz called Topped Out, question 1 of 10"],
-      ["data", "something fun", "anthropic-2t.jpg", "erica", "220c4e9d-2986-4a14-8efe-d2bc617a2ac2", "Is Anthropic worth $2 trillion?", "A machine diagram of price, compute and revenue, asking Is Anthropic worth $2 trillion?", "Turn data into"],
-      ["an old format", "make it new", "the-orange.jpg", "erica", "e2961c3a-e469-450c-a766-f54b245fcd4e", "The Orange by Wendy Cope, a poem to walk through", "A pixel-art park with the title The Orange, Wendy Cope"],
-      ["a feeling", "make a toy that feels like it", "breathe.jpg", "ion", "2eb00034-c3e5-4daf-a4fd-fab00164381d", "Still, a bubble to breathe with", "A glowing bubble on a pastel sky with the words Breathe in"],
-      ["a toy you loved as a kid", "build it again", "brick-yard.jpg", "jules", "3afe7e1a-2914-4a64-be1c-145180f0a4c3", "Brick Yard, a box of building blocks", "A toy brick garden with a red brick and a button: Tap to build"],
-      ["a piece of memory", "build a world around it", "memory-hall.jpg", "jules", "91b9dc5a-303e-4b76-9c62-71cd9adbff02", "2010s Memory Hall", "A hall of 2010s memories you can walk through"],
-      ["inspiration from nature", "make a print of it", "murmuration.jpg", "masoncameron", "1be9df98-07ac-4e35-8f92-73dbd1e0f552", "Murmuration, a flock you lead and print", "A flock of starlings over reeds, titled Murmuration 001"],
+      ["a piece of research", "make it something to step through", "worms", "erica", "ca865655-5cf5-4bec-89fd-d7eae107913f", "There are no dumb machines", "Does a worm have thoughts?"],
+      ["a thing you use every day", "make it come apart", "watch", "solutionb2u", "0225bd01-1962-4e0b-ac24-a30a3d54a0ef", "How a Watch Works", "A watch you take apart layer by layer"],
+      ["inspiration from nature", "make a game of it", "murmuration.jpg", "masoncameron", "1be9df98-07ac-4e35-8f92-73dbd1e0f552", "Murmuration, 800 starlings to lead", "A flock of starlings over reeds"],
+      ["a painting you love", "walk into it", "painting", "josephw", "00c3008d-966a-4f3e-b41d-049750c2ab56", "A painting within a painting", "Step through a painting into the painting inside it"],
+      ["someone you love", "pack them a gift", "basket", "erica", "748daca0-4c95-4118-819d-66f0a3d29370", "Curious Gifter", "Pack a gift basket and send it"],
+      ["a wish", "make a sky everyone adds to", "lanterns.jpg", "junaid", "026dca08-d504-459c-8cea-4dccf3e1d5d7", "Light your wish for 2027", "Lanterns with wishes floating up together"],
+      ["your name", "make it a font", "font", "erica", "3a4cb6dc-6e9e-4aa2-8bad-c9b18f165b0a", "What font is your name?", "Type your name and get a font you can download"],
+      ["a dataset", "make it something to explore", "aquaterra", "iris", "ce939a1b-2bfb-403a-825d-3e82e5707bc3", "Aquaterra", "Drag the sea down to see the lands history lost"],
+      ["a dare", "make it a button", "killswitch", "rcopestake20", "4c802593-2097-49e5-99da-90422e9beca0", "The kill switch", "Hold the button that breaks production"],
     ];
 
     const CATEGORIES = [
@@ -797,12 +798,15 @@
     const slug = (s) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
     // Stuck prompts
-    const KIND_OF = { "leather-jacket.jpg": "Toys", "cosmic-distance-ladder.jpg": "Explainers", "topped-out.jpg": "Games", "anthropic-2t.jpg": "Stories", "the-orange.jpg": "Stories", "breathe.jpg": "Toys", "brick-yard.jpg": "Toys", "memory-hall.jpg": "Worlds", "murmuration.jpg": "Games", "friend-dispenser.jpg": "Gifts", "museum-of-us.jpg": "Gifts Worlds", "lanterns.jpg": "Shared", "hunter.jpg": "Jokes" };
+    const KIND_OF = { "worms": "Stories", "watch": "Explainers", "murmuration.jpg": "Games", "painting": "Worlds", "basket": "Gifts", "lanterns.jpg": "Shared", "font": "Tools", "aquaterra": "Data", "killswitch": "Jokes", "leather-jacket.jpg": "Jokes", "cosmic-distance-ladder.jpg": "Explainers", "the-orange.jpg": "Stories", "memory-hall.jpg": "Worlds", "friend-dispenser.jpg": "Gifts", "museum-of-us.jpg": "Gifts Worlds", "hunter.jpg": "Jokes" };
     // Shown only under their kind (Erica's kinds list, 16 Dec): [thing, action, img, handle, id, what, alt]
     const KIND_EXTRA = [
       ["a card you would buy in a shop", "make one only your friend could get", "friend-dispenser.jpg", "iris", "0e8d93aa-cd6b-4f5e-8c3c-d605cea1f6bb", "A little love", "An emergency note dispenser for a friend"],
       ["a friendship", "build a museum of it", "museum-of-us.jpg", "masoncameron", "44a91342-71b3-47a3-bf0b-51ccf774afd9", "The Museum of Us", "A museum of a friendship"],
-      ["a question for your group chat", "make a wall where everyone answers", "lanterns.jpg", "junaid", "026dca08-d504-459c-8cea-4dccf3e1d5d7", "Light your wish for 2027", "Lanterns with wishes floating up together"],
+      ["a niche interest", "make it something to play with", "cosmic-distance-ladder.jpg", "erica", "f284e41c-59d1-44a8-b5a0-5b320596b91d", "Cosmic Distance Ladder, after Terence Tao", "Measuring the sky with a stick"],
+      ["an old format", "make it new", "the-orange.jpg", "erica", "e2961c3a-e469-450c-a766-f54b245fcd4e", "The Orange by Wendy Cope", "A poem to walk through"],
+      ["a piece of memory", "build a world around it", "memory-hall.jpg", "jules", "91b9dc5a-303e-4b76-9c62-71cd9adbff02", "2010s Memory Hall", "A hall of 2010s memories"],
+      ["a joke or a meme", "make it interactive", "leather-jacket.jpg", "erica", "c268ed46-6f14-4f38-a575-c023c13f16cd", "Leather Jacket Effect", "Rip his shirt off"],
       ["a work in-joke", "make it a button people can press", "hunter.jpg", "n", "45c80ce3-8c5e-430b-949a-d24976876f0b", "Hunter · move the steak", "A meme where you move the steak"],
     ];
     const live = (h, id) => `https://app.getdiffer.com/embed/@${h}/bit/${id}?play=1`; // ?play=1 (differ-app PR 240): runs at once, no foot
@@ -828,6 +832,7 @@
         ["Data", "Real numbers you can play with.", [[6, 60, 18, 36, "8px 8px 0 0", SQ, 0, 1], [29, 34, 18, 62, "8px 8px 0 0", SQ, 1, 1], [52, 48, 18, 48, "8px 8px 0 0", SQ, 3, 1], [75, 12, 18, 84, "8px 8px 0 0", SQ, 2, 1]]],
         ["Gifts", "Make it for one person, then send it.", [[10, 38, 80, 58, "14px", SQ, 0, 1], [44, 38, 12, 58, "0", SQ, 2, 1], [6, 30, 88, 14, "10px", SQ, 3, 1], [30, 4, 40, 28, "999px 999px 0 0", SQ, 2, 1]]],
         ["Shared", "Everyone adds to it; it keeps growing.", [[8, 8, 50, 50, "50%", SQ, 0, .9], [42, 8, 50, 50, "50%", SQ, 1, .9], [8, 42, 50, 50, "50%", SQ, 2, .9], [42, 42, 50, 50, "50%", SQ, 3, .9]]],
+        ["Tools", "Something useful you come back to.", [[8, 22, 84, 4, "99px", SQ, "ink", 1], [20, 14, 20, 20, "50%", SQ, 0, 1], [8, 46, 84, 4, "99px", SQ, "ink", 1], [60, 38, 20, 20, "50%", SQ, 1, 1], [8, 66, 84, 30, "14px", SQ, 2, 1]]],
         ["Quizzes", "Find out something about yourself.", [[22, 2, 56, 80, "50%", SQ, 1, 1], [36, 22, 28, 28, "50%", SQ, 2, 1], [30, 88, 40, 8, "99px", SQ, 3, 1], [47, 78, 6, 14, "0", SQ, 0, 1]]],
         ["Toys", "Poke it, play with it, make something.", [[10, 58, 38, 38, "18px", SQ, 0, 1, -8], [50, 56, 40, 40, "18px", SQ, 1, 1, 6], [26, 18, 40, 40, "18px", SQ, 2, 1, 14], [62, 2, 22, 22, "50%", SQ, 3, 1]]],
         ["Jokes", "A joke you play, not just read.", [[10, 66, 80, 22, "99px", SQ, 3, 1], [22, 36, 56, 44, "999px 999px 0 0", SQ, 0, 1], [74, 10, 14, 14, "50%", SQ, 2, 1], [8, 18, 10, 10, "50%", SQ, 1, 1]]],
@@ -835,15 +840,16 @@
       ];
       // From Erica's kinds list (all 269 bits, 16 Dec): each kind's prompt and its three best bits, ranked for craft
       const EX = {
-        Explainers: ["Take a thing you use daily and make it come apart, piece by piece.", [["How a Watch Works", "solutionb2u", "0225bd01-1962-4e0b-ac24-a30a3d54a0ef"], ["Tap to view your phone chip", "junaid", "4422cbc3-5d4a-4a24-8e79-3e837aad61d0"], ["How a Rocket Launch Works", "solutionb2u", "6a39c4ae-9fa9-4e8d-aa33-4148ab10f62f"]]],
-        Worlds: ["Take a place you love and make it somewhere people can wander.", [["leake street", "zbtcode0", "4c58d6c8-2d00-4a8d-a53d-83e8bbdfa5bb"], ["A painting within a painting", "josephw", "00c3008d-966a-4f3e-b41d-049750c2ab56"], ["Walk the Bayeux Tapestry", "erica", "bc7b73dc-0e24-48fd-863d-38fa0dd390b1"]]],
-        Stories: ["Take a poem or essay you love and make each line something to tap.", [["The Orange by Wendy Cope", "erica", "e2961c3a-e469-450c-a766-f54b245fcd4e"], ["Fiber, oil, cars, AI.", "iris", "0308db8f-f4d9-4179-9793-38f4ef1832b9"], ["The $2T Machine", "erica", "220c4e9d-2986-4a14-8efe-d2bc617a2ac2"]]],
-        Data: ["Take a spreadsheet you care about and make it something people can explore.", [["Aquaterra", "iris", "ce939a1b-2bfb-403a-825d-3e82e5707bc3"], ["Through the Decades", "iris", "696095a0-c023-4237-aeae-f0a455e22436"], ["i've been reading people's diaries", "stefan", "66a08dba-b106-42c6-8a3b-f732d2135dda"]]],
-        Gifts: ["Take a card you would buy in a shop and make one only your friend could get.", [["Wish Cake", "octavian", "88d1c19a-7a7d-46c3-aa07-6d44662fda13"], ["Bouquet", "zbtcode0", "fcbea0ba-efd4-4902-bf93-e32fb116f592"], ["A letter, thoughtfully", "josephw", "9615c4fc-5749-48c5-8b82-024b7184148b"]]],
-        Shared: ["Take a question for your group chat and make a wall where everyone answers.", [["Unpopular opinion", "ossy", "4d8b4bf6-74cf-4e21-a02d-dad3b6190a83"], ["Draw your ride", "ossy", "f1ee0dd0-32bf-43b2-a4f7-a152477183c6"], ["Guestbook", "iris", "b933165f-6ccc-4792-893b-ccb55498e88c"]]],
+        Explainers: ["Take a thing you use daily and make it come apart, piece by piece.", [["How a Watch Works", "solutionb2u", "0225bd01-1962-4e0b-ac24-a30a3d54a0ef"], ["Tap to view your phone chip", "junaid", "4422cbc3-5d4a-4a24-8e79-3e837aad61d0"], ["How a Rocket Launch Works", "solutionb2u", "6a39c4ae-9fa9-4e8d-aa33-4148ab10f62f"], ["Keep Asking Why", "iris", "149ec39c-a3ea-4976-b98d-4a9b0041089f"]]],
+        Worlds: ["Take a place you love and make it somewhere people can wander.", [["leake street", "zbtcode0", "4c58d6c8-2d00-4a8d-a53d-83e8bbdfa5bb"], ["A painting within a painting", "josephw", "00c3008d-966a-4f3e-b41d-049750c2ab56"], ["Walk the Bayeux Tapestry", "erica", "bc7b73dc-0e24-48fd-863d-38fa0dd390b1"], ["A Room of One's Own", "cleoc", "b625ef4a-bf47-4128-9f25-9f6e286c27d0"]]],
+        Stories: ["Take a poem or essay you love and make each line something to tap.", [["The Orange by Wendy Cope", "erica", "e2961c3a-e469-450c-a766-f54b245fcd4e"], ["Fiber, oil, cars, AI.", "iris", "0308db8f-f4d9-4179-9793-38f4ef1832b9"], ["The $2T Machine", "erica", "220c4e9d-2986-4a14-8efe-d2bc617a2ac2"], ["There are no dumb machines", "erica", "ca865655-5cf5-4bec-89fd-d7eae107913f"], ["Technology Isn't Destiny", "iris", "5d6e9960-3594-42fc-b955-21861c963399"], ["The Butterfly Bureau", "masoncameron", "d10cbd96-6d43-4db2-87fa-d93ec335b81b"]]],
+        Data: ["Take a spreadsheet you care about and make it something people can explore.", [["Aquaterra", "iris", "ce939a1b-2bfb-403a-825d-3e82e5707bc3"], ["Through the Decades", "iris", "696095a0-c023-4237-aeae-f0a455e22436"], ["i've been reading people's diaries", "stefan", "66a08dba-b106-42c6-8a3b-f732d2135dda"], ["What Your Parents Signed You Up For", "iris", "0809066b-453a-4bb9-aa89-11d64c05362d"]]],
+        Gifts: ["Take a card you would buy in a shop and make one only your friend could get.", [["Wish Cake", "octavian", "88d1c19a-7a7d-46c3-aa07-6d44662fda13"], ["Bouquet", "zbtcode0", "fcbea0ba-efd4-4902-bf93-e32fb116f592"], ["A letter, thoughtfully", "josephw", "9615c4fc-5749-48c5-8b82-024b7184148b"], ["The Museum of Us", "masoncameron", "44a91342-71b3-47a3-bf0b-51ccf774afd9"]]],
+        Shared: ["Take a question for your group chat and make a wall where everyone answers.", [["Unpopular opinion", "ossy", "4d8b4bf6-74cf-4e21-a02d-dad3b6190a83"], ["Draw your ride", "ossy", "f1ee0dd0-32bf-43b2-a4f7-a152477183c6"], ["Guestbook", "iris", "b933165f-6ccc-4792-893b-ccb55498e88c"], ["The Table", "erica", "cb185851-6151-4e29-b0c0-32be1f95d9dc"]]],
+        Tools: ["Take a small job you do every week and make the tool you wish you had.", [["What font is your name?", "erica", "3a4cb6dc-6e9e-4aa2-8bad-c9b18f165b0a"], ["Hold it to the light", "junaid", "e417d670-ab09-4a16-a7a8-9f9f98d0a856"], ["Matcha Hop", "ianvzakharov", "5d3d01c7-e45f-4ee9-9bd4-e1a014ba46c8"], ["The colour of your eyes", "junaid", "305a84a6-f120-426e-954b-38ebbd426d56"]]],
         Quizzes: ["Take one question about taste and make it a portrait of the person answering.", [["America's most wanted painting", "masoncameron", "57272ac2-51eb-401c-a24e-15c871895803"], ["The Sky You Were Born Under", "junaid", "97c4ff5a-98f0-4bb8-ae79-e8d6eb1746cc"], ["Who Do You Save?", "masoncameron", "b4e86756-0e95-44d5-bde6-64541ca4f72c"]]],
         Toys: ["Take an everyday object and make it something your thumb can play with.", [["Origami", "lostandfound", "9c3ed1c0-9419-447c-ab3c-bc3c3df7457d"], ["The Window Seat", "lostandfound", "62e559c1-b2e4-4c4e-a9b6-306168956471"], ["Little pieces, a glass mosaic", "iris", "5d1cf4c0-9bb5-4c3f-ad02-2b71bea93b1f"]]],
-        Jokes: ["Take a work in-joke and make it a button people can press.", [["The kill switch", "rcopestake20", "4c802593-2097-49e5-99da-90422e9beca0"], ["Three instant groans", "martin", "cf10db99-9748-4796-a31b-e7b39024078f"], ["Punch the Meeting", "ion", "9bd52e09-7286-44d9-921a-b49900bb5479"]]],
+        Jokes: ["Take a work in-joke and make it a button people can press.", [["The kill switch", "rcopestake20", "4c802593-2097-49e5-99da-90422e9beca0"], ["Three instant groans", "martin", "cf10db99-9748-4796-a31b-e7b39024078f"], ["Punch the Meeting", "ion", "9bd52e09-7286-44d9-921a-b49900bb5479"], ["A Dog Walks Into a Tavern", "n", "3073554e-dc2c-42a9-8c21-08014d7790b0"]]],
         Games: ["Take a thing you know by heart and make a game where you win by knowing it.", [["Grow a leopard's spots", "masoncameron", "1bc102f3-c372-4a63-af70-08e6c96339a7"], ["Last Post", "dngr", "8eb97a12-fe69-4774-ae7d-0fae168f6815"], ["Seat Sweeper", "n", "522fffe4-9b74-4ea5-b13b-c09936248c38"]]],
       };
       const pose = (P, sunBehind) => {
@@ -867,7 +873,10 @@
       const CL = [[30, 30, 40, 40, 0], [6, 12, 34, 34, 1], [60, 8, 34, 34, 2], [8, 58, 34, 34, 3], [58, 58, 34, 34, 1], [38, 2, 24, 24, 3]];
       const IN = [[30, 30], [-40, 10], [110, 0], [-40, 70], [110, 70], [38, -40]];
       const sharedFrame = (n) => CL.map(([x, y, w, h, c], k) => k < n ? [x, y, w, h, "50%", SQ, c, 0.92] : [IN[k][0], IN[k][1], w, h, "50%", SQ, c, 0]);
+      // Tools: two sliders get set and the swatch below answers
+      const toolFrame = (a, b, c) => [[8, 22, 84, 4, "99px", SQ, "ink", 1], [8 + a * 64, 14, 20, 20, "50%", SQ, 0, 1], [8, 46, 84, 4, "99px", SQ, "ink", 1], [8 + b * 64, 38, 20, 20, "50%", SQ, 1, 1], [8, 66, 84, 30, "14px", SQ, c, 1]];
       const LOOPS = {
+        Tools: [toolFrame(0.15, 0.8, 2), toolFrame(0.85, 0.3, 3), toolFrame(0.5, 0.95, 0), toolFrame(0.3, 0.1, 1)],
         Worlds: [
           [[30, 28, 40, 62, HD, SQ, 1, 1], [44, 42, 12, 12, "50%", SQ, 2, 1], [30, 66, 40, 24, "0", VUP, 0, 1], [43, 76, 14, 14, HD, SQ, 3, 1]],
           [[0, 0, 100, 100, HD, SQ, 1, 1], [20, 18, 22, 22, "50%", SQ, 2, 1], [-10, 50, 120, 50, "0", VUP, 0, 1], [40, 80, 20, 20, HD, SQ, 3, 0]],
@@ -921,8 +930,11 @@
           const f = a.querySelector("iframe[data-src]"); if (!a.hidden && f) { f.src = f.dataset.src; f.removeAttribute("data-src"); }
         });
         const ex = EX[name], exEl = document.querySelector(".kind-ex");
+        // A bit already shown above under this kind is not repeated in its best list; spares (4th on) fill the gap
+        const shown = new Set([...document.querySelectorAll("#stuck .prompt:not([hidden]) iframe")].map((f) => ((f.src || f.dataset.src || "").match(/[0-9a-f]{8}-[0-9a-f-]{27}/) || [])[0]));
+        const best = ex ? ex[1].filter(([, , id]) => !shown.has(id)).slice(0, 3) : [];
         exEl.hidden = !ex;
-        if (ex) exEl.innerHTML = `<span class="tk">${ex[0]}</span><small>The best ones so far</small><div class="stuck kind-best">` + ex[1].map(([t, h, id]) => `<div class="prompt"><div class="still"><iframe src="https://app.getdiffer.com/embed/@${h}/bit/${id}?play=1" title="${t} by @${h}" loading="lazy" allow="autoplay; fullscreen; microphone; camera; clipboard-write" allowfullscreen></iframe></div><small><a href="https://app.getdiffer.com/@${h}/bit/${id}" target="_blank" rel="noopener">${t} · @${h}</a></small></div>`).join("") + `</div>`;
+        if (ex) exEl.innerHTML = `<span class="tk">${ex[0]}</span><small>The best ones so far</small><div class="stuck kind-best">` + best.map(([t, h, id]) => `<div class="prompt"><div class="still"><iframe src="https://app.getdiffer.com/embed/@${h}/bit/${id}?play=1" title="${t} by @${h}" loading="lazy" allow="autoplay; fullscreen; microphone; camera; clipboard-write" allowfullscreen></iframe></div><small><a href="https://app.getdiffer.com/@${h}/bit/${id}" target="_blank" rel="noopener">${t} · @${h}</a></small></div>`).join("") + `</div>`;
         say.textContent = KINDS[i][1]; cyc = 0;
         if (i === 0) { pose(frames(0)[0], false); auto(); } else loop(i);
       };

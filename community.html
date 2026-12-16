@@ -9,27 +9,109 @@
   <link rel="stylesheet" href="styles.css" />
   <style>
     .ev-wrap { --c0: #ff5a36; --c1: #67b5fa; --c2: #f1af0f; --c3: #f7b2a4; max-width: 1280px; margin: 0 auto; padding: 56px 24px 96px; }
-    .ev-wrap h1 { margin: 0 0 48px; }
-    .ev-wrap h2 { margin: 56px 0 8px; font: 500 0.8rem/1 "DM Mono", monospace; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-    .ev { display: grid; grid-template-columns: 150px 1fr 170px; gap: 28px; align-items: center; padding: 28px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
-    .ev:last-of-type { border-bottom: 1px solid var(--line); }
+    .ev-wrap h1 { margin: 0 0 40px; }
+    .ev-wrap h2 { margin: 64px 0 16px; font: 500 0.8rem/1 "DM Mono", monospace; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .ev { display: block; margin: 0 0 40px; color: var(--ink); text-decoration: none; }
+    .ev .meta { display: grid; grid-template-columns: 210px 1fr auto; gap: 24px; align-items: start; padding: 18px 2px 0; }
     .ev .date { font: 500 0.85rem/1.35 "DM Mono", monospace; color: var(--muted); }
-    .ev .date b { display: block; font: 300 2.4rem/1 "Geom", sans-serif; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 4px; }
-    .ev h3 { margin: 0; font: 300 clamp(1.6rem, 3vw, 2.4rem)/1.05 "Geom", sans-serif; letter-spacing: -0.025em; }
-    .ev p { margin: 8px 0 0; color: var(--muted); font-size: 1.05rem; line-height: 1.4; max-width: 52ch; }
-    .ev .go { display: inline-block; margin-top: 12px; font: 500 0.78rem/1 "DM Mono", monospace; text-transform: uppercase; letter-spacing: 0.02em; padding: 9px 12px; border-radius: 999px; border: 1.5px solid var(--ink); }
-    .ev.soon .go { background: var(--ink); color: var(--bg); }
-    .ev .art { position: relative; width: 170px; aspect-ratio: 1; justify-self: end; }
-    .ev .art i { position: absolute; transition: transform .5s cubic-bezier(.3,1.5,.5,1); }
-    .ev:hover .art i:nth-child(odd) { transform: translateY(-6px) rotate(-4deg); }
-    .ev:hover .art i:nth-child(even) { transform: translateY(4px) rotate(5deg); }
+    .ev .date b { display: block; font: 300 2.2rem/1 "Geom", sans-serif; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 4px; }
+    .ev p { margin: 0; color: var(--muted); font-size: 1.05rem; line-height: 1.45; max-width: 56ch; }
+    .ev .go { font: 500 0.78rem/1 "DM Mono", monospace; text-transform: uppercase; letter-spacing: 0.02em; padding: 10px 14px; border-radius: 999px; border: 1.5px solid var(--ink); white-space: nowrap; transition: background .2s, color .2s; }
+    .ev.soon .go, .ev:hover .go { background: var(--ink); color: var(--bg); }
+
+    /* Banners: every event wears its own */
+    .bn { position: relative; overflow: hidden; height: clamp(220px, 26vw, 330px); border-radius: 22px; display: grid; place-items: center; text-align: center; isolation: isolate; }
+    .bn h3 { position: relative; z-index: 2; margin: 0; padding: 0 20px; font: 400 clamp(2rem, 5.2vw, 4.4rem)/0.98 "Geom", sans-serif; letter-spacing: -0.035em; }
+    .bn h3 small { display: block; margin-bottom: 12px; font: 500 0.78rem/1 "DM Mono", monospace; letter-spacing: 0.06em; text-transform: uppercase; }
+    .bn > span, .bn > span > span { position: absolute; }
+
+    /* A bit a day: 31 squares, one lights up each "morning" */
+    .bn.day { background: var(--c1); color: #fff; }
+    .bn.day .days { inset: 0; display: grid; grid-template-columns: repeat(16, 1fr); gap: 10px; padding: 22px; align-content: space-between; z-index: 0; }
+    .bn.day .days i { aspect-ratio: 1; border-radius: 30%; background: rgba(255,255,255,.18); animation: lit 6.2s infinite; animation-delay: calc(var(--n) * .2s); }
+    .bn.day .days i.sun { border-radius: 50%; }
+    @keyframes lit { 0%, 8% { background: rgba(255,255,255,.18); } 12%, 40% { background: var(--c2); transform: scale(1.12); } 55%, 100% { background: rgba(255,255,255,.34); transform: none; } }
+    .bn.day h3 { text-shadow: 0 2px 0 rgba(0,0,0,.06); }
+
+    /* Gift-making: the poster's pink and its doodles, bobbing */
+    .bn.gift { background: #f7b2a4; color: #3b2620; }
+    .bn.gift img { position: absolute; height: auto; transform: translate(-50%, -50%) rotate(var(--r)); animation: bob 3.2s ease-in-out infinite; }
+    .ev:hover .bn.gift img { animation-duration: 0.9s; }
+    @keyframes bob { 0%, 100% { transform: translate(-50%, -50%) rotate(var(--r)); } 50% { transform: translate(-50%, calc(-50% - 9px)) rotate(calc(var(--r) * -1)); } }
+
+    /* Diff & Demo: night sky and clouds (the invite's), a bit and its diff sliding apart */
+    .bn.night { background: radial-gradient(120% 90% at 50% 120%, #4a78c2 0%, #1d3f86 45%, #0d1f4d 100%); color: #fff; }
+    .bn.night .stars { inset: 0; background-image: radial-gradient(1.4px 1.4px at 12% 18%, #fff 50%, transparent), radial-gradient(1px 1px at 28% 62%, #fff 50%, transparent), radial-gradient(1.6px 1.6px at 47% 12%, #fff 50%, transparent), radial-gradient(1px 1px at 63% 34%, #fff 50%, transparent), radial-gradient(1.3px 1.3px at 81% 16%, #fff 50%, transparent), radial-gradient(1px 1px at 91% 48%, #fff 50%, transparent), radial-gradient(1.2px 1.2px at 7% 44%, #fff 50%, transparent), radial-gradient(1px 1px at 37% 30%, #fff 50%, transparent), radial-gradient(1.4px 1.4px at 72% 6%, #fff 50%, transparent); animation: twinkle 3s ease-in-out infinite alternate; }
+    @keyframes twinkle { to { opacity: .45; } }
+    .bn.night .cloud { bottom: -40px; width: 340px; height: 120px; border-radius: 999px; background: #e9eef8; filter: blur(2px); opacity: .9; animation: drift 26s linear infinite; z-index: 1; }
+    .bn.night .cloud::before, .bn.night .cloud::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
+    .bn.night .cloud::before { width: 150px; height: 150px; left: 50px; top: -70px; }
+    .bn.night .cloud::after { width: 110px; height: 110px; left: 170px; top: -44px; }
+    @keyframes drift { from { transform: translateX(-380px); } to { transform: translateX(calc(100vw + 40px)); } }
+    .bn.night .card { top: 50%; width: 92px; aspect-ratio: 3 / 4; border-radius: 14px; z-index: 1; display: grid; place-items: center; }
+    .bn.night .card i { width: 46%; aspect-ratio: 1; border-radius: 50%; background: var(--c2); }
+    .bn.night .card.a { left: 9%; background: var(--c0); transform: translateY(-50%) rotate(-6deg); }
+    .bn.night .card.b { left: 9%; background: var(--c3); animation: diff 5s cubic-bezier(.6,0,.2,1) infinite; }
+    .bn.night .card.b i { border-radius: 8px; background: var(--c1); }
+    @keyframes diff { 0%, 15% { transform: translate(0, -50%) rotate(-6deg); } 45%, 80% { transform: translate(120px, -62%) rotate(8deg); } 100% { transform: translate(0, -50%) rotate(-6deg); } }
+
+    /* Software as Content: bits scroll past like a feed */
+    .bn.feed { background: #10265e; color: #fff; }
+    .bn.feed .col { top: 0; display: flex; flex-direction: column; gap: 14px; animation: scroll 14s linear infinite; z-index: 0; }
+    .bn.feed .col i { display: block; width: 78px; aspect-ratio: 3 / 4; border-radius: 12px; opacity: .9; }
+    .bn.feed .col:nth-child(even) { animation-duration: 19s; }
+    @keyframes scroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+    .bn.feed h3 { background: #10265e; padding: 14px 22px; border-radius: 16px; }
+
+
+    /* Coming up: one big banner with a countdown. Past: a smaller grid under a rule */
+    .soon-wrap .bn { height: clamp(360px, 52vw, 560px); border-radius: 28px; }
+    .soon-wrap .bn h3 { font-size: clamp(3rem, 9vw, 7.5rem); }
+    .soon-wrap .bn.day .days { gap: 16px; padding: 32px; }
+    .count { position: absolute; z-index: 3; top: calc(50% + clamp(48px, 6.5vw, 84px)); left: 50%; transform: translateX(-50%); white-space: nowrap; font: 500 0.8rem/1 "DM Mono", monospace; letter-spacing: 0.04em; text-transform: uppercase; background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 999px; }
+    .count i { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--c0); animation: pulse 1.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .25; } }
+    .soon-wrap .ev .meta { padding-top: 22px; }
+    .soon-wrap .ev .date b { font-size: 3rem; }
+    .past-head { display: flex; align-items: center; gap: 16px; margin: 88px 0 28px; }
+    .past-head h2 { margin: 0 !important; }
+    .past-head::after { content: ""; flex: 1; height: 1.5px; background: var(--ink); opacity: .85; }
+    .past-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; }
+    .past-grid .ev { margin: 0; }
+    .past-grid .bn { height: auto; aspect-ratio: 4 / 3; border-radius: 18px; }
+    .past-grid .bn h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); }
+    .past-grid .ev .meta { grid-template-columns: 1fr; gap: 10px; padding-top: 14px; }
+    .past-grid .ev .date b { display: inline; font: 500 0.85rem/1 "DM Mono", monospace; letter-spacing: 0; margin-right: 6px; }
+    .past-grid .ev p { font-size: 0.98rem; }
+    .past-grid .ev .go { justify-self: start; padding: 8px 12px; }
+    .past-grid .bn.gift img { scale: .62; }
+    .past-grid .bn.night .card { width: 52px; top: 22%; } .past-grid .bn.night .card.a, .past-grid .bn.night .card.b { left: 7%; }
+    .past-grid .bn.night .cloud { scale: .55; transform-origin: bottom left; }
+    .past-grid .bn.feed .col i { width: 46px; }
+    .past-grid .bn.feed .col:nth-child(2), .past-grid .bn.feed .col:nth-child(5) { display: none; }
+    .past-grid .bn.feed h3 { padding: 10px 14px; }
+    .past-grid .bn.feed .col:nth-child(3), .past-grid .bn.feed .col:nth-child(4) { display: none; }
+    @media (max-width: 900px) { .past-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 720px) {
+      .soon-wrap .bn { height: 380px; }
+      .past-grid { grid-template-columns: 1fr; }
+      .past-head { margin-top: 64px; }
       .ev-wrap { padding: 32px 16px 72px; }
-      .ev { grid-template-columns: 1fr 96px; gap: 8px 16px; }
-      .ev .date { grid-column: 1 / -1; }
+      .bn { border-radius: 18px; height: 230px; }
+      .ev .meta { grid-template-columns: 1fr; gap: 10px; }
       .ev .date b { display: inline; font-size: 1rem; margin: 0 6px 0 0; font-family: "DM Mono", monospace; font-weight: 500; letter-spacing: 0; }
-      .ev .art { width: 96px; grid-row: 2; grid-column: 2; }
+      .ev .go { justify-self: start; }
+      .bn.day .days { grid-template-columns: repeat(8, 1fr); gap: 8px; padding: 14px; }
+      .bn.day .days i:nth-child(n+17) { display: none; }
+      .bn.gift img { scale: .7; }
+      .bn.gift img.x { display: none; }
+      .bn.night .card { width: 54px; top: 20%; } .bn.night .card.a, .bn.night .card.b { left: 6%; }
+      .bn.night .cloud { scale: .55; transform-origin: bottom left; }
+      @keyframes diff { 0%, 15% { transform: translate(0, -50%) rotate(-6deg); } 45%, 80% { transform: translate(52px, -44%) rotate(8deg); } 100% { transform: translate(0, -50%) rotate(-6deg); } }
+      .bn.feed .col:nth-child(2), .bn.feed .col:nth-child(3), .bn.feed .col:nth-child(4), .bn.feed .col:nth-child(5) { display: none; }
+      .bn.feed .col i { width: 54px; }
     }
+    @media (prefers-reduced-motion: reduce) { .bn *, .bn *::before, .bn *::after { animation: none !important; } }
   </style>
 </head>
 <body>
@@ -51,26 +133,39 @@
   </main>
 
   <script>
-    // Newest first. [date "YYYY-MM-DD" (end date for a run), shown day, shown month, title, line, link, link label, shapes]
-    // Shapes: [x, y, w, h, radius, clip, colour 0-3] in % of the square.
-    const SQ = "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", VUP = "polygon(0% 100%, 50% 0%, 50% 0%, 100% 100%)";
+    // Newest first. [end date "YYYY-MM-DD", shown day, when and where, title, line, link, link label, banner]
+    // Past dates and places from the Adaptive Software calendar on Luma. Diff & Demo: only the most recent one is listed (Erica, 16 Dec).
     const EVENTS = [
-      ["2027-01-31", "1–31", "January 2027 · New Year creativity challenge", "A bit a day", "Something small to make, every day in January. A new word each morning, and prizes for the bits we love.", "january.html", "Open the calendar",
-        [[4, 4, 92, 92, "18px", SQ, 1], [12, 14, 20, 20, "50%", SQ, 2], [40, 14, 20, 20, "50%", SQ, 3], [68, 14, 20, 20, "50%", SQ, 3], [12, 42, 20, 20, "50%", SQ, 3], [40, 42, 20, 20, "50%", SQ, 0], [68, 42, 20, 20, "50%", SQ, 3]]],
-      ["2026-12-12", "12", "Sat · December 2026 · London", "Gift-making afternoon", "We made bits for someone else: a bouquet, a gift basket, a dinner party, an emergency friend dispenser.", "gifts.html", "See what we made",
-        [[10, 38, 80, 58, "14px", SQ, 0], [44, 38, 12, 58, "0", SQ, 2], [6, 30, 88, 14, "10px", SQ, 3], [30, 4, 40, 28, "999px 999px 0 0", SQ, 2]]],
-      // Diff & Demo meetups: dates to confirm with Erica before they go in.
+      ["2027-01-31", "1–31", "January 2027 · On Differ", "A bit a day", "Something small to make, every day in January. A new word each morning, and prizes for the bits we love.", "january.html", "Open the calendar", "day"],
+      ["2026-12-12", "12", "Sat · Dec 2026 · Barbican Kitchen, London", "Gift-making afternoon", "We made bits for someone else: a bouquet, a gift basket, a dinner party, an emergency friend dispenser.", "gifts.html", "See what we made", "gift"],
+      ["2026-12-09", "9", "Wed · Dec 2026 · Planes, Hoxton, London", "Social Software:<br />Diff &amp; Demo", "Show a bit you made, then diff someone else's.", "https://luma.com/39zyk324", "See it on Luma", "night"],
+      ["2026-10-01", "1", "Thu · Oct 2026 · The Old Blue Last, London", "Software as Content", "An evening on Adaptive Software: software you scroll, share and remix like a post.", "https://luma.com/r9cgwrhe", "See it on Luma", "feed"],
     ];
+    const D = (f, l, t, w, r, m) => `<img src="images/gifts/doodles/${f}.png" alt=""${m ? "" : ' class="x"'} style="left:${l}%;top:${t}%;width:${w}px;--r:${r}deg;animation-delay:-${(l / 30).toFixed(2)}s" />`;
+    const C = ["var(--c0)", "var(--c1)", "var(--c2)", "var(--c3)", "#fff"];
+    const ART = {
+      day: () => `<span class="days">${Array.from({ length: 31 }, (_, n) => `<i style="--n:${n}"${n % 7 === 3 ? ' class="sun"' : ""}></i>`).join("")}</span>`,
+      gift: () => D("bulb", 6, 30, 64, -8, 1) + D("star", 15, 76, 44, 10) + D("butterfly", 22, 28, 58, -6) + D("heart2", 5, 80, 40, 8, 1) + D("pencil", 27, 74, 54, -14) +
+        D("rainbow", 76, 24, 66, 4, 1) + D("heart", 86, 72, 36, -10) + D("plane", 90, 28, 62, 8) + D("gift", 95, 74, 52, -6, 1) + D("note", 78, 80, 42, 12) + D("brush", 97, 26, 44, 20),
+      night: () => `<span class="stars"></span><span class="cloud" style="animation-delay:-4s"></span><span class="cloud" style="animation-delay:-17s;width:260px;bottom:-56px"></span><span class="card a"><i></i></span><span class="card b"><i></i></span>`,
+      feed: () => [4, 13, 22, 70, 79, 88].map((x, k) => { const cards = Array.from({ length: 6 }, (_, j) => `<i style="background:${C[(j + k) % 5]}"></i>`).join(""); return `<span class="col" style="left:${x}%">${cards}${cards}</span>`; }).join(""),
+    };
     const today = new Date().toISOString().slice(0, 10);
-    const row = ([end, day, when, title, line, href, label, shapes]) => `<a class="ev${end >= today ? " soon" : ""}" href="${href}">
-      <div class="date"><b>${day}</b>${when}</div>
-      <div><h3>${title}</h3><p>${line}</p><span class="go">${label}</span></div>
-      <div class="art" aria-hidden="true">${shapes.map(([x, y, w, h, r, clip, c]) => `<i style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;border-radius:${r};clip-path:${clip};background:var(--c${c})"></i>`).join("")}</div>
+    const row = ([end, day, when, title, line, href, label, art]) => `<a class="ev${end >= today ? " soon" : ""}" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>
+      <div class="bn ${art}"><span aria-hidden="true" style="inset:0">${ART[art]()}</span><h3>${title}</h3></div>
+      <div class="meta"><div class="date"><b>${day}</b>${when}</div><p>${line}</p><span class="go">${label}</span></div>
     </a>`;
     const soon = EVENTS.filter((e) => e[0] >= today), past = EVENTS.filter((e) => e[0] < today);
+    // Days until an upcoming event starts (London time is close enough at day scale)
+    const startOf = { day: "2027-01-01" };
+    const countdown = (e) => {
+      const start = startOf[e[7]] || e[0], d = Math.ceil((new Date(start + "T00:00:00") - new Date()) / 864e5);
+      return d > 1 ? `Starts in ${d} days` : d === 1 ? "Starts tomorrow" : "On now";
+    };
+    const big = (e) => row(e).replace('<div class="bn', `<div class="bn`).replace(/(<div class="bn [^"]+">)/, `$1<span class="count"><i></i>${countdown(e)}</span>`);
     document.getElementById("events").innerHTML =
-      (soon.length ? `<h2>Coming up</h2>${soon.map(row).join("")}` : "") +
-      (past.length ? `<h2>Past</h2>${past.map(row).join("")}` : "");
+      (soon.length ? `<h2>Coming up</h2><div class="soon-wrap">${soon.map(big).join("")}</div>` : "") +
+      (past.length ? `<div class="past-head"><h2>Past</h2></div><div class="past-grid">${past.map(row).join("")}</div>` : "");
   </script>
 </body>
 </html>
