@@ -23,23 +23,31 @@ to open; you never need to read every reference file in full.
 | `references/BEFORE_AFTER.md` + `references/before-after/*.jpg` | 6 worked examples: default agent output vs. the same brief with this skill | **Always, first.** It shows the standard faster than any rule. |
 | `references/DESIGN_REFERENCES.md` | The rules, per reference, each with "in our work" and "avoid" | After picking your references (step 2) |
 | Live FigJam board (Figma connector) | **The source of truth** for every visual; may have newer references | **Always**, in step 0 |
-| `references/images/*.jpg` | Offline snapshots of each board section, if present | Only when the Figma connector or access is missing |
+| `references/images/*.jpg` | Offline snapshots of each board section (not in every copy; file names are listed in the tables below) | Only when the Figma connector or access is missing |
 | `references/before-after/src/*.html` | Plain HTML/CSS/SVG source of every before and after | When you want a code pattern to start from |
 
 ## The workflow (do these in order)
 
 ### 0. Look at the whole live board, every time
 The board is the point of this skill: see all of it, not a sample.
-1. With the Figma connector, call `get_figjam` on fileKey `77OH07t5NasiHRMQbCKwtr`, nodeId `0:1`,
-   `includeImagesOfNodes: false`. The output is large, so save it and list every top-level node
-   (the `<section` lines, plus loose images and stickies sitting outside a section).
-2. Call `get_screenshot` on **every** section id from that list, and on any loose top-level image.
-   Don't stop at the ones in the tables below: new sections are new references, and they count.
-3. Then read your chosen sections up close (step 3); zoom by screenshotting a child frame's nodeId
-   when a section is too small to read.
-If the connector isn't connected or the file won't open (no access), say so in one line, then use
-the snapshots in `references/images/` if they exist, and the written rules in
-`references/DESIGN_REFERENCES.md` either way.
+1. Load the Figma tools (`create_session`, `get_figjam`, `get_screenshot`; with ToolSearch if they
+   are deferred). Call `create_session` with fileKey `77OH07t5NasiHRMQbCKwtr` first and pass its
+   `sessionId` on every later Figma call. Read only: never edit the board.
+2. Call `get_figjam` on nodeId `0:1` with `includeImagesOfNodes: false`. The output (~175k
+   characters) is too big to return, so it gets saved to a file. Top-level nodes are the lines
+   indented two spaces: `grep '^  <' <file>` lists every section, plus loose images and stickies.
+3. Call `get_screenshot` on **every** section id from that list, and on any loose top-level image.
+   It returns a short-lived URL, not an image: download each PNG (`curl -o`), then view it. New
+   sections not in the tables below are new references, and they count. Loose images with no
+   section are raw saves: note what they are and use them only if they fit your brief.
+4. To keep this affordable, view the sections you didn't pick as contact sheets (four per image,
+   for example with Python PIL), and view your one or two chosen sections full size in step 3.
+   Big sections shrink a lot at the default size: raise `maxDimension` (e.g. 2048) or screenshot
+   a child frame's nodeId to read small text.
+
+If the connector isn't connected or the file won't open, say so in one line, then work from the
+written rules in `references/DESIGN_REFERENCES.md` and the before/after examples. Offline
+snapshots in `references/images/` exist only in some copies of this skill; use them if they're there.
 
 ### 1. Look at the before/after examples
 Open `references/BEFORE_AFTER.md`, then view the one or two images in `references/before-after/`
@@ -47,7 +55,7 @@ closest to your task (all six if you're unsure; they're quick). This is the qual
 "before", start again.
 
 ### 2. Pick one or two references for the job
-Use this table. Don't use more than two; mixing four references produces mush. If your task
+Use this table. Lead with one or two; a third may add one small detail (as in example 01), but mixing four references produces mush. If your task
 isn't listed, pick the nearest row and say which one you chose and why.
 
 | Your task | Primary reference | Secondary | Board sections to view (snapshot names; nodeIds in the table at the end) |
