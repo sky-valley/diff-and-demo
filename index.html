@@ -797,7 +797,7 @@
     const slug = (s) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
     // Stuck prompts
-    const KIND_OF = { "leather-jacket.jpg": "Toys", "cosmic-distance-ladder.jpg": "Explainers", "topped-out.jpg": "Games", "anthropic-2t.jpg": "Stories", "the-orange.jpg": "Stories", "breathe.jpg": "Toys", "brick-yard.jpg": "Toys", "memory-hall.jpg": "Worlds", "murmuration.jpg": "Games", "friend-dispenser.jpg": "Gifts", "museum-of-us.jpg": "Gifts Worlds", "lanterns.jpg": "Shared", "hunter.jpg": "Jokes" };
+    const KIND_OF = { "leather-jacket.jpg": "Jokes", "cosmic-distance-ladder.jpg": "Explainers", "topped-out.jpg": "Games", "anthropic-2t.jpg": "Stories", "the-orange.jpg": "Stories", "breathe.jpg": "Toys", "brick-yard.jpg": "Toys", "memory-hall.jpg": "Worlds", "murmuration.jpg": "Games", "friend-dispenser.jpg": "Gifts", "museum-of-us.jpg": "Gifts Worlds", "lanterns.jpg": "Shared", "hunter.jpg": "Jokes" };
     // Shown only under their kind (Erica's kinds list, 16 Dec): [thing, action, img, handle, id, what, alt]
     const KIND_EXTRA = [
       ["a card you would buy in a shop", "make one only your friend could get", "friend-dispenser.jpg", "iris", "0e8d93aa-cd6b-4f5e-8c3c-d605cea1f6bb", "A little love", "An emergency note dispenser for a friend"],
@@ -828,6 +828,7 @@
         ["Data", "Real numbers you can play with.", [[6, 60, 18, 36, "8px 8px 0 0", SQ, 0, 1], [29, 34, 18, 62, "8px 8px 0 0", SQ, 1, 1], [52, 48, 18, 48, "8px 8px 0 0", SQ, 3, 1], [75, 12, 18, 84, "8px 8px 0 0", SQ, 2, 1]]],
         ["Gifts", "Make it for one person, then send it.", [[10, 38, 80, 58, "14px", SQ, 0, 1], [44, 38, 12, 58, "0", SQ, 2, 1], [6, 30, 88, 14, "10px", SQ, 3, 1], [30, 4, 40, 28, "999px 999px 0 0", SQ, 2, 1]]],
         ["Shared", "Everyone adds to it; it keeps growing.", [[8, 8, 50, 50, "50%", SQ, 0, .9], [42, 8, 50, 50, "50%", SQ, 1, .9], [8, 42, 50, 50, "50%", SQ, 2, .9], [42, 42, 50, 50, "50%", SQ, 3, .9]]],
+        ["Tools", "Something useful you come back to.", [[8, 22, 84, 4, "99px", SQ, "ink", 1], [20, 14, 20, 20, "50%", SQ, 0, 1], [8, 46, 84, 4, "99px", SQ, "ink", 1], [60, 38, 20, 20, "50%", SQ, 1, 1], [8, 66, 84, 30, "14px", SQ, 2, 1]]],
         ["Quizzes", "Find out something about yourself.", [[22, 2, 56, 80, "50%", SQ, 1, 1], [36, 22, 28, 28, "50%", SQ, 2, 1], [30, 88, 40, 8, "99px", SQ, 3, 1], [47, 78, 6, 14, "0", SQ, 0, 1]]],
         ["Toys", "Poke it, play with it, make something.", [[10, 58, 38, 38, "18px", SQ, 0, 1, -8], [50, 56, 40, 40, "18px", SQ, 1, 1, 6], [26, 18, 40, 40, "18px", SQ, 2, 1, 14], [62, 2, 22, 22, "50%", SQ, 3, 1]]],
         ["Jokes", "A joke you play, not just read.", [[10, 66, 80, 22, "99px", SQ, 3, 1], [22, 36, 56, 44, "999px 999px 0 0", SQ, 0, 1], [74, 10, 14, 14, "50%", SQ, 2, 1], [8, 18, 10, 10, "50%", SQ, 1, 1]]],
@@ -841,6 +842,7 @@
         Data: ["Take a spreadsheet you care about and make it something people can explore.", [["Aquaterra", "iris", "ce939a1b-2bfb-403a-825d-3e82e5707bc3"], ["Through the Decades", "iris", "696095a0-c023-4237-aeae-f0a455e22436"], ["i've been reading people's diaries", "stefan", "66a08dba-b106-42c6-8a3b-f732d2135dda"]]],
         Gifts: ["Take a card you would buy in a shop and make one only your friend could get.", [["Wish Cake", "octavian", "88d1c19a-7a7d-46c3-aa07-6d44662fda13"], ["Bouquet", "zbtcode0", "fcbea0ba-efd4-4902-bf93-e32fb116f592"], ["A letter, thoughtfully", "josephw", "9615c4fc-5749-48c5-8b82-024b7184148b"]]],
         Shared: ["Take a question for your group chat and make a wall where everyone answers.", [["Unpopular opinion", "ossy", "4d8b4bf6-74cf-4e21-a02d-dad3b6190a83"], ["Draw your ride", "ossy", "f1ee0dd0-32bf-43b2-a4f7-a152477183c6"], ["Guestbook", "iris", "b933165f-6ccc-4792-893b-ccb55498e88c"]]],
+        Tools: ["Take a small job you do every week and make the tool you wish you had.", [["What font is your name?", "erica", "3a4cb6dc-6e9e-4aa2-8bad-c9b18f165b0a"], ["Hold it to the light", "junaid", "e417d670-ab09-4a16-a7a8-9f9f98d0a856"], ["Matcha Hop", "ianvzakharov", "5d3d01c7-e45f-4ee9-9bd4-e1a014ba46c8"]]],
         Quizzes: ["Take one question about taste and make it a portrait of the person answering.", [["America's most wanted painting", "masoncameron", "57272ac2-51eb-401c-a24e-15c871895803"], ["The Sky You Were Born Under", "junaid", "97c4ff5a-98f0-4bb8-ae79-e8d6eb1746cc"], ["Who Do You Save?", "masoncameron", "b4e86756-0e95-44d5-bde6-64541ca4f72c"]]],
         Toys: ["Take an everyday object and make it something your thumb can play with.", [["Origami", "lostandfound", "9c3ed1c0-9419-447c-ab3c-bc3c3df7457d"], ["The Window Seat", "lostandfound", "62e559c1-b2e4-4c4e-a9b6-306168956471"], ["Little pieces, a glass mosaic", "iris", "5d1cf4c0-9bb5-4c3f-ad02-2b71bea93b1f"]]],
         Jokes: ["Take a work in-joke and make it a button people can press.", [["The kill switch", "rcopestake20", "4c802593-2097-49e5-99da-90422e9beca0"], ["Three instant groans", "martin", "cf10db99-9748-4796-a31b-e7b39024078f"], ["Punch the Meeting", "ion", "9bd52e09-7286-44d9-921a-b49900bb5479"]]],
@@ -867,7 +869,10 @@
       const CL = [[30, 30, 40, 40, 0], [6, 12, 34, 34, 1], [60, 8, 34, 34, 2], [8, 58, 34, 34, 3], [58, 58, 34, 34, 1], [38, 2, 24, 24, 3]];
       const IN = [[30, 30], [-40, 10], [110, 0], [-40, 70], [110, 70], [38, -40]];
       const sharedFrame = (n) => CL.map(([x, y, w, h, c], k) => k < n ? [x, y, w, h, "50%", SQ, c, 0.92] : [IN[k][0], IN[k][1], w, h, "50%", SQ, c, 0]);
+      // Tools: two sliders get set and the swatch below answers
+      const toolFrame = (a, b, c) => [[8, 22, 84, 4, "99px", SQ, "ink", 1], [8 + a * 64, 14, 20, 20, "50%", SQ, 0, 1], [8, 46, 84, 4, "99px", SQ, "ink", 1], [8 + b * 64, 38, 20, 20, "50%", SQ, 1, 1], [8, 66, 84, 30, "14px", SQ, c, 1]];
       const LOOPS = {
+        Tools: [toolFrame(0.15, 0.8, 2), toolFrame(0.85, 0.3, 3), toolFrame(0.5, 0.95, 0), toolFrame(0.3, 0.1, 1)],
         Worlds: [
           [[30, 28, 40, 62, HD, SQ, 1, 1], [44, 42, 12, 12, "50%", SQ, 2, 1], [30, 66, 40, 24, "0", VUP, 0, 1], [43, 76, 14, 14, HD, SQ, 3, 1]],
           [[0, 0, 100, 100, HD, SQ, 1, 1], [20, 18, 22, 22, "50%", SQ, 2, 1], [-10, 50, 120, 50, "0", VUP, 0, 1], [40, 80, 20, 20, HD, SQ, 3, 0]],
