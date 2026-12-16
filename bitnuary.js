@@ -34,7 +34,7 @@
     "Again": '<path d="M50 20 A30 30 0 1 0 80 50" fill="none" stroke-width="14"/><path d="M48 2 L72 20 L48 38Z"/>',
     "Next January": burstShape(12, 46, 26),
   };
-  const INKS = ["#ff5a36", "#67b5fa", "#f1af0f", "#f7b2a4", "#1f8a5b", "#7a5af8", "#1a1a1a"];
+  const INKS = ["#ff5a36", "#67b5fa", "#f1af0f", "#f7b2a4", "#1f8a5b", "#7a5af8", "#e2559b"];
   // Day words, in order. january.html holds the prompts; keep the words in step with its DAYS list.
   const WORDS = ["Fresh start", "Tiny", "Diff day", "Weather", "Ten minutes", "Two hands", "Kitchen", "Slow", "Collection", "Diff day", "One sound", "Mistake", "For someone", "Map", "One rule", "Night", "Diff day", "Grow", "Ugly", "Letters", "Copycat", "Useless machine", "Tilt", "Diff day", "Memory", "Crowd", "Paper", "Secret", "Loop", "Again", "Next January"];
   const stamp = (word, d) => STAMP[word] || burstShape(8, 44, 20);
