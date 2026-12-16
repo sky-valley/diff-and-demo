@@ -17,6 +17,13 @@
     .hero p.lede b { font-weight: 300; color: var(--yolk); }
 
     section.j { max-width: 1280px; margin: 0 auto; padding: 72px 24px 24px; }
+    .story { display: grid; gap: 34px; max-width: 880px; padding-top: 40px; }
+    .story .ex { opacity: 0; transform: translateY(18px); transition: opacity 0.6s, transform 0.6s; }
+    .story .ex.in { opacity: 1; transform: none; }
+    .story .q { margin: 0 0 8px; font: 400 0.85rem/1.3 "DM Mono", monospace; color: var(--muted); }
+    .story .a { margin: 0; font: 300 clamp(1.5rem, 3.4vw, 2.6rem)/1.15 "Geom", sans-serif; letter-spacing: -0.02em; }
+    .story .a b { font-weight: 300; color: var(--yolk); }
+    @media (prefers-reduced-motion: reduce) { .story .ex { opacity: 1; transform: none; transition: none; } }
     section.j h2 { font-weight: 300; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; margin: 0 0 28px; }
 
     /* The calendar: January 2027, Monday first, 1st is a Friday */
@@ -125,8 +132,16 @@
       <p class="when">1–31 January 2027</p>
       <h1>A bit<br />a <span>day.</span></h1>
     </div>
-    <p class="lede">A new door opens every morning with one word. Make a small bit about it, post it on Differ with <b>#bitaday</b>, and show us how you got there. The team picks favourites every week.</p>
+    <p class="lede">Something small to make, every day in January.</p>
   </header>
+
+  <section class="j story" aria-label="What it is">
+    <div class="ex"><p class="q">What is it?</p><p class="a">A door on this page opens every morning with one word. You make a bit about it.</p></div>
+    <div class="ex"><p class="q">I already have resolutions.</p><p class="a">This one is fun to keep. Some bits take an evening. Some take <b>ten minutes</b>.</p></div>
+    <div class="ex"><p class="q">So what's tomorrow's word?</p><p class="a">No idea. That's the best part. It opens at midnight, and it's the same word for everyone.</p></div>
+    <div class="ex"><p class="q">Everyone?</p><p class="a">Everyone making something about <b>Kitchen</b> on the same Thursday. Then on Sunday you diff each other's.</p></div>
+    <div class="ex"><p class="q">And if I miss a day?</p><p class="a">Pick it up whenever. Late is fine. Show us the wobbly first version too.</p></div>
+  </section>
 
   <section class="j" id="calendar">
     <div class="cal-head">
@@ -155,7 +170,7 @@
 
   <section class="j two" id="prizes">
     <div>
-      <h2>Prizes</h2>
+      <h2>Oh, and there are prizes.</h2>
       <dl class="prizes">
         <div><dt>Weekly picks</dt><dd>Every Monday the team picks five bits from the week before.</dd></div>
         <div><dt>Best process</dt><dd>The bit whose chain of diffs tells the best story, from first try to last.</dd></div>
@@ -306,6 +321,10 @@
     status.innerHTML = peek ? "<b>Peek mode</b>, every door open" : todayN ? `Day <b>${todayN}</b> of 31` : today < "2027-01-01" ? `Starts in <b>${Math.ceil((Date.parse("2027-01-01T00:00:00Z") - Date.parse(today + "T00:00:00Z")) / 864e5)}</b> days` : "All 31 doors open";
 
     renderCal(); renderCard(); renderPaces(); renderTally();
+
+    // The conversation arrives one line at a time as you scroll, like cuts in a film
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.4 });
+    document.querySelectorAll(".story .ex").forEach((el) => io.observe(el));
   </script>
 </body>
 </html>
