@@ -101,9 +101,10 @@ header.hero p {
 }
 
 @media (max-width: 600px) {
-  .site-nav .inner { padding: 12px 14px; gap: 12px; }
+  .site-nav .inner { padding: 12px 14px; gap: 10px; overflow-x: auto; scrollbar-width: none; }
+  .site-nav .inner::-webkit-scrollbar { display: none; }
   .site-nav .brand .logo { width: 58px; height: 10px; }
   .site-nav .brand .sub { font-size: 0.95rem; transform: translateY(5px); }
-  .site-nav a.link { font-size: 0.9rem; }
+  .site-nav a.link { font-size: 0.85rem; white-space: nowrap; }
   header.hero { padding: 40px 16px 24px; }
 }

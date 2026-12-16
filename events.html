@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Differ Studio — Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&family=Space+Grotesk:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .ev-wrap { --c0: #ff5a36; --c1: #67b5fa; --c2: #f1af0f; --c3: #f7b2a4; max-width: 1280px; margin: 0 auto; padding: 56px 24px 96px; }
+    .ev-wrap h1 { margin: 0 0 48px; }
+    .ev-wrap h2 { margin: 56px 0 8px; font: 500 0.8rem/1 "DM Mono", monospace; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .ev { display: grid; grid-template-columns: 150px 1fr 170px; gap: 28px; align-items: center; padding: 28px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+    .ev:last-of-type { border-bottom: 1px solid var(--line); }
+    .ev .date { font: 500 0.85rem/1.35 "DM Mono", monospace; color: var(--muted); }
+    .ev .date b { display: block; font: 300 2.4rem/1 "Geom", sans-serif; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 4px; }
+    .ev h3 { margin: 0; font: 300 clamp(1.6rem, 3vw, 2.4rem)/1.05 "Geom", sans-serif; letter-spacing: -0.025em; }
+    .ev p { margin: 8px 0 0; color: var(--muted); font-size: 1.05rem; line-height: 1.4; max-width: 52ch; }
+    .ev .go { display: inline-block; margin-top: 12px; font: 500 0.78rem/1 "DM Mono", monospace; text-transform: uppercase; letter-spacing: 0.02em; padding: 9px 12px; border-radius: 999px; border: 1.5px solid var(--ink); }
+    .ev.soon .go { background: var(--ink); color: var(--bg); }
+    .ev .art { position: relative; width: 170px; aspect-ratio: 1; justify-self: end; }
+    .ev .art i { position: absolute; transition: transform .5s cubic-bezier(.3,1.5,.5,1); }
+    .ev:hover .art i:nth-child(odd) { transform: translateY(-6px) rotate(-4deg); }
+    .ev:hover .art i:nth-child(even) { transform: translateY(4px) rotate(5deg); }
+    @media (max-width: 720px) {
+      .ev-wrap { padding: 32px 16px 72px; }
+      .ev { grid-template-columns: 1fr 96px; gap: 8px 16px; }
+      .ev .date { grid-column: 1 / -1; }
+      .ev .date b { display: inline; font-size: 1rem; margin: 0 6px 0 0; font-family: "DM Mono", monospace; font-weight: 500; letter-spacing: 0; }
+      .ev .art { width: 96px; grid-row: 2; grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="inner">
+      <a class="brand" href="index.html" aria-label="Differ Studio"><span class="logo"></span><span class="sub">studio</span></a>
+      <a class="link" href="index.html">Ideas</a>
+      <a class="link" href="january.html">January</a>
+      <a class="link" href="inspiration.html">Inspiration</a>
+      <!-- Memes hidden for now: <a class="link" href="memes.html">Memes</a> -->
+      <a class="link" href="filters.html">Filters</a>
+      <a class="link" href="events.html" aria-current="page">Events</a>
+    </div>
+  </nav>
+
+  <main class="ev-wrap">
+    <h1>Events</h1>
+    <div id="events"></div>
+  </main>
+
+  <script>
+    // Newest first. [date "YYYY-MM-DD" (end date for a run), shown day, shown month, title, line, link, link label, shapes]
+    // Shapes: [x, y, w, h, radius, clip, colour 0-3] in % of the square.
+    const SQ = "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", VUP = "polygon(0% 100%, 50% 0%, 50% 0%, 100% 100%)";
+    const EVENTS = [
+      ["2027-01-31", "1–31", "January 2027 · online", "A bit a day", "Something small to make, every day in January. A new word each morning, and prizes for the bits we love.", "january.html", "Open the calendar",
+        [[4, 4, 92, 92, "18px", SQ, 1], [12, 14, 20, 20, "50%", SQ, 2], [40, 14, 20, 20, "50%", SQ, 3], [68, 14, 20, 20, "50%", SQ, 3], [12, 42, 20, 20, "50%", SQ, 3], [40, 42, 20, 20, "50%", SQ, 0], [68, 42, 20, 20, "50%", SQ, 3]]],
+      ["2026-12-12", "12", "Sat · December 2026 · London", "Gift-making afternoon", "We made bits for someone else: a bouquet, a gift basket, a dinner party, an emergency friend dispenser.", "gifts.html", "See what we made",
+        [[10, 38, 80, 58, "14px", SQ, 0], [44, 38, 12, 58, "0", SQ, 2], [6, 30, 88, 14, "10px", SQ, 3], [30, 4, 40, 28, "999px 999px 0 0", SQ, 2]]],
+      // Diff & Demo meetups: dates to confirm with Erica before they go in.
+    ];
+    const today = new Date().toISOString().slice(0, 10);
+    const row = ([end, day, when, title, line, href, label, shapes]) => `<a class="ev${end >= today ? " soon" : ""}" href="${href}">
+      <div class="date"><b>${day}</b>${when}</div>
+      <div><h3>${title}</h3><p>${line}</p><span class="go">${label}</span></div>
+      <div class="art" aria-hidden="true">${shapes.map(([x, y, w, h, r, clip, c]) => `<i style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;border-radius:${r};clip-path:${clip};background:var(--c${c})"></i>`).join("")}</div>
+    </a>`;
+    const soon = EVENTS.filter((e) => e[0] >= today), past = EVENTS.filter((e) => e[0] < today);
+    document.getElementById("events").innerHTML =
+      (soon.length ? `<h2>Coming up</h2>${soon.map(row).join("")}` : "") +
+      (past.length ? `<h2>Past</h2>${past.map(row).join("")}` : "");
+  </script>
+</body>
+</html>
