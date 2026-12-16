@@ -28,9 +28,12 @@
     /* A bit a day: 31 squares, one lights up each "morning" */
     .bn.day { background: var(--c1); color: #fff; }
     .bn.day .days { inset: 0; display: grid; grid-template-columns: repeat(16, 1fr); gap: 10px; padding: 22px; align-content: space-between; z-index: 0; }
-    .bn.day .days i { aspect-ratio: 1; border-radius: 30%; background: rgba(255,255,255,.18); animation: lit 6.2s infinite; animation-delay: calc(var(--n) * .2s); }
-    .bn.day .days i.sun { border-radius: 50%; }
-    @keyframes lit { 0%, 8% { background: rgba(255,255,255,.18); } 12%, 40% { background: var(--c2); transform: scale(1.12); } 55%, 100% { background: rgba(255,255,255,.34); transform: none; } }
+    .bn.day .days i { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 24%; background: var(--tc); transform: rotate(var(--t)); animation: hop 6s infinite; animation-delay: calc(var(--n) * .18s); }
+    .bn.day .days i svg { position: absolute; width: 85%; height: 85%; right: -20%; bottom: -20%; fill: rgba(255,255,255,.5); }
+    .bn.day .days i.w svg { fill: var(--c1); opacity: .55; }
+    @keyframes hop { 0%, 72%, 100% { transform: rotate(var(--t)); } 80% { transform: translateY(-22%) rotate(calc(var(--t) * -3)); } 88% { transform: translateY(3%) rotate(var(--t)); } }
+    @media (prefers-reduced-motion: reduce) { .bn.day .days i { animation: none; } }
+    .bn.day h3 span { color: var(--c2); }
     .bn.day h3 { text-shadow: 0 2px 0 rgba(0,0,0,.06); }
 
     /* Gift-making: the poster's pink and its doodles, bobbing */
@@ -136,15 +139,18 @@
     // Newest first. [end date "YYYY-MM-DD", shown day, when and where, title, line, link, link label, banner]
     // Past dates and places from the Adaptive Software calendar on Luma. Diff & Demo: only the most recent one is listed (Erica, 16 Dec).
     const EVENTS = [
-      ["2027-01-31", "1–31", "January 2027 · On Differ", "Bitnuary", "A bit a day. A new word every day in January, and you make a bit about it.", "january.html", "Open the calendar", "day"],
+      ["2027-01-31", "1–31", "January 2027 · On Differ", "Bit<span>nuary.</span>", "A bit a day. A new word every day in January, and you make a bit about it.", "january.html", "Open the calendar", "day"],
       ["2026-12-12", "12", "Sat · Dec 2026 · Barbican Kitchen, London", "Gift-making afternoon", "We made bits for someone else: a bouquet, a gift basket, a dinner party, an emergency friend dispenser.", "gifts.html", "See what we made", "gift"],
       ["2026-12-09", "9", "Wed · Dec 2026 · Planes, Hoxton, London", "Social Software:<br />Diff &amp; Demo", "Show a bit you made, then diff someone else's.", "https://luma.com/39zyk324", "See it on Luma", "night"],
       ["2026-10-01", "1", "Thu · Oct 2026 · The Old Blue Last, London", "Software as Content", "An evening on Adaptive Software: software you scroll, share and remix like a post.", "https://luma.com/r9cgwrhe", "See it on Luma", "feed"],
     ];
     const D = (f, l, t, w, r, m) => `<img src="images/gifts/doodles/${f}.png" alt=""${m ? "" : ' class="x"'} style="left:${l}%;top:${t}%;width:${w}px;--r:${r}deg;animation-delay:-${(l / 30).toFixed(2)}s" />`;
     const C = ["var(--c0)", "var(--c1)", "var(--c2)", "var(--c3)", "#fff"];
+    const TILE_SHAPES = ['<circle cx="50" cy="50" r="48"/>', '<path d="M0 100 Q50 0 100 100Z"/>', '<path d="M0 0 L50 100 L100 0 L78 0 L50 58 L22 0Z"/>', '<path d="M0 100 V50 A50 50 0 0 1 100 50 V100Z"/>', '<path d="M50 0 L61 38 L100 38 L68 61 L80 100 L50 76 L20 100 L32 61 L0 38 L39 38Z"/>', '<path d="M0 60 Q25 30 50 60 T100 60 V100 H0Z"/>', '<path d="M50 100 A50 50 0 0 1 50 0 A30 30 0 0 0 50 100Z"/>'];
+    const TILE_COLS = ["#ff5a36", "#f1af0f", "#f7b2a4", "#ffffff"];
+    const tiles = () => Array.from({ length: 31 }, (_, n) => `<i style="--n:${n};--t:${((n * 37) % 7 - 3) * 2}deg;--tc:${TILE_COLS[(n * 5) % 4]}"${(n * 5) % 4 === 3 ? ' class="w"' : ""}><svg viewBox="0 0 100 100">${TILE_SHAPES[(n * 3) % TILE_SHAPES.length]}</svg></i>`).join("");
     const ART = {
-      day: () => `<span class="days">${Array.from({ length: 31 }, (_, n) => `<i style="--n:${n}"${n % 7 === 3 ? ' class="sun"' : ""}></i>`).join("")}</span>`,
+      day: () => `<span class="days">${tiles()}</span>`,
       gift: () => D("bulb", 6, 30, 64, -8, 1) + D("star", 15, 76, 44, 10) + D("butterfly", 22, 28, 58, -6) + D("heart2", 5, 80, 40, 8, 1) + D("pencil", 27, 74, 54, -14) +
         D("rainbow", 76, 24, 66, 4, 1) + D("heart", 86, 72, 36, -10) + D("plane", 90, 28, 62, 8) + D("gift", 95, 74, 52, -6, 1) + D("note", 78, 80, 42, 12) + D("brush", 97, 26, 44, 20),
       night: () => `<span class="stars"></span><span class="cloud" style="animation-delay:-4s"></span><span class="cloud" style="animation-delay:-17s;width:260px;bottom:-56px"></span><span class="card a"><i></i></span><span class="card b"><i></i></span>`,
