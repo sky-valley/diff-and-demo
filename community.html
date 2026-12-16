@@ -63,7 +63,39 @@
     @keyframes scroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
     .bn.feed h3 { background: #10265e; padding: 14px 22px; border-radius: 16px; }
 
+
+    /* Coming up: one big banner with a countdown. Past: a smaller grid under a rule */
+    .soon-wrap .bn { height: clamp(360px, 52vw, 560px); border-radius: 28px; }
+    .soon-wrap .bn h3 { font-size: clamp(3rem, 9vw, 7.5rem); }
+    .soon-wrap .bn.day .days { gap: 16px; padding: 32px; }
+    .count { position: absolute; z-index: 3; top: calc(50% + clamp(48px, 6.5vw, 84px)); left: 50%; transform: translateX(-50%); white-space: nowrap; font: 500 0.8rem/1 "DM Mono", monospace; letter-spacing: 0.04em; text-transform: uppercase; background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 999px; }
+    .count i { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--c0); animation: pulse 1.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .25; } }
+    .soon-wrap .ev .meta { padding-top: 22px; }
+    .soon-wrap .ev .date b { font-size: 3rem; }
+    .past-head { display: flex; align-items: center; gap: 16px; margin: 88px 0 28px; }
+    .past-head h2 { margin: 0 !important; }
+    .past-head::after { content: ""; flex: 1; height: 1.5px; background: var(--ink); opacity: .85; }
+    .past-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; }
+    .past-grid .ev { margin: 0; }
+    .past-grid .bn { height: auto; aspect-ratio: 4 / 3; border-radius: 18px; }
+    .past-grid .bn h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); }
+    .past-grid .ev .meta { grid-template-columns: 1fr; gap: 10px; padding-top: 14px; }
+    .past-grid .ev .date b { display: inline; font: 500 0.85rem/1 "DM Mono", monospace; letter-spacing: 0; margin-right: 6px; }
+    .past-grid .ev p { font-size: 0.98rem; }
+    .past-grid .ev .go { justify-self: start; padding: 8px 12px; }
+    .past-grid .bn.gift img { scale: .62; }
+    .past-grid .bn.night .card { width: 52px; top: 22%; } .past-grid .bn.night .card.a, .past-grid .bn.night .card.b { left: 7%; }
+    .past-grid .bn.night .cloud { scale: .55; transform-origin: bottom left; }
+    .past-grid .bn.feed .col i { width: 46px; }
+    .past-grid .bn.feed .col:nth-child(2), .past-grid .bn.feed .col:nth-child(5) { display: none; }
+    .past-grid .bn.feed h3 { padding: 10px 14px; }
+    .past-grid .bn.feed .col:nth-child(3), .past-grid .bn.feed .col:nth-child(4) { display: none; }
+    @media (max-width: 900px) { .past-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 720px) {
+      .soon-wrap .bn { height: 380px; }
+      .past-grid { grid-template-columns: 1fr; }
+      .past-head { margin-top: 64px; }
       .ev-wrap { padding: 32px 16px 72px; }
       .bn { border-radius: 18px; height: 230px; }
       .ev .meta { grid-template-columns: 1fr; gap: 10px; }
@@ -124,9 +156,16 @@
       <div class="meta"><div class="date"><b>${day}</b>${when}</div><p>${line}</p><span class="go">${label}</span></div>
     </a>`;
     const soon = EVENTS.filter((e) => e[0] >= today), past = EVENTS.filter((e) => e[0] < today);
+    // Days until an upcoming event starts (London time is close enough at day scale)
+    const startOf = { day: "2027-01-01" };
+    const countdown = (e) => {
+      const start = startOf[e[7]] || e[0], d = Math.ceil((new Date(start + "T00:00:00") - new Date()) / 864e5);
+      return d > 1 ? `Starts in ${d} days` : d === 1 ? "Starts tomorrow" : "On now";
+    };
+    const big = (e) => row(e).replace('<div class="bn', `<div class="bn`).replace(/(<div class="bn [^"]+">)/, `$1<span class="count"><i></i>${countdown(e)}</span>`);
     document.getElementById("events").innerHTML =
-      (soon.length ? `<h2>Coming up</h2>${soon.map(row).join("")}` : "") +
-      (past.length ? `<h2>Past</h2>${past.map(row).join("")}` : "");
+      (soon.length ? `<h2>Coming up</h2><div class="soon-wrap">${soon.map(big).join("")}</div>` : "") +
+      (past.length ? `<div class="past-head"><h2>Past</h2></div><div class="past-grid">${past.map(row).join("")}</div>` : "");
   </script>
 </body>
 </html>
