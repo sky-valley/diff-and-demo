@@ -460,7 +460,7 @@
       <a class="link" href="inspiration.html">Inspiration</a>
       <!-- Memes hidden for now: <a class="link" href="memes.html">Memes</a> -->
       <a class="link" href="filters.html">Filters</a>
-      <a class="link" href="events.html">Events</a>
+      <a class="link" href="community.html">Community</a>
     </div>
   </nav>
 
@@ -487,7 +487,7 @@
       <div class="pills kinds" aria-label="Kinds of bit"></div>
       <p class="say"></p>
     </div>
-    <div class="board" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="board" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </header>
   <p class="kind-ex" hidden></p>
 
@@ -841,9 +841,9 @@
       const SQ = "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", V = "polygon(0% 0%, 100% 0%, 50% 100%, 50% 100%)", VUP = "polygon(0% 100%, 50% 0%, 50% 0%, 100% 100%)", HALF = "999px 999px 0 0";
       const KINDS = [
         ["All", "Every way in.", [[0, 0, 100, 100, "0", SQ, 1, 1], [38, 22, 24, 24, "50%", SQ, 2, 1], [0, 46, 100, 54, "0", VUP, 0, 1], [30, 70, 40, 30, "0", VUP, 3, 0]]],
-        ["Explainers", "See how something works by touching it.", [[64, 6, 26, 26, "50%", SQ, 2, 1], [22, 30, 7, 52, "99px", SQ, 3, 1], [4, 82, 92, 6, "99px", SQ, 1, 1], [22, 82, 52, 6, "99px", SQ, 0, 1]]],
+        ["Explainers", "See how something works by touching it.", [[[14, 14, 72, 72, "24px", SQ, 1, 1], [24, 24, 52, 52, "50%", SQ, 3, 1], [48, 28, 4, 44, "99px", SQ, 0, 1, 0], [44, 44, 12, 12, "50%", SQ, 2, 1]], [[14, 14, 72, 72, "24px", SQ, 1, 1], [24, 24, 52, 52, "50%", SQ, 3, 1], [48, 28, 4, 44, "99px", SQ, 0, 1, 90], [44, 44, 12, 12, "50%", SQ, 2, 1]], [[40, 60, 54, 34, "50%", SQ, 1, 1], [26, 38, 46, 28, "50%", SQ, 3, 1], [14, 26, 34, 5, "99px", SQ, 0, 1, -14], [6, 6, 14, 10, "50%", SQ, 2, 1]], [[14, 14, 72, 72, "24px", SQ, 1, 1], [24, 24, 52, 52, "50%", SQ, 3, 1], [48, 28, 4, 44, "99px", SQ, 0, 1, 180], [44, 44, 12, 12, "50%", SQ, 2, 1]]]],
         ["Worlds", "Step inside and look around.", [[14, 0, 72, 100, "999px 999px 0 0", SQ, 1, 1], [38, 22, 24, 24, "50%", SQ, 2, 1], [14, 58, 72, 42, "0", VUP, 0, 1], [40, 70, 20, 30, "999px 999px 0 0", SQ, 3, 1]]],
-        ["Stories", "A story or essay with things to touch.", [[6, 74, 88, 8, "99px", SQ, 1, 1], [16, 52, 68, 8, "99px", SQ, 3, 1], [26, 30, 48, 8, "99px", SQ, 0, 1], [38, 4, 24, 24, "50%", SQ, 2, 1]]],
+        ["Stories", "A story or essay with things to touch.", [[[16, 4, 68, 92, "14px", SQ, 3, 1], [26, 18, 48, 5, "99px", SQ, "ink", 1], [26, 30, 40, 5, "99px", SQ, "ink", 1], [26, 42, 44, 5, "99px", SQ, "ink", 1], [26, 54, 36, 5, "99px", SQ, "ink", 1], [26, 66, 42, 5, "99px", SQ, "ink", 1]], [[16, 4, 68, 92, "14px", SQ, 3, 1], [26, 18, 48, 5, "99px", SQ, "ink", 1], [38, 26, 24, 24, "50%", SQ, 2, 1], [26, 56, 44, 5, "99px", SQ, "ink", 1], [26, 68, 36, 5, "99px", SQ, "ink", 1], [26, 80, 42, 5, "99px", SQ, "ink", 1]], [[16, 4, 68, 92, "14px", SQ, 3, 1], [26, 14, 48, 5, "99px", SQ, "ink", 1], [56, 18, 18, 18, "50%", SQ, 2, 1], [26, 26, 30, 5, "99px", SQ, "ink", 1], [16, 46, 68, 50, "0 0 14px 14px", VUP, 1, 1], [26, 80, 42, 5, "99px", SQ, "ink", 0]], [[16, 4, 68, 92, "14px", SQ, 3, 1], [26, 18, 48, 5, "99px", SQ, "ink", 1], [38, 26, 24, 24, "50%", SQ, 2, 1], [26, 56, 44, 5, "99px", SQ, "ink", 1], [26, 68, 36, 5, "99px", SQ, "ink", 1], [26, 80, 42, 5, "99px", SQ, "ink", 1]]]],
         ["Data", "Real numbers you can play with.", [[6, 60, 18, 36, "8px 8px 0 0", SQ, 0, 1], [29, 34, 18, 62, "8px 8px 0 0", SQ, 1, 1], [52, 48, 18, 48, "8px 8px 0 0", SQ, 3, 1], [75, 12, 18, 84, "8px 8px 0 0", SQ, 2, 1]]],
         ["Gifts", "Make it for one person, then send it.", [[10, 38, 80, 58, "14px", SQ, 0, 1], [44, 38, 12, 58, "0", SQ, 2, 1], [6, 30, 88, 14, "10px", SQ, 3, 1], [30, 4, 40, 28, "999px 999px 0 0", SQ, 2, 1]]],
         ["Shared", "Everyone adds to it; it keeps growing.", [[8, 8, 50, 50, "50%", SQ, 0, .9], [42, 8, 50, 50, "50%", SQ, 1, .9], [8, 42, 50, 50, "50%", SQ, 2, .9], [42, 42, 50, 50, "50%", SQ, 3, .9]]],
@@ -858,17 +858,24 @@
       };
       const pose = (P, sunBehind) => {
         const W = board.clientWidth;
-        P.forEach(([x, y, w, h, r, clip, c, o, rot = 0], k) => {
-          const st = ps[k].style;
+        ps.forEach((el, k) => {
+          const st = el.style, r0 = P[k];
+          if (!r0) { st.opacity = 0; return; }
+          const [x, y, w, h, r, clip, c, o, rot = 0] = r0;
           st.width = (w / 100) * W + "px"; st.height = (h / 100) * W + "px";
           st.transform = `translate(${(x / 100) * W}px, ${(y / 100) * W}px) rotate(${rot}deg)`;
-          st.borderRadius = r; st.clipPath = clip; st.background = `var(--c${c})`; st.opacity = o; st.zIndex = k === 0 && sunBehind ? 0 : k + 1;
+          st.borderRadius = r; st.clipPath = clip; st.background = c === "ink" ? "var(--ink)" : `var(--c${c})`; st.opacity = o; st.zIndex = k === 0 && sunBehind ? 0 : k + 1;
         });
       };
+      // A kind's picture is one pose, or a list of frames that loop while the kind is picked
+      const frames = (k) => (Array.isArray(KINDS[k][2][0][0]) ? KINDS[k][2] : [KINDS[k][2]]);
       kbar.innerHTML = KINDS.map(([n], i) => `<button type="button" data-k="${i}">${n}</button>`).join("");
       let kind = 0, cyc = 0, timer;
       // On All, the shapes walk through every kind's picture; picking a kind holds its picture and filters Start here
-      const auto = () => { clearInterval(timer); if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; timer = setInterval(() => { cyc = cyc % (KINDS.length - 1) + 1; pose(KINDS[cyc][2], false); }, 2400); };
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let f = 0;
+      const auto = () => { clearInterval(timer); if (still) return; timer = setInterval(() => { cyc = cyc % (KINDS.length - 1) + 1; const fr = frames(cyc); pose(fr[Math.min(1, fr.length - 1)], false); }, 2400); };
+      const loop = (k) => { clearInterval(timer); f = 0; pose(frames(k)[0], false); if (still || frames(k).length < 2) return; timer = setInterval(() => { f = (f + 1) % frames(k).length; pose(frames(k)[f], false); }, 1500); };
       const showKind = (i) => {
         kind = i; const name = KINDS[i][0];
         kbar.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.k === i));
@@ -876,11 +883,11 @@
         const ex = EX[name], exEl = document.querySelector(".kind-ex");
         exEl.hidden = !ex;
         if (ex) exEl.innerHTML = `<small>The best ones so far</small>` + ex.map(([t, h, id]) => `<a href="https://app.getdiffer.com/@${h}/bit/${id}" target="_blank" rel="noopener">${t}</a> · @${h}`).join("<br />");
-        say.textContent = KINDS[i][1]; cyc = 0; pose(KINDS[i][2], false);
-        if (i === 0) auto(); else clearInterval(timer);
+        say.textContent = KINDS[i][1]; cyc = 0;
+        if (i === 0) { pose(frames(0)[0], false); auto(); } else loop(i);
       };
       kbar.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showKind(+b.dataset.k); });
-      addEventListener("resize", () => pose(KINDS[cyc || kind][2], false));
+      addEventListener("resize", () => pose(frames(cyc || kind)[kind ? f : 0], false));
       showKind(0);
     })();
 
