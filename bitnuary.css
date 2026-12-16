@@ -15,21 +15,23 @@
 .bnb-month s { aspect-ratio: 1; }
 .bnb-month span { position: relative; aspect-ratio: 1; border-radius: 26%; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); }
 .bnb-month span em { position: absolute; top: 12%; left: 14%; font: 500 0.6rem/1 "DM Mono", monospace; font-style: normal; opacity: .6; }
-.bnb-month span i { position: absolute; inset: 0; border-radius: inherit; background: var(--tc); display: grid; place-items: center; transform: scale(0); opacity: 0; animation: bnb-day 12s cubic-bezier(.3, 1.5, .5, 1) infinite; animation-delay: calc(var(--n) * .24s); }
-.bnb-month span i svg { width: 56%; height: 56%; fill: var(--sc); }
+.bnb-month span i { position: absolute; inset: 0; border-radius: inherit; background: #fffdf8; display: grid; place-items: center; opacity: 0; animation: bnb-day 12s cubic-bezier(.2, .9, .3, 1.2) infinite; animation-delay: calc(var(--n) * .24s); }
+.bnb-month span i svg { width: 64%; height: 64%; fill: var(--sc); stroke: var(--sc); stroke-width: 0; overflow: visible; transform: rotate(var(--rot)); }
 @keyframes bnb-day {
-  0% { transform: scale(0) rotate(-25deg); opacity: 0; }
-  3% { transform: scale(1) rotate(0); opacity: 1; }
-  78% { transform: scale(1) rotate(0); opacity: 1; }
+  0% { transform: scale(1.9) rotate(-18deg); opacity: 0; }
+  3% { transform: scale(.94); opacity: 1; }
+  4.5% { transform: scale(1); opacity: 1; }
+  78% { transform: scale(1); opacity: 1; }
   83% { transform: translateY(-40%) rotate(14deg) scale(.6); opacity: 0; }
-  100% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1.9); opacity: 0; }
 }
+
 @media (max-width: 760px) {
   .bnb { grid-template-columns: minmax(0, 1fr); text-align: center; border-radius: 20px; padding: 28px 20px 32px; gap: 26px; }
   .bnb.bnb .bnb-when { font-size: 0.68rem; }
   .bnb-month { order: -1; max-width: 330px; margin: 0 auto; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bnb-month span i { animation: none; transform: none; opacity: 1; }
+  .bnb-month span i { position: absolute; inset: 0; border-radius: inherit; background: #fffdf8; display: grid; place-items: center; opacity: 0; animation: bnb-day 12s cubic-bezier(.2, .9, .3, 1.2) infinite; animation-delay: calc(var(--n) * .24s); }
   .bnb-count i { animation: none; }
 }
