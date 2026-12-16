@@ -662,14 +662,14 @@
     // Start here, ranked 16 Dec from all live bits: craft first, then likes and comments on Differ as the tiebreak, one kind per card
     const STUCK = [
       ["a piece of research", "make it something to step through", "worms", "erica", "ca865655-5cf5-4bec-89fd-d7eae107913f", "There are no dumb machines", "Does a worm have thoughts?"],
-      ["a thing you use every day", "make it come apart", "watch", "solutionb2u", "0225bd01-1962-4e0b-ac24-a30a3d54a0ef", "How a Watch Works", "A watch you take apart layer by layer"],
-      ["inspiration from nature", "make a game of it", "murmuration.jpg", "masoncameron", "1be9df98-07ac-4e35-8f92-73dbd1e0f552", "Murmuration, 800 starlings to lead", "A flock of starlings over reeds"],
-      ["a street you know", "make it somewhere people can wander", "painting", "zbtcode0", "4c58d6c8-2d00-4a8d-a53d-83e8bbdfa5bb", "leake street", "Walk a real tunnel in 3D and spray your own graffiti"],
-      ["someone you love", "pack them a gift", "basket", "erica", "748daca0-4c95-4118-819d-66f0a3d29370", "Curious Gifter", "Pack a gift basket and send it"],
+      ["a science idea", "make it something to grow", "morphogen", "masoncameron", "1bc102f3-c372-4a63-af70-08e6c96339a7", "Morphogen: grow a leopard's spots", "Tune two chemicals to grow a leopard's spots"],
+      ["a dataset", "make it something to explore", "aquaterra", "iris", "ce939a1b-2bfb-403a-825d-3e82e5707bc3", "Aquaterra", "Most of human history is underwater"],
+      ["a thing you use every day", "make it come apart", "chip", "junaid", "4422cbc3-5d4a-4a24-8e79-3e837aad61d0", "Inside the Chip", "Dive inside a phone chip down to atoms"],
+      ["a work of art you love", "make it somewhere to wander", "bayeux", "erica", "bc7b73dc-0e24-48fd-863d-38fa0dd390b1", "Walk the Bayeux Tapestry", "The Bayeux Tapestry as a walk"],
       ["a wish", "make a sky everyone adds to", "lanterns.jpg", "junaid", "026dca08-d504-459c-8cea-4dccf3e1d5d7", "Light your wish for 2027", "Lanterns with wishes floating up together"],
-      ["your name", "make it a font", "font", "erica", "3a4cb6dc-6e9e-4aa2-8bad-c9b18f165b0a", "What font is your name?", "Type your name and get a font you can download"],
-      ["a dataset", "make it something to explore", "aquaterra", "iris", "ce939a1b-2bfb-403a-825d-3e82e5707bc3", "Aquaterra", "Drag the sea down to see the lands history lost"],
-      ["a dare", "make it a button", "killswitch", "rcopestake20", "4c802593-2097-49e5-99da-90422e9beca0", "The kill switch", "Hold the button that breaks production"],
+      ["a hard choice", "make it a question everyone answers", "whosave", "masoncameron", "b4e86756-0e95-44d5-bde6-64541ca4f72c", "Who Do You Save?", "A flood-night moral game"],
+      ["a craft you love", "make it something to play with", "origami", "lostandfound", "9c3ed1c0-9419-447c-ab3c-bc3c3df7457d", "Origami", "Tap paper to fold it into animals"],
+      ["a birthday", "make a cake only your friend can blow out", "wishcake", "octavian", "88d1c19a-7a7d-46c3-aa07-6d44662fda13", "Wish Cake", "Decorate a cake someone else blows out"],
     ];
 
     const CATEGORIES = [
@@ -798,7 +798,7 @@
     const slug = (s) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
     // Stuck prompts
-    const KIND_OF = { "worms": "Stories", "watch": "Explainers", "murmuration.jpg": "Games", "painting": "Worlds", "basket": "Gifts", "lanterns.jpg": "Shared", "font": "Tools", "aquaterra": "Data", "killswitch": "Jokes", "leather-jacket.jpg": "Jokes", "cosmic-distance-ladder.jpg": "Explainers", "the-orange.jpg": "Stories", "memory-hall.jpg": "Worlds", "friend-dispenser.jpg": "Gifts", "museum-of-us.jpg": "Gifts Worlds", "hunter.jpg": "Jokes" };
+    const KIND_OF = { "worms": "Stories", "morphogen": "Games", "aquaterra": "Data", "chip": "Explainers", "bayeux": "Worlds", "lanterns.jpg": "Shared", "whosave": "Quizzes", "origami": "Toys", "wishcake": "Gifts", "leather-jacket.jpg": "Jokes", "cosmic-distance-ladder.jpg": "Explainers", "the-orange.jpg": "Stories", "memory-hall.jpg": "Worlds", "friend-dispenser.jpg": "Gifts", "museum-of-us.jpg": "Gifts Worlds", "hunter.jpg": "Jokes" };
     // Shown only under their kind (Erica's kinds list, 16 Dec): [thing, action, img, handle, id, what, alt]
     const KIND_EXTRA = [
       ["a card you would buy in a shop", "make one only your friend could get", "friend-dispenser.jpg", "iris", "0e8d93aa-cd6b-4f5e-8c3c-d605cea1f6bb", "A little love", "An emergency note dispenser for a friend"],
@@ -847,10 +847,10 @@
         Gifts: ["Take a card you would buy in a shop and make one only your friend could get.", [["Wish Cake", "octavian", "88d1c19a-7a7d-46c3-aa07-6d44662fda13"], ["Bouquet", "zbtcode0", "fcbea0ba-efd4-4902-bf93-e32fb116f592"], ["A letter, thoughtfully", "josephw", "9615c4fc-5749-48c5-8b82-024b7184148b"], ["The Museum of Us", "masoncameron", "44a91342-71b3-47a3-bf0b-51ccf774afd9"]]],
         Shared: ["Take a question for your group chat and make a wall where everyone answers.", [["Unpopular opinion", "ossy", "4d8b4bf6-74cf-4e21-a02d-dad3b6190a83"], ["Draw your ride", "ossy", "f1ee0dd0-32bf-43b2-a4f7-a152477183c6"], ["Guestbook", "iris", "b933165f-6ccc-4792-893b-ccb55498e88c"], ["The Table", "erica", "cb185851-6151-4e29-b0c0-32be1f95d9dc"]]],
         Tools: ["Take a small job you do every week and make the tool you wish you had.", [["What font is your name?", "erica", "3a4cb6dc-6e9e-4aa2-8bad-c9b18f165b0a"], ["Hold it to the light", "junaid", "e417d670-ab09-4a16-a7a8-9f9f98d0a856"], ["Matcha Hop", "ianvzakharov", "5d3d01c7-e45f-4ee9-9bd4-e1a014ba46c8"], ["The colour of your eyes", "junaid", "305a84a6-f120-426e-954b-38ebbd426d56"]]],
-        Quizzes: ["Take one question about taste and make it a portrait of the person answering.", [["America's most wanted painting", "masoncameron", "57272ac2-51eb-401c-a24e-15c871895803"], ["The Sky You Were Born Under", "junaid", "97c4ff5a-98f0-4bb8-ae79-e8d6eb1746cc"], ["Who Do You Save?", "masoncameron", "b4e86756-0e95-44d5-bde6-64541ca4f72c"]]],
-        Toys: ["Take an everyday object and make it something your thumb can play with.", [["Origami", "lostandfound", "9c3ed1c0-9419-447c-ab3c-bc3c3df7457d"], ["The Window Seat", "lostandfound", "62e559c1-b2e4-4c4e-a9b6-306168956471"], ["Little pieces, a glass mosaic", "iris", "5d1cf4c0-9bb5-4c3f-ad02-2b71bea93b1f"]]],
+        Quizzes: ["Take one question about taste and make it a portrait of the person answering.", [["America's most wanted painting", "masoncameron", "57272ac2-51eb-401c-a24e-15c871895803"], ["The Sky You Were Born Under", "junaid", "97c4ff5a-98f0-4bb8-ae79-e8d6eb1746cc"], ["Who Do You Save?", "masoncameron", "b4e86756-0e95-44d5-bde6-64541ca4f72c"], ["Read Me", "masoncameron", "d016d8f0-7fef-479c-83a4-ab09ce1cc697"]]],
+        Toys: ["Take an everyday object and make it something your thumb can play with.", [["Origami", "lostandfound", "9c3ed1c0-9419-447c-ab3c-bc3c3df7457d"], ["The Window Seat", "lostandfound", "62e559c1-b2e4-4c4e-a9b6-306168956471"], ["Little pieces, a glass mosaic", "iris", "5d1cf4c0-9bb5-4c3f-ad02-2b71bea93b1f"], ["Burn a bad thought", "octavian", "ab39733a-b353-4cea-80dc-7fab9470fe6b"]]],
         Jokes: ["Take a work in-joke and make it a button people can press.", [["The kill switch", "rcopestake20", "4c802593-2097-49e5-99da-90422e9beca0"], ["Three instant groans", "martin", "cf10db99-9748-4796-a31b-e7b39024078f"], ["Punch the Meeting", "ion", "9bd52e09-7286-44d9-921a-b49900bb5479"], ["A Dog Walks Into a Tavern", "n", "3073554e-dc2c-42a9-8c21-08014d7790b0"]]],
-        Games: ["Take a thing you know by heart and make a game where you win by knowing it.", [["Grow a leopard's spots", "masoncameron", "1bc102f3-c372-4a63-af70-08e6c96339a7"], ["Last Post", "dngr", "8eb97a12-fe69-4774-ae7d-0fae168f6815"], ["Seat Sweeper", "n", "522fffe4-9b74-4ea5-b13b-c09936248c38"]]],
+        Games: ["Take a thing you know by heart and make a game where you win by knowing it.", [["Grow a leopard's spots", "masoncameron", "1bc102f3-c372-4a63-af70-08e6c96339a7"], ["Last Post", "dngr", "8eb97a12-fe69-4774-ae7d-0fae168f6815"], ["Seat Sweeper", "n", "522fffe4-9b74-4ea5-b13b-c09936248c38"], ["Murmuration", "masoncameron", "1be9df98-07ac-4e35-8f92-73dbd1e0f552"]]],
       };
       const pose = (P, sunBehind) => {
         const W = board.clientWidth;
