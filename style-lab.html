@@ -55,6 +55,11 @@
     .s1 figure:nth-child(3) .shape::before { background: var(--c3); border-radius: 24px 24px 999px 999px; }
     .s1 figure:nth-child(3) img { border-radius: 24px 24px 999px 999px; }
     .s1 figcaption { font: 400 0.8rem/1 "DM Mono", monospace; color: var(--m); margin-top: 26px; }
+    .s1 .kinds { display: flex; gap: 6px; flex-wrap: wrap; padding: 36px 36px 0; align-items: center; }
+    .s1 .kinds i { font: 400 0.8rem/1 "DM Mono", monospace; font-style: normal; color: var(--m); margin-right: 6px; }
+    .s1 .kinds button { font: 500 0.78rem/1 "DM Mono", monospace; letter-spacing: 0.02em; text-transform: uppercase; padding: 9px 12px; border-radius: 999px; border: 1.5px solid var(--m); background: transparent; color: var(--m); cursor: pointer; transition: all .3s; }
+    .s1 .kinds button.on { background: var(--c0); border-color: var(--c0); color: var(--g); }
+    .s1 .kline { padding: 12px 36px 0; margin: 0; font: 400 1.05rem/1.4 "Space Grotesk", sans-serif; color: var(--m); min-height: 1.4em; }
     .s1 .themes { position: absolute; right: 36px; bottom: 18px; z-index: 3; }
     .s1 .themes button { background: transparent; color: var(--m); border: 1.5px solid var(--m); }
     .s1 .themes button.on { background: var(--i); color: var(--g); border-color: var(--i); }
@@ -136,6 +141,7 @@
       .s1 .board { max-width: 320px; justify-self: center; }
       .s1 .cards, .s2 .cards, .s4 .cards { grid-template-columns: 1fr; padding: 28px 18px 64px; }
       .s1 .themes { right: 18px; }
+      .s1 .kinds { padding: 28px 18px 0; } .s1 .kline { padding: 10px 18px 0; }
       .s2 .paint { max-width: 300px; justify-self: start; }
       .s3 { height: 780px; }
       .s3 .print { width: 36%; }
@@ -162,6 +168,7 @@
         <div class="stages"></div><p class="say"></p></div>
       <div class="board"><div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div></div>
     </div>
+    <div class="kinds"><i>kind</i></div><p class="kline"></p>
     <div class="cards"></div>
     <div class="themes chips"><button data-t="night" class="on">Night</button><button data-t="paper">Paper</button><button data-t="sky">Sky</button></div>
   </div>
@@ -230,7 +237,32 @@
     /* 01 Primitives: four shapes, six stages. Each shape: [x, y, w, h, radius, clip, colour, opacity] in % of the board. */
     (() => {
       const m = document.querySelector(".s1");
-      m.querySelector(".cards").innerHTML = T.map(([a, b, who, img]) => `<figure><p class="take">Take ${a} and <em>${b}</em></p><div class="shape"><img src="images/bits/${img}" alt="" /></div><figcaption>${who}</figcaption></figure>`).join("");
+      const BITS = {
+        leather: ["a joke or a meme", "make it interactive", "Leather Jacket Effect · @erica", "leather-jacket.jpg"],
+        cosmic: ["a niche interest", "make it something to play with", "Cosmic Distance Ladder · @erica", "cosmic-distance-ladder.jpg"],
+        topped: ["something you know by heart", "make it a quiz", "Topped Out · @masoncameron", "topped-out.jpg"],
+        data: ["data", "turn it into something fun", "Is Anthropic worth $2T? · @erica", "anthropic-2t.jpg"],
+        orange: ["an old format", "make it new", "The Orange · @erica", "the-orange.jpg"],
+        still: ["a feeling", "make a toy that feels like it", "Still · @ion", "breathe.jpg"],
+        brick: ["a toy you loved as a kid", "build it again", "Brick Yard · @jules", "brick-yard.jpg"],
+        memory: ["a piece of memory", "build a world around it", "2010s Memory Hall · @jules", "memory-hall.jpg"],
+        murm: ["inspiration from nature", "make a print of it", "Murmuration · @masoncameron", "murmuration.jpg"],
+        friend: ["a friend who needs cheering up", "make them something sweet", "Emergency Friend Dispenser · @iris", "friend-dispenser.jpg"],
+      };
+      const SQ0 = "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", V0 = "polygon(0% 0%, 100% 0%, 50% 100%, 50% 100%)", VUP0 = "polygon(0% 100%, 50% 0%, 50% 0%, 100% 100%)";
+      const KINDS = [
+        ["All", "Every way in.", null, ["leather", "murm", "still", "cosmic", "topped", "brick", "data", "memory", "orange"]],
+        ["Learn", "Understand something by playing with it.", [[6, 74, 88, 8, "99px", SQ0, 1, 1], [16, 52, 68, 8, "99px", SQ0, 3, 1], [26, 30, 48, 8, "99px", SQ0, 0, 1], [38, 4, 24, 24, "50%", SQ0, 2, 1]], ["cosmic", "data"]],
+        ["Art", "Something to look at, painted in code.", [[0, 0, 100, 100, "0", SQ0, 3, 1], [56, 14, 30, 30, "50%", SQ0, 2, 1], [0, 50, 100, 50, "0", VUP0, 1, 1], [-10, 62, 70, 38, "0", VUP0, 0, 1]], ["murm"]],
+        ["Toy", "No point except poking it.", [[10, 58, 38, 38, "18px", SQ0, 0, 1, -8], [50, 56, 40, 40, "18px", SQ0, 1, 1, 6], [26, 18, 40, 40, "18px", SQ0, 2, 1, 14], [62, 2, 22, 22, "50%", SQ0, 3, 1]], ["leather", "brick"]],
+        ["Game", "Rules, a score, one more go.", [[4, 4, 44, 44, "18px", SQ0, 0, 1], [52, 4, 44, 44, "50%", SQ0, 1, 1], [4, 52, 44, 44, "50%", SQ0, 2, 1], [52, 52, 44, 44, "18px", SQ0, 3, 1]], ["topped"]],
+        ["Tool", "Something you'd come back and use.", [[10, 10, 80, 80, "50%", SQ0, 1, 1], [22, 22, 56, 56, "50%", SQ0, 3, 1], [46, 2, 8, 34, "99px", SQ0, 0, 1], [42, 42, 16, 16, "50%", SQ0, 2, 1]], ["still"]],
+        ["Gift", "Made for one person.", [[10, 34, 80, 62, "14px", SQ0, 0, 1], [44, 34, 12, 62, "0", SQ0, 2, 1], [6, 26, 88, 14, "10px", SQ0, 3, 1], [30, 2, 40, 28, "999px 999px 0 0", SQ0, 2, 1]], ["friend"]],
+        ["World", "A place to walk around in.", [[14, 0, 72, 100, "999px 999px 0 0", SQ0, 1, 1], [38, 22, 24, 24, "50%", SQ0, 2, 1], [14, 58, 72, 42, "0", VUP0, 0, 1], [40, 70, 20, 30, "999px 999px 0 0", SQ0, 3, 1]], ["memory", "orange"]],
+      ];
+      const cardsEl = m.querySelector(".cards"), kbar = m.querySelector(".kinds"), kline = m.querySelector(".kline");
+      kbar.insertAdjacentHTML("beforeend", KINDS.map(([n], i) => `<button data-k="${i}">${n}</button>`).join(""));
+      const renderCards = (ids) => { cardsEl.innerHTML = ids.map((id) => { const [a, b, who, img] = BITS[id]; return `<figure><p class="take">Take ${a} and <em>${b}</em></p><div class="shape"><img src="images/bits/${img}" alt="" /></div><figcaption>${who}</figcaption></figure>`; }).join(""); };
       const SQ = "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", V = "polygon(0% 0%, 100% 0%, 50% 100%, 50% 100%)", VUP = "polygon(0% 100%, 50% 0%, 50% 0%, 100% 100%)", HALF = "999px 999px 0 0";
       const STAGES = [
         ["Source", "Start from something real. Read it, mark it up.", [[8, 10, 56, 74, "16px", SQ, 0, 1], [60, 50, 30, 30, "50%", SQ, 2, 1], [18, 20, 36, 6, "99px", SQ, 1, 1], [18, 32, 28, 6, "99px", SQ, 3, 1]]],
@@ -245,21 +277,33 @@
       let cur = 0, timer;
       const show = (i) => {
         cur = i; const W = board.clientWidth;
-        STAGES[i][2].forEach(([x, y, w, h, r, clip, c, o], k) => {
-          const s = ps[k].style;
-          s.width = (w / 100) * W + "px"; s.height = (h / 100) * W + "px";
-          s.transform = `translate(${(x / 100) * W}px, ${(y / 100) * W}px)`;
-          s.borderRadius = r; s.clipPath = clip; s.background = `var(--c${c})`; s.opacity = o;
-          s.zIndex = k === 0 && i === 1 ? 0 : k + 1;
-        });
+        pose(STAGES[i][2], i === 1);
         bar.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i));
         say.textContent = STAGES[i][1];
       };
+      const pose = (P, sunBehind) => {
+        const W = board.clientWidth;
+        P.forEach(([x, y, w, h, r, clip, c, o, rot = 0], k) => {
+          const s = ps[k].style;
+          s.width = (w / 100) * W + "px"; s.height = (h / 100) * W + "px";
+          s.transform = `translate(${(x / 100) * W}px, ${(y / 100) * W}px) rotate(${rot}deg)`;
+          s.borderRadius = r; s.clipPath = clip; s.background = `var(--c${c})`; s.opacity = o;
+          s.zIndex = k === 0 && sunBehind ? 0 : k + 1;
+        });
+      };
+      let kind = 0;
+      const showKind = (i) => {
+        kind = i; renderCards(KINDS[i][3]); kline.textContent = KINDS[i][1];
+        kbar.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.k === i));
+        if (KINDS[i][2]) { clearInterval(timer); bar.querySelectorAll("button").forEach((b) => b.classList.remove("on")); say.textContent = ""; pose(KINDS[i][2], false); }
+        else { show(cur); auto(); }
+      };
+      kbar.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showKind(+b.dataset.k); });
       const auto = () => { clearInterval(timer); timer = setInterval(() => show((cur + 1) % STAGES.length), 2600); };
       bar.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; show(+b.dataset.i); auto(); });
       m.querySelector(".themes").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; m.dataset.t = b.dataset.t; m.querySelectorAll(".themes button").forEach((x) => x.classList.toggle("on", x === b)); });
-      addEventListener("resize", () => show(cur));
-      show(0); auto();
+      addEventListener("resize", () => (KINDS[kind][2] ? pose(KINDS[kind][2], false) : show(cur)));
+      show(0); auto(); showKind(0);
     })();
 
     /* 02 The site wears a filter */
