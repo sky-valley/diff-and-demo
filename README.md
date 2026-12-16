@@ -28,4 +28,4 @@ To use the good-design skill in Claude Code, copy the folder into your personal 
 cp -R skills/good-design ~/.claude/skills/
 ```
 
-It then loads in every project; ask Claude to "use the good-design skill" or just ask for a design. For the live visuals you need the Figma connector turned on in Claude, and view access to the board: https://www.figma.com/board/77OH07t5NasiHRMQbCKwtr/Creative-Coding-visual-library. Without them, the skill falls back to its written rules.
+It then loads in every project; ask Claude to "use the good-design skill" or just ask for a design. For the live visuals you need the Figma connector turned on in Claude. The board is open to anyone with its link, so no access request is needed: https://www.figma.com/board/77OH07t5NasiHRMQbCKwtr/Creative-Coding-visual-library. Without the connector, the skill falls back to its written rules.
