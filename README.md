@@ -16,3 +16,16 @@ python3 -m http.server 8000
 Then open http://localhost:8000. Tweet embeds may not load when the file is opened directly from disk.
 
 To add a post, paste its URL into the `TWEETS` list in `inspiration.html` or the `MEMES` list in `memes.html`. X posts are embedded, image URLs show as images, and other links show as link cards.
+
+## Skills
+
+- `skills/filter-deck/`: the Filter Deck skill behind `filters.html`
+- `skills/good-design/`: our team's definition of "good design", built on the FigJam board "Creative Coding visual library". It looks at the whole board live through Figma every time, then applies per-reference rules and six worked before/after examples
+
+To use the good-design skill in Claude Code, copy the folder into your personal skills:
+
+```bash
+cp -R skills/good-design ~/.claude/skills/
+```
+
+It then loads in every project; ask Claude to "use the good-design skill" or just ask for a design. For the live visuals you need the Figma connector turned on in Claude, and view access to the board: https://www.figma.com/board/77OH07t5NasiHRMQbCKwtr/Creative-Coding-visual-library. Without them, the skill falls back to its written rules.
