@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Differ Studio — A bit a day</title>
+  <title>Differ Studio — Bitnuary</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&family=Space+Grotesk:wght@400;600;700&family=DM+Mono:wght@400&family=Fredoka:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
@@ -159,8 +159,8 @@
     <span class="days" aria-hidden="true"></span>
     <div>
       <p class="when">1–31 January 2027 · On Differ</p>
-      <h1>A bit<br />a <span>day.</span></h1>
-      <p class="lede">One word a day. Make a bit about it.</p>
+      <h1>Bit<span>nuary.</span></h1>
+      <p class="lede">A bit a day.</p>
       <span class="count" id="count"><i></i><span></span></span>
     </div>
   </header>
@@ -211,7 +211,7 @@
       <ol class="rules">
         <li>A new door opens at midnight (London time). The word is the same for everyone.</li>
         <li>Make a bit about the word, however you read it.</li>
-        <li>Post it on Differ with <code>#bitaday</code> and the day's number in the caption, like <code>#bitaday 07</code>.</li>
+        <li>Post it on Differ with <code>#bitnuary</code> and the day's number in the caption, like <code>#bitnuary 07</code>.</li>
         <li>Late and skipped days are fine.</li>
         <li>Picks are announced every Monday, and the winners on 1 February.</li>
       </ol>
@@ -320,11 +320,11 @@
     function renderCard() {
       if (!sel) {
         const next = todayN ? `Today is day ${todayN}. Open its door.` : today < "2027-01-01" ? "The first door opens on Friday 1 January." : "January's doors are all open. Pick any day.";
-        card.innerHTML = `<div><p class="d">#bitaday</p><h3>${peek ? "Pick a door" : todayN ? "Today's door is lit" : today < "2027-01-01" ? "Soon" : "Pick a door"}</h3><p class="say">${peek ? "Every door is open in peek mode." : next}</p></div>`;
+        card.innerHTML = `<div><p class="d">#bitnuary</p><h3>${peek ? "Pick a door" : todayN ? "Today's door is lit" : today < "2027-01-01" ? "Soon" : "Pick a door"}</h3><p class="say">${peek ? "Every door is open in peek mode." : next}</p></div>`;
         return;
       }
       const [word, say] = DAYS[sel - 1];
-      const tag = `#bitaday ${String(sel).padStart(2, "0")}`;
+      const tag = `#bitnuary ${String(sel).padStart(2, "0")}`;
       card.innerHTML = `<div>
           <p class="d">Day ${sel} · ${new Date(Date.UTC(2027, 0, sel)).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}</p>
           <h3>${esc(word)}</h3>
