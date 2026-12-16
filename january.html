@@ -29,13 +29,6 @@
 
 
     section.j { max-width: 1280px; margin: 0 auto; padding: 72px 24px 24px; }
-    .story { display: grid; gap: 34px; max-width: 880px; padding-top: 40px; }
-    .story .ex { opacity: 0; transform: translateY(18px); transition: opacity 0.6s, transform 0.6s; }
-    .story .ex.in { opacity: 1; transform: none; }
-    .story .q { margin: 0 0 8px; font: 400 0.85rem/1.3 "DM Mono", monospace; color: var(--muted); }
-    .story .a { margin: 0; font: 300 clamp(1.5rem, 3.4vw, 2.6rem)/1.15 "Geom", sans-serif; letter-spacing: -0.02em; }
-    .story .a b { font-weight: 300; color: var(--yolk); }
-    @media (prefers-reduced-motion: reduce) { .story .ex { opacity: 1; transform: none; transition: none; } }
     section.j h2 { font-weight: 300; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; margin: 0 0 28px; }
 
     /* The calendar: January 2027, Monday first, 1st is a Friday */
@@ -56,6 +49,21 @@
     .day .door .n { font: 300 clamp(1.4rem, 4vw, 3.2rem)/1 "Geom", sans-serif; letter-spacing: -0.04em; }
     .day .door::after { content: ""; position: absolute; right: 9px; top: 50%; width: 5px; height: 18px; margin-top: -9px; border-radius: 3px; background: rgba(255,255,255,.55); }
     .day.sun .door::before { content: ""; position: absolute; top: 10px; right: 10px; width: 14px; height: 14px; border-radius: 50%; background: #fff; opacity: .85; }
+    /* each door wears one primitive, big and cropped like a sticker; doors sit a little crooked */
+    .day { transform: rotate(var(--tilt, 0deg)); transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+    .day:not(.locked):hover { transform: rotate(calc(var(--tilt, 0deg) * -2)) scale(1.05); z-index: 2; }
+    .day .door { overflow: hidden; }
+    .day .door .art { position: absolute; inset: 0; pointer-events: none; }
+    .day .door .art svg { position: absolute; width: 90%; height: 90%; right: -18%; bottom: -22%; fill: #fff; opacity: .32; transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+    .day:not(.locked):hover .door .art svg { transform: rotate(-12deg) translate(-6%, -6%); }
+    .day.locked .door .art svg { fill: var(--ink); opacity: .07; }
+    .day.today .door .art svg { animation: bob 1.6s ease-in-out infinite; } @keyframes bob { 50% { transform: translate(-8%, -10%) rotate(-8deg); } }
+    .day .door .n { position: relative; }
+    .day .inside .mini { position: absolute; right: 8px; top: 8px; width: 22px; height: 22px; fill: var(--dc); }
+    .day .inside .mini svg { display: block; width: 100%; height: 100%; }
+    .day.made .inside .mini { display: none; }
+    .burst { position: fixed; width: 14px; height: 14px; pointer-events: none; z-index: 50; }
+    .burst svg { width: 100%; height: 100%; }
     .day.locked { cursor: default; }
     .day.locked .door { background: color-mix(in srgb, var(--dc) 30%, var(--bg)); color: color-mix(in srgb, var(--ink) 45%, transparent); }
     .day.locked .inside { visibility: hidden; }
@@ -122,6 +130,7 @@
       .day .inside .w { font-size: 0.62rem; }
       .day .inside .n { display: none; }
       .day .door::after { display: none; }
+      .day .inside .mini { width: 12px; height: 12px; right: 4px; top: 4px; }
       .day.made .inside::after { content: ""; width: 7px; height: 7px; padding: 0; top: 5px; right: 5px; }
       .prompt-card { grid-template-columns: minmax(0, 1fr); padding: 22px; }
       dl.prizes div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -148,18 +157,10 @@
     <div>
       <p class="when">1–31 January 2027 · On Differ</p>
       <h1>A bit<br />a <span>day.</span></h1>
-      <p class="lede">Something small to make, every day in January.</p>
+      <p class="lede">One word a day. Make a bit about it.</p>
       <span class="count" id="count"><i></i><span></span></span>
     </div>
   </header>
-
-  <section class="j story" aria-label="What it is">
-    <div class="ex"><p class="q">What is it?</p><p class="a">A door on this page opens every morning with one word. You make a bit about it.</p></div>
-    <div class="ex"><p class="q">I already have resolutions.</p><p class="a">This one is fun to keep. Some bits take an evening. Some take <b>ten minutes</b>.</p></div>
-    <div class="ex"><p class="q">So what's tomorrow's word?</p><p class="a">No idea. That's the best part. It opens at midnight, and it's the same word for everyone.</p></div>
-    <div class="ex"><p class="q">Everyone?</p><p class="a">Everyone making something about <b>Kitchen</b> on the same Thursday. Then on Sunday you diff each other's.</p></div>
-    <div class="ex"><p class="q">And if I miss a day?</p><p class="a">Pick it up whenever. Late is fine. Show us the wobbly first version too.</p></div>
-  </section>
 
   <section class="j" id="calendar">
     <div class="cal-head">
@@ -180,19 +181,19 @@
   <section class="j" id="process">
     <h2>Show the mess</h2>
     <ul class="mess">
-      <li><h3>Post the first version.</h3><p>The wobbly one, before you fixed anything. Then diff your own bit to make the next one, so the chain shows how it grew.</p></li>
-      <li><h3>Say what went wrong.</h3><p>One line in the caption: the bug you kept, the idea you dropped, the prompt that finally worked.</p></li>
-      <li><h3>Diff each other on Sundays.</h3><p>Every Sunday door asks you to take someone else's bit from that week and change one thing.</p></li>
+      <li><h3>Post your first version.</h3><p>Then diff your own bit for the next one, so people can see how it changed.</p></li>
+      <li><h3>Say what went wrong.</h3><p>One line in the caption: a bug you kept, an idea you dropped.</p></li>
+      <li><h3>Diff someone on Sundays.</h3><p>Sunday doors ask you to take someone else's bit from that week and change one thing.</p></li>
     </ul>
   </section>
 
   <section class="j two" id="prizes">
     <div>
-      <h2>Oh, and there are prizes.</h2>
+      <h2>Prizes</h2>
       <dl class="prizes">
         <div><dt>Weekly picks</dt><dd>Every Monday the team picks five bits from the week before.</dd></div>
-        <div><dt>Best process</dt><dd>The bit whose chain of diffs tells the best story, from first try to last.</dd></div>
-        <div><dt>Most diffed</dt><dd>The bit other people couldn't stop remixing.</dd></div>
+        <div><dt>Best process</dt><dd>The bit with the most interesting chain of diffs.</dd></div>
+        <div><dt>Most diffed</dt><dd>The bit other people diffed most.</dd></div>
         <div><dt>All 31</dt><dd>Everyone who posts a bit every day of January.</dd></div>
       </dl>
       <!-- TODO(team): add what each prize is before this page goes out. -->
@@ -200,9 +201,10 @@
     <div>
       <h2>How it works</h2>
       <ol class="rules">
-        <li>Open the day's door and make a bit about the word, however you read it.</li>
+        <li>A new door opens at midnight (London time). The word is the same for everyone.</li>
+        <li>Make a bit about the word, however you read it.</li>
         <li>Post it on Differ with <code>#bitaday</code> and the day's number in the caption, like <code>#bitaday 07</code>.</li>
-        <li>Small is good. Late is fine. Skipped days are fine. Go at your own pace.</li>
+        <li>Late and skipped days are fine.</li>
         <li>Picks are announced every Monday, and the winners on 1 February.</li>
       </ol>
     </div>
@@ -267,14 +269,41 @@
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const cal = document.getElementById("cal"), card = document.getElementById("card");
 
+    // Sky Valley primitives, one per door
+    const SHAPES = [
+      '<circle cx="50" cy="50" r="48"/>',
+      '<path d="M0 100 Q50 0 100 100Z"/>',
+      '<path d="M0 0 L50 100 L100 0 L78 0 L50 58 L22 0Z"/>',
+      '<path d="M0 100 V50 A50 50 0 0 1 100 50 V100Z"/>',
+      '<path d="M50 0 L61 38 L100 38 L68 61 L80 100 L50 76 L20 100 L32 61 L0 38 L39 38Z"/>',
+      '<path d="M0 60 Q25 30 50 60 T100 60 V100 H0Z"/>',
+      '<rect x="8" y="8" width="84" height="84" rx="22" transform="rotate(18 50 50)"/>',
+      '<path d="M50 100 A50 50 0 0 1 50 0 A30 30 0 0 0 50 100Z"/>',
+    ];
+    const svg = (k) => `<svg viewBox="0 0 100 100" aria-hidden="true">${SHAPES[k % SHAPES.length]}</svg>`;
+    const COLS = ["#ff5a36", "#67b5fa", "#f1af0f", "#f7b2a4"];
+    function burst(el, d) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const r = el.getBoundingClientRect();
+      for (let i = 0; i < 12; i++) {
+        const b = document.createElement("span"); b.className = "burst";
+        b.innerHTML = svg(d + i).replace("<svg", `<svg style="fill:${COLS[(d + i) % 4]}"`);
+        b.style.left = r.left + r.width / 2 + "px"; b.style.top = r.top + r.height / 2 + "px";
+        document.body.appendChild(b);
+        const a = (i / 12) * Math.PI * 2 + Math.random() * .4, dist = 70 + Math.random() * 70;
+        b.animate([{ transform: "translate(-50%,-50%) scale(.4) rotate(0)", opacity: 1 },
+          { transform: `translate(calc(-50% + ${Math.cos(a) * dist}px), calc(-50% + ${Math.sin(a) * dist + 30}px)) scale(1) rotate(${Math.random() * 360 - 180}deg)`, opacity: 0 }],
+          { duration: 800 + Math.random() * 300, easing: "cubic-bezier(.2,.7,.3,1)" }).onfinish = () => b.remove();
+      }
+    }
     function renderCal() {
       let html = "<span class=pad></span>".repeat(4); // Jan 1 2027 is a Friday
       DAYS.forEach(([word], i) => {
         const d = i + 1, can = opened(d);
         const cls = ["day", SUNDAYS.has(d) && "sun", !can && "locked", d === todayN && "today", swung.has(d) && can && d !== fresh && "open", made.has(d) && "made", sel === d && "sel"].filter(Boolean).join(" ");
-        html += `<button class="${cls}" data-d="${d}" ${can ? "" : 'aria-disabled="true"'} aria-label="${can ? `Day ${d}: ${esc(word)}` : `Day ${d}, opens ${d} January`}">
-          <span class="inside"><span class="n">${String(d).padStart(2, "0")}</span><span class="w">${esc(word)}</span></span>
-          <span class="door"><span class="n">${d}</span></span>
+        html += `<button class="${cls}" style="--tilt:${((d * 37) % 7 - 3) * 0.6}deg" data-d="${d}" ${can ? "" : 'aria-disabled="true"'} aria-label="${can ? `Day ${d}: ${esc(word)}` : `Day ${d}, opens ${d} January`}">
+          <span class="inside"><span class="n">${String(d).padStart(2, "0")}</span><span class="w">${esc(word)}</span><span class="mini">${svg(d * 3)}</span></span>
+          <span class="door"><span class="art">${svg(d * 3)}</span><span class="n">${d}</span></span>
         </button>`;
       });
       cal.innerHTML = html;
@@ -311,7 +340,7 @@
       if (!swung.has(d)) { swung.add(d); store.set("opened", [...swung]); fresh = d; }
       renderCal(); renderCard();
       // a first opening swings the door on the freshly rendered button
-      if (fresh) { const el = cal.querySelector(`[data-d="${d}"]`); void el.offsetWidth; el.classList.add("open"); fresh = null; }
+      if (fresh) { const el = cal.querySelector(`[data-d="${d}"]`); void el.offsetWidth; el.classList.add("open"); burst(el, d); fresh = null; }
     });
 
     // Pick your pace: a resolution, kept in this browser only
@@ -342,9 +371,6 @@
 
     renderCal(); renderCard(); renderPaces(); renderTally();
 
-    // The conversation arrives one line at a time as you scroll, like cuts in a film
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.4 });
-    document.querySelectorAll(".story .ex").forEach((el) => io.observe(el));
   </script>
 </body>
 </html>
