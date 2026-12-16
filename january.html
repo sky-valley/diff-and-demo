@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Differ Studio — A bit a day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&family=Space+Grotesk:wght@400;600;700&family=DM+Mono:wght@400&family=Fredoka:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* January runs on the deck's night colours whatever the system theme */
+    :root { --bg: #1a1a1a; --ink: #f5f3ef; --muted: #9a958c; --card: #242322; --line: #2f2e2c; --door: #f5f3ef; --yolk: #f1af0f; color-scheme: dark; }
+
+    .hero { max-width: 1280px; margin: 0 auto; padding: 64px 24px 24px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+    .hero .when { font: 400 0.85rem/1.3 "DM Mono", monospace; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+    .hero p.lede { margin: 0; max-width: 40ch; font: 300 clamp(1.15rem, 1.7vw, 1.4rem)/1.35 "Geom", sans-serif; letter-spacing: -0.01em; color: var(--ink); }
+    .hero p.lede b { font-weight: 300; color: var(--yolk); }
+
+    section.j { max-width: 1280px; margin: 0 auto; padding: 72px 24px 24px; }
+    .story { display: grid; gap: 34px; max-width: 880px; padding-top: 40px; }
+    .story .ex { opacity: 0; transform: translateY(18px); transition: opacity 0.6s, transform 0.6s; }
+    .story .ex.in { opacity: 1; transform: none; }
+    .story .q { margin: 0 0 8px; font: 400 0.85rem/1.3 "DM Mono", monospace; color: var(--muted); }
+    .story .a { margin: 0; font: 300 clamp(1.5rem, 3.4vw, 2.6rem)/1.15 "Geom", sans-serif; letter-spacing: -0.02em; }
+    .story .a b { font-weight: 300; color: var(--yolk); }
+    @media (prefers-reduced-motion: reduce) { .story .ex { opacity: 1; transform: none; transition: none; } }
+    section.j h2 { font-weight: 300; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; margin: 0 0 28px; }
+
+    /* The calendar: January 2027, Monday first, 1st is a Friday */
+    .cal-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+    .cal-head .status { font: 400 0.85rem/1.3 "DM Mono", monospace; color: var(--muted); }
+    .cal-head .status b { color: var(--yolk); font-weight: 400; }
+    .dow, .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+    .dow { margin-bottom: 8px; }
+    .dow span { font: 400 0.72rem/1 "DM Mono", monospace; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-left: 4px; }
+    .cal .pad { aspect-ratio: 6 / 5; }
+    .day { position: relative; aspect-ratio: 6 / 5; perspective: 900px; border: 0; padding: 0; background: none; cursor: pointer; font: inherit; color: inherit; text-align: left; }
+    .day .inside { position: absolute; inset: 0; border-radius: 14px; background: var(--yolk); color: #1b1b1b; padding: 10px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+    .day .inside .w { font: 400 clamp(0.8rem, 1.5vw, 1.25rem)/1.05 "Geom", sans-serif; letter-spacing: -0.02em; }
+    .day .inside .n { position: absolute; top: 9px; left: 10px; font: 400 0.7rem/1 "DM Mono", monospace; opacity: 0.6; }
+    .day .door { position: absolute; inset: 0; border-radius: 14px; background: var(--door); color: #1a1a1a; transform-origin: left center; transition: transform 0.8s cubic-bezier(.4,0,.2,1), box-shadow 0.8s; backface-visibility: hidden; display: grid; place-items: center; }
+    .day .door .n { font: 300 clamp(1.4rem, 4vw, 3.2rem)/1 "Geom", sans-serif; letter-spacing: -0.04em; }
+    .day .door::after { content: ""; position: absolute; right: 9px; top: 50%; width: 5px; height: 18px; margin-top: -9px; border-radius: 3px; background: #d8d4cc; }
+    .day.sun .door { background: #2a2927; color: var(--door); outline: 1px dashed #55524d; outline-offset: -1px; }
+    .day.sun .door::after { background: #55524d; }
+    .day.locked { cursor: default; }
+    .day.locked .door { background: #232220; color: #57544f; }
+    .day.locked .door::after { background: #34322f; }
+    .day.today .door { box-shadow: 0 0 0 3px var(--yolk); }
+    .day.open .door { transform: rotateY(-108deg); box-shadow: 14px 0 24px rgba(0,0,0,.35); }
+    .day.made .inside::after { content: "made"; position: absolute; top: 7px; right: 8px; font: 700 0.68rem/1 "Fredoka", sans-serif; background: #1b1b1b; color: var(--yolk); border-radius: 999px; padding: 4px 7px; transform: rotate(6deg); }
+    .day.sel .inside { box-shadow: inset 0 0 0 3px #1b1b1b; }
+
+    /* The open prompt */
+    .prompt-card { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; background: var(--card); border-radius: 22px; padding: 28px; min-height: 180px; }
+    .prompt-card .d { font: 400 0.8rem/1.3 "DM Mono", monospace; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 12px; }
+    .prompt-card h3 { margin: 0 0 10px; font: 300 clamp(2rem, 5vw, 3.6rem)/1 "Geom", sans-serif; letter-spacing: -0.03em; color: var(--yolk); }
+    .prompt-card p.say { margin: 0; max-width: 52ch; font: 300 clamp(1.1rem, 1.6vw, 1.35rem)/1.35 "Geom", sans-serif; }
+    .prompt-card p.process { margin: 14px 0 0; max-width: 60ch; font-size: 0.95rem; line-height: 1.45; color: var(--muted); }
+    .prompt-card p.process b { color: var(--ink); font-weight: 600; }
+    .btn { font: inherit; font-weight: 600; padding: 12px 20px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 2px solid var(--ink); background: transparent; color: var(--ink); white-space: nowrap; }
+    .btn.on { background: var(--yolk); border-color: var(--yolk); color: #1b1b1b; }
+    .copy-tag { font: 400 0.85rem/1 "DM Mono", monospace; color: var(--muted); background: none; border: 0; padding: 8px 0; cursor: pointer; }
+    .copy-tag:hover { color: var(--ink); }
+
+    /* Pick your pace */
+    .paces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .pace { text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 2px solid transparent; border-radius: 20px; padding: 20px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; min-height: 150px; }
+    .pace .k { font: 300 clamp(1.4rem, 2.4vw, 2rem)/1 "Geom", sans-serif; letter-spacing: -0.02em; }
+    .pace .v { font-size: 0.95rem; line-height: 1.4; color: var(--muted); margin-top: auto; }
+    .pace[aria-pressed="true"] { border-color: var(--yolk); }
+    .pace[aria-pressed="true"] .k { color: var(--yolk); }
+    .tally { margin: 18px 0 0; font: 400 0.9rem/1.4 "DM Mono", monospace; color: var(--muted); min-height: 1.4em; }
+    .tally b { color: var(--yolk); font-weight: 400; }
+
+    /* Show the mess */
+    .mess { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; counter-reset: m; }
+    .mess li { list-style: none; counter-increment: m; border-top: 1px solid var(--line); padding-top: 16px; }
+    .mess li::before { content: counter(m, decimal-leading-zero); display: block; margin-bottom: 12px; font: 400 0.8rem/1 "DM Mono", monospace; color: var(--muted); }
+    .mess h3 { margin: 0 0 8px; font: 300 clamp(1.3rem, 2vw, 1.7rem)/1.15 "Geom", sans-serif; letter-spacing: -0.015em; }
+    .mess p { margin: 0; line-height: 1.5; color: var(--muted); }
+
+    /* Prizes and rules */
+    .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+    dl.prizes { margin: 0; display: grid; gap: 0; }
+    dl.prizes div { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+    dl.prizes dt { font: 300 1.3rem/1.2 "Geom", sans-serif; letter-spacing: -0.01em; }
+    dl.prizes dd { margin: 0; line-height: 1.5; color: var(--muted); }
+    ol.rules { margin: 0; padding: 0; list-style: none; counter-reset: r; }
+    ol.rules li { counter-increment: r; position: relative; padding: 14px 0 14px 36px; border-top: 1px solid var(--line); line-height: 1.5; }
+    ol.rules li::before { content: counter(r, decimal-leading-zero); position: absolute; left: 0; top: 17px; font: 400 0.8rem/1.3 "DM Mono", monospace; color: var(--muted); }
+    ol.rules code { font: 400 0.95em "DM Mono", monospace; color: var(--yolk); }
+    footer.end { max-width: 1280px; margin: 0 auto; padding: 72px 24px 96px; color: var(--muted); font-size: 0.95rem; }
+
+    @media (max-width: 900px) {
+      .hero, .two { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .paces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mess { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .cal .pad, .day { aspect-ratio: 1; }
+      .hero { padding: 40px 16px 16px; }
+      section.j { padding: 56px 16px 16px; }
+      .dow, .cal { gap: 5px; }
+      .day .inside, .day .door { border-radius: 9px; }
+      .day .inside { padding: 5px; }
+      .day .inside .w { font-size: 0.62rem; }
+      .day .inside .n { display: none; }
+      .day .door::after { display: none; }
+      .day.made .inside::after { content: ""; width: 7px; height: 7px; padding: 0; top: 5px; right: 5px; }
+      .prompt-card { grid-template-columns: minmax(0, 1fr); padding: 22px; }
+      dl.prizes div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      .pace { min-height: 120px; padding: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .day .door { transition: none; } }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="inner">
+      <a class="brand" href="index.html" aria-label="Differ Studio"><span class="logo"></span><span class="sub">studio</span></a>
+      <a class="link" href="index.html">Ideas</a>
+      <!-- January lives under Community now: <a class="link" href="january.html">January</a> -->
+      <!-- Inspiration hidden for now (page kept): <a class="link" href="inspiration.html">Inspiration</a> -->
+      <!-- Memes hidden for now: <a class="link" href="memes.html">Memes</a> -->
+      <a class="link" href="filters.html">Filters</a>
+      <a class="link" href="community.html" aria-current="page">Community</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <p class="when">1–31 January 2027</p>
+      <h1>A bit<br />a <span>day.</span></h1>
+    </div>
+    <p class="lede">Something small to make, every day in January.</p>
+  </header>
+
+  <section class="j story" aria-label="What it is">
+    <div class="ex"><p class="q">What is it?</p><p class="a">A door on this page opens every morning with one word. You make a bit about it.</p></div>
+    <div class="ex"><p class="q">I already have resolutions.</p><p class="a">This one is fun to keep. Some bits take an evening. Some take <b>ten minutes</b>.</p></div>
+    <div class="ex"><p class="q">So what's tomorrow's word?</p><p class="a">No idea. That's the best part. It opens at midnight, and it's the same word for everyone.</p></div>
+    <div class="ex"><p class="q">Everyone?</p><p class="a">Everyone making something about <b>Kitchen</b> on the same Thursday. Then on Sunday you diff each other's.</p></div>
+    <div class="ex"><p class="q">And if I miss a day?</p><p class="a">Pick it up whenever. Late is fine. Show us the wobbly first version too.</p></div>
+  </section>
+
+  <section class="j" id="calendar">
+    <div class="cal-head">
+      <h2>Open today's door</h2>
+      <span class="status" id="status"></span>
+    </div>
+    <div class="dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <div class="cal" id="cal"></div>
+    <div class="prompt-card" id="card" aria-live="polite"></div>
+  </section>
+
+  <section class="j" id="pace">
+    <h2>Pick your pace</h2>
+    <div class="paces" id="paces"></div>
+    <p class="tally" id="tally"></p>
+  </section>
+
+  <section class="j" id="process">
+    <h2>Show the mess</h2>
+    <ul class="mess">
+      <li><h3>Post the first version.</h3><p>The wobbly one, before you fixed anything. Then diff your own bit to make the next one, so the chain shows how it grew.</p></li>
+      <li><h3>Say what went wrong.</h3><p>One line in the caption: the bug you kept, the idea you dropped, the prompt that finally worked.</p></li>
+      <li><h3>Diff each other on Sundays.</h3><p>Every Sunday door asks you to take someone else's bit from that week and change one thing.</p></li>
+    </ul>
+  </section>
+
+  <section class="j two" id="prizes">
+    <div>
+      <h2>Oh, and there are prizes.</h2>
+      <dl class="prizes">
+        <div><dt>Weekly picks</dt><dd>Every Monday the team picks five bits from the week before.</dd></div>
+        <div><dt>Best process</dt><dd>The bit whose chain of diffs tells the best story, from first try to last.</dd></div>
+        <div><dt>Most diffed</dt><dd>The bit other people couldn't stop remixing.</dd></div>
+        <div><dt>All 31</dt><dd>Everyone who posts a bit every day of January.</dd></div>
+      </dl>
+      <!-- TODO(team): add what each prize is before this page goes out. -->
+    </div>
+    <div>
+      <h2>How it works</h2>
+      <ol class="rules">
+        <li>Open the day's door and make a bit about the word, however you read it.</li>
+        <li>Post it on Differ with <code>#bitaday</code> and the day's number in the caption, like <code>#bitaday 07</code>.</li>
+        <li>Small is good. Late is fine. Skipped days are fine. Go at your own pace.</li>
+        <li>Picks are announced every Monday, and the winners on 1 February.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer class="end">Stuck on a day? <a href="index.html" style="color:var(--ink);text-decoration-color:var(--yolk);text-decoration-thickness:2px;text-underline-offset:4px">Draw a card</a> from the ideas deck and read it through the day's word.</footer>
+
+  <script>
+    // One word and one line per day. Sundays (3, 10, 17, 24, 31) are diff days.
+    const DAYS = [
+      ["Fresh start", "Something that starts over every time it's opened."],
+      ["Tiny", "The smallest bit you can make. One shape, one tap."],
+      ["Diff day", "Diff a bit someone posted this week. Change one thing."],
+      ["Weather", "The weather inside a room, a mug or a person."],
+      ["Ten minutes", "Set a timer for ten minutes. Post whatever exists when it rings."],
+      ["Two hands", "Something that needs two fingers, or two people."],
+      ["Kitchen", "A thing from your kitchen that does something it shouldn't."],
+      ["Slow", "Something that takes a whole minute to happen."],
+      ["Collection", "Things you keep. Buttons, tickets, stones, voice notes."],
+      ["Diff day", "Diff a bit from this week that you wish you'd made."],
+      ["One sound", "A bit that makes one noise, and makes it well."],
+      ["Mistake", "Start with something broken and keep the bug."],
+      ["For someone", "Make it for one person, then send it to them."],
+      ["Map", "A map of somewhere that only exists to you."],
+      ["One rule", "A game with exactly one rule."],
+      ["Night", "Turn the lights off."],
+      ["Diff day", "Diff your own day 1. What do you know now that you didn't?"],
+      ["Grow", "Something that is a little bigger every time you come back."],
+      ["Ugly", "Make it ugly on purpose. Commit."],
+      ["Letters", "Words you can touch, pull or knock over."],
+      ["Copycat", "Something that copies whatever you do, badly."],
+      ["Useless machine", "A machine whose only job is something pointless."],
+      ["Tilt", "Something that lives in your pocket and moves when you do."],
+      ["Diff day", "Diff a stranger's bit, one you'd never have thought of."],
+      ["Memory", "A moment you don't want to forget."],
+      ["Crowd", "Something that gets better the more people tap it."],
+      ["Paper", "Fold it, tear it, crumple it."],
+      ["Secret", "Hide something. Let people find it."],
+      ["Loop", "Something with no end."],
+      ["Again", "Remake your favourite bit from this month, from scratch."],
+      ["Next January", "A bit to open on 1 January 2028."],
+    ];
+    const SUNDAYS = new Set([3, 10, 17, 24, 31]);
+    const PROCESS = "<b>Show the mess:</b> post your first try too, and say in one line what changed between them.";
+
+    // ?peek opens every door, for the team to read ahead
+    const peek = new URLSearchParams(location.search).has("peek");
+    const londonDate = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+    const today = londonDate(); // YYYY-MM-DD
+    const opened = (d) => peek || today >= `2027-01-${String(d).padStart(2, "0")}`;
+    const todayN = today.startsWith("2027-01-") ? +today.slice(8) : null;
+
+    const store = {
+      get(k, f) { try { return JSON.parse(localStorage.getItem("bitaday:" + k)) ?? f; } catch { return f; } },
+      set(k, v) { try { localStorage.setItem("bitaday:" + k, JSON.stringify(v)); } catch {} },
+    };
+    let made = new Set(store.get("made", []));
+    let swung = new Set(store.get("opened", []));
+    let pace = store.get("pace", null);
+    let sel = null, fresh = null;
+
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const cal = document.getElementById("cal"), card = document.getElementById("card");
+
+    function renderCal() {
+      let html = "<span class=pad></span>".repeat(4); // Jan 1 2027 is a Friday
+      DAYS.forEach(([word], i) => {
+        const d = i + 1, can = opened(d);
+        const cls = ["day", SUNDAYS.has(d) && "sun", !can && "locked", d === todayN && "today", swung.has(d) && can && d !== fresh && "open", made.has(d) && "made", sel === d && "sel"].filter(Boolean).join(" ");
+        html += `<button class="${cls}" data-d="${d}" ${can ? "" : 'aria-disabled="true"'} aria-label="${can ? `Day ${d}: ${esc(word)}` : `Day ${d}, opens ${d} January`}">
+          <span class="inside"><span class="n">${String(d).padStart(2, "0")}</span><span class="w">${esc(word)}</span></span>
+          <span class="door"><span class="n">${d}</span></span>
+        </button>`;
+      });
+      cal.innerHTML = html;
+    }
+
+    function renderCard() {
+      if (!sel) {
+        const next = todayN ? `Today is day ${todayN}. Open its door.` : today < "2027-01-01" ? "The first door opens on Friday 1 January." : "January's doors are all open. Pick any day.";
+        card.innerHTML = `<div><p class="d">#bitaday</p><h3>${peek ? "Pick a door" : todayN ? "Today's door is lit" : today < "2027-01-01" ? "Soon" : "Pick a door"}</h3><p class="say">${peek ? "Every door is open in peek mode." : next}</p></div>`;
+        return;
+      }
+      const [word, say] = DAYS[sel - 1];
+      const tag = `#bitaday ${String(sel).padStart(2, "0")}`;
+      card.innerHTML = `<div>
+          <p class="d">Day ${sel} · ${new Date(Date.UTC(2027, 0, sel)).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}</p>
+          <h3>${esc(word)}</h3>
+          <p class="say">${esc(say)}</p>
+          <p class="process">${PROCESS}</p>
+          <button class="copy-tag" id="copy">Copy ${tag}</button>
+        </div>
+        <button class="btn ${made.has(sel) ? "on" : ""}" id="mark">${made.has(sel) ? "Made it" : "I made this one"}</button>`;
+      document.getElementById("mark").onclick = () => {
+        made.has(sel) ? made.delete(sel) : made.add(sel);
+        store.set("made", [...made]); renderCal(); renderCard(); renderTally();
+      };
+      const copy = document.getElementById("copy");
+      copy.onclick = () => navigator.clipboard?.writeText(tag).then(() => { copy.textContent = "Copied"; setTimeout(() => (copy.textContent = `Copy ${tag}`), 1400); });
+    }
+
+    cal.addEventListener("click", (e) => {
+      const b = e.target.closest(".day"); if (!b) return;
+      const d = +b.dataset.d; if (!opened(d)) return;
+      sel = d;
+      if (!swung.has(d)) { swung.add(d); store.set("opened", [...swung]); fresh = d; }
+      renderCal(); renderCard();
+      // a first opening swings the door on the freshly rendered button
+      if (fresh) { const el = cal.querySelector(`[data-d="${d}"]`); void el.offsetWidth; el.classList.add("open"); fresh = null; }
+    });
+
+    // Pick your pace: a resolution, kept in this browser only
+    const PACES = [
+      ["Every day", "31 bits. The full calendar.", 31],
+      ["Weekdays", "21 bits, weekends off.", 21],
+      ["Sundays", "Five diff days, one a week.", 5],
+      ["Just one", "Pick the word you like best.", 1],
+    ];
+    const paces = document.getElementById("paces"), tally = document.getElementById("tally");
+    function renderPaces() {
+      paces.innerHTML = PACES.map(([k, v], i) => `<button class="pace" aria-pressed="${pace === i}" data-i="${i}"><span class="k">${k}</span><span class="v">${v}</span></button>`).join("");
+    }
+    function renderTally() {
+      if (pace === null) { tally.textContent = "Choose one. It stays in this browser and nobody else sees it."; return; }
+      const goal = PACES[pace][2], n = made.size;
+      tally.innerHTML = n >= goal ? `<b>${n} made.</b> You kept it. Anything more is extra.` : `<b>${n} of ${goal}</b> made. Tick a door with "I made this one" when you post.`;
+    }
+    paces.addEventListener("click", (e) => {
+      const b = e.target.closest(".pace"); if (!b) return;
+      pace = +b.dataset.i; store.set("pace", pace); renderPaces(); renderTally();
+    });
+
+    const status = document.getElementById("status");
+    status.innerHTML = peek ? "<b>Peek mode</b>, every door open" : todayN ? `Day <b>${todayN}</b> of 31` : today < "2027-01-01" ? `Starts in <b>${Math.ceil((Date.parse("2027-01-01T00:00:00Z") - Date.parse(today + "T00:00:00Z")) / 864e5)}</b> days` : "All 31 doors open";
+
+    renderCal(); renderCard(); renderPaces(); renderTally();
+
+    // The conversation arrives one line at a time as you scroll, like cuts in a film
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.4 });
+    document.querySelectorAll(".story .ex").forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

@@ -3,24 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Diff &amp; Demo — Ideas</title>
+  <title>Differ Studio — Ideas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&family=Space+Grotesk:wght@400;600;700&family=Fredoka:wght@700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300&amp;family=Fraunces:ital,wght@1,300&amp;family=Space+Mono:wght@400&amp;family=Instrument+Serif:wght@400&amp;family=Syne:wght@400&amp;family=DM+Serif+Display:wght@400&amp;family=Playfair+Display:ital,wght@1,400&amp;family=Major+Mono+Display:wght@400&amp;family=Overpass:wght@300&amp;family=Cormorant+Garamond:ital,wght@1,400&amp;family=Archivo+Narrow:wght@400&amp;family=IM+Fell+English:wght@400&amp;family=Newsreader:ital,wght@1,300&amp;family=Manrope:wght@300&amp;family=Bodoni+Moda:wght@400&amp;family=Fredoka:wght@400&amp;family=EB+Garamond:ital,wght@1,400&amp;family=Young+Serif:wght@400&amp;family=Unbounded:wght@300&amp;family=Sora:wght@300&amp;family=Big+Shoulders+Display:wght@400&amp;family=Caveat:wght@400&amp;family=Lora:ital,wght@1,400&amp;family=Geom:wght@300&amp;family=Rubik:wght@300&amp;family=Bungee:wght@400&amp;family=Libre+Baskerville:ital,wght@1,400&amp;family=Chivo+Mono:wght@300&amp;family=Dela+Gothic+One:wght@400&amp;family=Figtree:wght@300&amp;family=Gloock:wght@400&amp;family=Spectral:ital,wght@1,300&amp;family=DM+Mono:wght@400&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <style>
 
-    .gift-ribbon { position: relative; display: block; overflow: hidden; background: #f7b2a4; color: #3b2620; text-decoration: none; text-align: center; padding: 52px 16px; }
-    .gift-ribbon .words { position: relative; z-index: 1; display: inline-flex; flex-direction: column; gap: 8px; align-items: center; }
-    .gift-ribbon small { font: 400 0.8rem/1.3 "DM Mono", monospace; text-transform: uppercase; letter-spacing: 0.06em; }
-    .gift-ribbon b { font: 400 clamp(1.5rem, 3.4vw, 2.5rem)/1.1 "Geom", sans-serif; letter-spacing: -0.02em; }
-    .gift-ribbon b i { font-style: normal; display: inline-block; transition: transform 0.3s; }
-    .gift-ribbon:hover b i { transform: translateX(8px); }
-    .gift-ribbon .doodles img { position: absolute; height: auto; transform: translate(-50%, -50%) rotate(var(--r)); animation: bob 3.2s ease-in-out infinite; }
-    .gift-ribbon:hover .doodles img { animation-duration: 0.9s; }
-    @keyframes bob { 0%, 100% { transform: translate(-50%, -50%) rotate(var(--r)); } 50% { transform: translate(-50%, calc(-50% - 9px)) rotate(calc(var(--r) * -1)); } }
-    @media (max-width: 720px) { .gift-ribbon { padding: 64px 16px; } .gift-ribbon .doodles img { display: none; scale: 0.6; } .gift-ribbon .doodles img.m { display: block; left: var(--mx) !important; top: var(--my) !important; } }
-    @media (prefers-reduced-motion: reduce) { .gift-ribbon .doodles img { animation: none; } }
 
     /* Draw a card: the printed prompt deck, on screen */
     .deck {
@@ -340,6 +329,34 @@
     /* ---------- Visual pass (Dec 2026): Differ deck look ---------- */
     h1, h2, .format h3 { font-family: "Geom", "Space Grotesk", sans-serif; }
 
+    /* ---------- Primitives (Dec 2026): Sky Valley shapes that rearrange ---------- */
+    .hero.prim { --c0: #ff5a36; --c1: #67b5fa; --c2: #f1af0f; --c3: #f7b2a4; max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: center; padding: 40px 24px 8px; text-align: left; }
+    .hero.prim h1 { margin: 0; }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pills button { font: 500 0.78rem/1 "DM Mono", monospace; letter-spacing: 0.02em; text-transform: uppercase; padding: 9px 12px; border-radius: 999px; border: 1.5px solid var(--muted); background: transparent; color: var(--muted); cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+    .hero.prim .pills.kinds { margin-top: 30px; padding: 0; max-width: 560px; }
+        
+    .pills.kinds button.on { background: #ff5a36; border-color: #ff5a36; color: #fff; }
+    .hero.prim .say { margin: 14px 0 0; color: var(--muted); font-size: 1.05rem; line-height: 1.4; min-height: 2.8em; max-width: 34ch; }
+    .hero.prim .board { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; justify-self: end; }
+    .hero.prim .board i { position: absolute; left: 0; top: 0; transition: transform .9s cubic-bezier(.7,-0.25,.25,1.3), width .9s cubic-bezier(.7,-0.25,.25,1.3), height .9s cubic-bezier(.7,-0.25,.25,1.3), border-radius .9s, clip-path .9s cubic-bezier(.7,-0.25,.25,1.3), background .6s, opacity .6s; }
+    .stuck .prompt[hidden] { display: none; }
+    .stuck.by-kind .prompt .cap { display: none; }
+    .kind-ex { max-width: 1280px; margin: 0 auto; padding: 8px 24px 28px; font: 300 clamp(1.2rem, 1.8vw, 1.5rem)/1.4 "Geom", sans-serif; }
+    .kind-ex a { color: var(--ink); text-decoration: underline 1.5px var(--accent); text-underline-offset: 5px; }
+    .kind-ex .tk { display: block; margin-bottom: 18px; font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.02em; max-width: 34ch; }
+    .kind-ex small { display: block; font: 400 0.78rem/1.3 "DM Mono", monospace; color: var(--muted); margin-bottom: 8px; }
+    .stuck .prompt .still { aspect-ratio: 3 / 4 !important; }
+    .stuck .prompt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .stuck .prompt small a { color: inherit; text-decoration: none; }
+    .stuck .prompt small a:hover { color: var(--ink); }
+    .kind-best { margin-top: 8px; padding: 0 !important; }
+    .kind-ex .kind-best a { text-decoration: none; color: inherit; }
+    @media (max-width: 720px) {
+      .hero.prim { grid-template-columns: 1fr; padding: 24px 16px 0; }
+      .hero.prim .board { max-width: 300px; justify-self: center; }
+    }
+
     /* Start here: six prompts, each above a real bit */
     .stuck {
       counter-reset: way; max-width: 1280px; margin: 0 auto; padding: 8px 24px 96px;
@@ -432,34 +449,27 @@
 <body>
   <nav class="site-nav">
     <div class="inner">
-      <a class="brand" href="index.html">Diff <span>&amp;</span> Demo</a>
+      <a class="brand" href="index.html" aria-label="Differ Studio"><span class="logo"></span><span class="sub">studio</span></a>
       <a class="link" href="index.html" aria-current="page">Ideas</a>
-      <a class="link" href="inspiration.html">Inspiration</a>
+      <!-- January lives under Community now: <a class="link" href="january.html">January</a> -->
+      <!-- Inspiration hidden for now (page kept): <a class="link" href="inspiration.html">Inspiration</a> -->
       <!-- Memes hidden for now: <a class="link" href="memes.html">Memes</a> -->
       <a class="link" href="filters.html">Filters</a>
+      <a class="link" href="community.html">Community</a>
     </div>
   </nav>
 
-  <a class="gift-ribbon" href="gifts.html">
-    <span class="doodles" aria-hidden="true">
-      <img src="images/gifts/doodles/bulb.png" alt="" class="m" style="left:6%;top:32%;width:64px;--r:-8deg;--mx:8%;--my:16%;animation-delay:-0.00s" />
-      <img src="images/gifts/doodles/star.png" alt="" style="left:14%;top:76%;width:44px;--r:10deg;animation-delay:-0.37s" />
-      <img src="images/gifts/doodles/butterfly.png" alt="" style="left:21%;top:30%;width:58px;--r:-6deg;animation-delay:-0.74s" />
-      <img src="images/gifts/doodles/heart2.png" alt="" style="left:4%;top:78%;width:40px;--r:8deg;animation-delay:-1.11s" />
-      <img src="images/gifts/doodles/pencil.png" alt="" class="m" style="left:27%;top:74%;width:54px;--r:-14deg;--mx:12%;--my:86%;animation-delay:-1.48s" />
-      <img src="images/gifts/doodles/rainbow.png" alt="" class="m" style="left:75%;top:26%;width:66px;--r:4deg;--mx:88%;--my:14%;animation-delay:-1.85s" />
-      <img src="images/gifts/doodles/heart.png" alt="" style="left:86%;top:70%;width:36px;--r:-10deg;animation-delay:-2.22s" />
-      <img src="images/gifts/doodles/plane.png" alt="" style="left:89%;top:30%;width:62px;--r:8deg;animation-delay:-2.59s" />
-      <img src="images/gifts/doodles/gift.png" alt="" class="m" style="left:95%;top:72%;width:52px;--r:-6deg;--mx:90%;--my:84%;animation-delay:-2.96s" />
-      <img src="images/gifts/doodles/note.png" alt="" style="left:79%;top:78%;width:42px;--r:12deg;animation-delay:-3.33s" />
-      <img src="images/gifts/doodles/brush.png" alt="" style="left:98%;top:28%;width:44px;--r:20deg;animation-delay:-3.70s" />
-    </span>
-    <span class="words"><small>Gift-making afternoon · today 2–5pm</small><b>Make something for someone <i>→</i></b></span>
-  </a>
+  <!-- Gift-making ribbon removed 16 Dec (event is on Community now) -->
 
-  <header class="hero">
-    <h1>Stuck?<br /><span>Start here.</span></h1>
+  <header class="hero prim">
+    <div>
+      <h1>Stuck?<br /><span>Start here.</span></h1>
+      <div class="pills kinds" aria-label="Kinds of bit"></div>
+      <p class="say"></p>
+    </div>
+    <div class="board" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </header>
+  <p class="kind-ex" hidden></p>
 
   <div class="stuck" id="stuck"></div>
 
@@ -787,14 +797,139 @@
     const slug = (s) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
     // Stuck prompts
-    document.getElementById("stuck").innerHTML = STUCK
-      .map(([thing, action, img, handle, id, what, alt, lead]) => `<a class="prompt" href="https://app.getdiffer.com/@${handle}/bit/${id}" target="_blank" rel="noopener">
-        <div class="still"><img src="images/bits/${img}" alt="${esc(alt)}" /></div>
+    const KIND_OF = { "leather-jacket.jpg": "Toys", "cosmic-distance-ladder.jpg": "Explainers", "topped-out.jpg": "Games", "anthropic-2t.jpg": "Stories", "the-orange.jpg": "Stories", "breathe.jpg": "Toys", "brick-yard.jpg": "Toys", "memory-hall.jpg": "Worlds", "murmuration.jpg": "Games", "friend-dispenser.jpg": "Gifts", "museum-of-us.jpg": "Gifts Worlds", "lanterns.jpg": "Shared", "hunter.jpg": "Jokes" };
+    // Shown only under their kind (Erica's kinds list, 16 Dec): [thing, action, img, handle, id, what, alt]
+    const KIND_EXTRA = [
+      ["a card you would buy in a shop", "make one only your friend could get", "friend-dispenser.jpg", "iris", "0e8d93aa-cd6b-4f5e-8c3c-d605cea1f6bb", "A little love", "An emergency note dispenser for a friend"],
+      ["a friendship", "build a museum of it", "museum-of-us.jpg", "masoncameron", "44a91342-71b3-47a3-bf0b-51ccf774afd9", "The Museum of Us", "A museum of a friendship"],
+      ["a question for your group chat", "make a wall where everyone answers", "lanterns.jpg", "junaid", "026dca08-d504-459c-8cea-4dccf3e1d5d7", "Light your wish for 2027", "Lanterns with wishes floating up together"],
+      ["a work in-joke", "make it a button people can press", "hunter.jpg", "n", "45c80ce3-8c5e-430b-949a-d24976876f0b", "Hunter · move the steak", "A meme where you move the steak"],
+    ];
+    const live = (h, id) => `https://app.getdiffer.com/embed/@${h}/bit/${id}?play=1`; // ?play=1 (differ-app PR 240): runs at once, no foot
+    document.getElementById("stuck").innerHTML = STUCK.concat(KIND_EXTRA.map((b) => [...b, "", true]))
+      .map(([thing, action, img, handle, id, what, alt, lead, extra]) => `<div class="prompt" data-kind="${KIND_OF[img] || ""}"${extra ? " data-extra hidden" : ""}>
+        <div class="still">${extra ? `<iframe data-src="${live(handle, id)}"` : `<iframe src="${live(handle, id)}"`} title="${esc(what)} by @${handle}" loading="lazy" allow="autoplay; fullscreen; microphone; camera; clipboard-write" allowfullscreen></iframe></div>
         <div class="cap"><p>${lead ? esc(lead) : `Take ${esc(thing)} and`} <em>${esc(action)}</em></p></div>
-        <small>${esc(what)} · @${handle}</small>
-      </a>`)
+        <small><a href="https://app.getdiffer.com/@${handle}/bit/${id}" target="_blank" rel="noopener">${esc(what)} · @${handle}</a></small>
+      </div>`)
       .join("");
 
+
+    // Primitives: four shapes rearrange through the stages of making; kinds filter Start here and pose the shapes
+    (() => {
+      const hero = document.querySelector(".hero.prim"), board = hero.querySelector(".board"), ps = [...board.children];
+      const say = hero.querySelector(".say"), kbar = hero.querySelector(".pills.kinds");
+      const SQ = "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", V = "polygon(0% 0%, 100% 0%, 50% 100%, 50% 100%)", VUP = "polygon(0% 100%, 50% 0%, 50% 0%, 100% 100%)", HALF = "999px 999px 0 0";
+      const KINDS = [
+        ["All", "Every way in.", [[0, 0, 100, 100, "0", SQ, 1, 1], [38, 22, 24, 24, "50%", SQ, 2, 1], [0, 46, 100, 54, "0", VUP, 0, 1], [30, 70, 40, 30, "0", VUP, 3, 0]]],
+        ["Explainers", "See how something works by touching it.", [[[14, 14, 72, 72, "24px", SQ, 1, 1], [24, 24, 52, 52, "50%", SQ, 3, 1], [48, 28, 4, 44, "99px", SQ, 0, 1, 0], [44, 44, 12, 12, "50%", SQ, 2, 1]], [[14, 14, 72, 72, "24px", SQ, 1, 1], [24, 24, 52, 52, "50%", SQ, 3, 1], [48, 28, 4, 44, "99px", SQ, 0, 1, 90], [44, 44, 12, 12, "50%", SQ, 2, 1]], [[40, 60, 54, 34, "50%", SQ, 1, 1], [26, 38, 46, 28, "50%", SQ, 3, 1], [14, 26, 34, 5, "99px", SQ, 0, 1, -14], [6, 6, 14, 10, "50%", SQ, 2, 1]], [[14, 14, 72, 72, "24px", SQ, 1, 1], [24, 24, 52, 52, "50%", SQ, 3, 1], [48, 28, 4, 44, "99px", SQ, 0, 1, 180], [44, 44, 12, 12, "50%", SQ, 2, 1]]]],
+        ["Worlds", "Step inside and look around.", [[14, 0, 72, 100, "999px 999px 0 0", SQ, 1, 1], [38, 22, 24, 24, "50%", SQ, 2, 1], [14, 58, 72, 42, "0", VUP, 0, 1], [40, 70, 20, 30, "999px 999px 0 0", SQ, 3, 1]]],
+        ["Stories", "A story or essay with things to touch.", [[[16, 4, 68, 92, "14px", SQ, 3, 1], [26, 18, 48, 5, "99px", SQ, "ink", 1], [26, 30, 40, 5, "99px", SQ, "ink", 1], [26, 42, 44, 5, "99px", SQ, "ink", 1], [26, 54, 36, 5, "99px", SQ, "ink", 1], [26, 66, 42, 5, "99px", SQ, "ink", 1]], [[16, 4, 68, 92, "14px", SQ, 3, 1], [26, 18, 48, 5, "99px", SQ, "ink", 1], [38, 26, 24, 24, "50%", SQ, 2, 1], [26, 56, 44, 5, "99px", SQ, "ink", 1], [26, 68, 36, 5, "99px", SQ, "ink", 1], [26, 80, 42, 5, "99px", SQ, "ink", 1]], [[16, 4, 68, 92, "14px", SQ, 3, 1], [26, 14, 48, 5, "99px", SQ, "ink", 1], [56, 18, 18, 18, "50%", SQ, 2, 1], [26, 26, 30, 5, "99px", SQ, "ink", 1], [16, 46, 68, 50, "0 0 14px 14px", VUP, 1, 1], [26, 80, 42, 5, "99px", SQ, "ink", 0]], [[16, 4, 68, 92, "14px", SQ, 3, 1], [26, 18, 48, 5, "99px", SQ, "ink", 1], [38, 26, 24, 24, "50%", SQ, 2, 1], [26, 56, 44, 5, "99px", SQ, "ink", 1], [26, 68, 36, 5, "99px", SQ, "ink", 1], [26, 80, 42, 5, "99px", SQ, "ink", 1]]]],
+        ["Data", "Real numbers you can play with.", [[6, 60, 18, 36, "8px 8px 0 0", SQ, 0, 1], [29, 34, 18, 62, "8px 8px 0 0", SQ, 1, 1], [52, 48, 18, 48, "8px 8px 0 0", SQ, 3, 1], [75, 12, 18, 84, "8px 8px 0 0", SQ, 2, 1]]],
+        ["Gifts", "Make it for one person, then send it.", [[10, 38, 80, 58, "14px", SQ, 0, 1], [44, 38, 12, 58, "0", SQ, 2, 1], [6, 30, 88, 14, "10px", SQ, 3, 1], [30, 4, 40, 28, "999px 999px 0 0", SQ, 2, 1]]],
+        ["Shared", "Everyone adds to it; it keeps growing.", [[8, 8, 50, 50, "50%", SQ, 0, .9], [42, 8, 50, 50, "50%", SQ, 1, .9], [8, 42, 50, 50, "50%", SQ, 2, .9], [42, 42, 50, 50, "50%", SQ, 3, .9]]],
+        ["Quizzes", "Find out something about yourself.", [[22, 2, 56, 80, "50%", SQ, 1, 1], [36, 22, 28, 28, "50%", SQ, 2, 1], [30, 88, 40, 8, "99px", SQ, 3, 1], [47, 78, 6, 14, "0", SQ, 0, 1]]],
+        ["Toys", "Poke it, play with it, make something.", [[10, 58, 38, 38, "18px", SQ, 0, 1, -8], [50, 56, 40, 40, "18px", SQ, 1, 1, 6], [26, 18, 40, 40, "18px", SQ, 2, 1, 14], [62, 2, 22, 22, "50%", SQ, 3, 1]]],
+        ["Jokes", "A joke you play, not just read.", [[10, 66, 80, 22, "99px", SQ, 3, 1], [22, 36, 56, 44, "999px 999px 0 0", SQ, 0, 1], [74, 10, 14, 14, "50%", SQ, 2, 1], [8, 18, 10, 10, "50%", SQ, 1, 1]]],
+        ["Games", "Win, lose, beat the clock.", [[4, 4, 44, 44, "18px", SQ, 0, 1], [52, 4, 44, 44, "50%", SQ, 1, 1], [4, 52, 44, 44, "50%", SQ, 2, 1], [52, 52, 44, 44, "18px", SQ, 3, 1]]],
+      ];
+      // From Erica's kinds list (all 269 bits, 16 Dec): each kind's prompt and its three best bits, ranked for craft
+      const EX = {
+        Explainers: ["Take a thing you use daily and make it come apart, piece by piece.", [["How a Watch Works", "solutionb2u", "0225bd01-1962-4e0b-ac24-a30a3d54a0ef"], ["Tap to view your phone chip", "junaid", "4422cbc3-5d4a-4a24-8e79-3e837aad61d0"], ["How a Rocket Launch Works", "solutionb2u", "6a39c4ae-9fa9-4e8d-aa33-4148ab10f62f"]]],
+        Worlds: ["Take a place you love and make it somewhere people can wander.", [["leake street", "zbtcode0", "4c58d6c8-2d00-4a8d-a53d-83e8bbdfa5bb"], ["A painting within a painting", "josephw", "00c3008d-966a-4f3e-b41d-049750c2ab56"], ["Walk the Bayeux Tapestry", "erica", "bc7b73dc-0e24-48fd-863d-38fa0dd390b1"]]],
+        Stories: ["Take a poem or essay you love and make each line something to tap.", [["The Orange by Wendy Cope", "erica", "e2961c3a-e469-450c-a766-f54b245fcd4e"], ["Fiber, oil, cars, AI.", "iris", "0308db8f-f4d9-4179-9793-38f4ef1832b9"], ["The $2T Machine", "erica", "220c4e9d-2986-4a14-8efe-d2bc617a2ac2"]]],
+        Data: ["Take a spreadsheet you care about and make it something people can explore.", [["Aquaterra", "iris", "ce939a1b-2bfb-403a-825d-3e82e5707bc3"], ["Through the Decades", "iris", "696095a0-c023-4237-aeae-f0a455e22436"], ["i've been reading people's diaries", "stefan", "66a08dba-b106-42c6-8a3b-f732d2135dda"]]],
+        Gifts: ["Take a card you would buy in a shop and make one only your friend could get.", [["Wish Cake", "octavian", "88d1c19a-7a7d-46c3-aa07-6d44662fda13"], ["Bouquet", "zbtcode0", "fcbea0ba-efd4-4902-bf93-e32fb116f592"], ["A letter, thoughtfully", "josephw", "9615c4fc-5749-48c5-8b82-024b7184148b"]]],
+        Shared: ["Take a question for your group chat and make a wall where everyone answers.", [["Unpopular opinion", "ossy", "4d8b4bf6-74cf-4e21-a02d-dad3b6190a83"], ["Draw your ride", "ossy", "f1ee0dd0-32bf-43b2-a4f7-a152477183c6"], ["Guestbook", "iris", "b933165f-6ccc-4792-893b-ccb55498e88c"]]],
+        Quizzes: ["Take one question about taste and make it a portrait of the person answering.", [["America's most wanted painting", "masoncameron", "57272ac2-51eb-401c-a24e-15c871895803"], ["The Sky You Were Born Under", "junaid", "97c4ff5a-98f0-4bb8-ae79-e8d6eb1746cc"], ["Who Do You Save?", "masoncameron", "b4e86756-0e95-44d5-bde6-64541ca4f72c"]]],
+        Toys: ["Take an everyday object and make it something your thumb can play with.", [["Origami", "lostandfound", "9c3ed1c0-9419-447c-ab3c-bc3c3df7457d"], ["The Window Seat", "lostandfound", "62e559c1-b2e4-4c4e-a9b6-306168956471"], ["Little pieces, a glass mosaic", "iris", "5d1cf4c0-9bb5-4c3f-ad02-2b71bea93b1f"]]],
+        Jokes: ["Take a work in-joke and make it a button people can press.", [["The kill switch", "rcopestake20", "4c802593-2097-49e5-99da-90422e9beca0"], ["Three instant groans", "martin", "cf10db99-9748-4796-a31b-e7b39024078f"], ["Punch the Meeting", "ion", "9bd52e09-7286-44d9-921a-b49900bb5479"]]],
+        Games: ["Take a thing you know by heart and make a game where you win by knowing it.", [["Grow a leopard's spots", "masoncameron", "1bc102f3-c372-4a63-af70-08e6c96339a7"], ["Last Post", "dngr", "8eb97a12-fe69-4774-ae7d-0fae168f6815"], ["Seat Sweeper", "n", "522fffe4-9b74-4ea5-b13b-c09936248c38"]]],
+      };
+      const pose = (P, sunBehind) => {
+        const W = board.clientWidth;
+        ps.forEach((el, k) => {
+          const st = el.style, r0 = P[k];
+          if (!r0) { st.opacity = 0; return; }
+          const [x, y, w, h, r, clip, c, o, rot = 0] = r0;
+          st.width = (w / 100) * W + "px"; st.height = (h / 100) * W + "px";
+          st.transform = `translate(${(x / 100) * W}px, ${(y / 100) * W}px) rotate(${rot}deg)`;
+          st.borderRadius = r; st.clipPath = clip; st.background = c === "ink" ? "var(--ink)" : `var(--c${c})`; st.opacity = o; st.zIndex = k === 0 && sunBehind ? 0 : k + 1;
+        });
+      };
+      // Loops for the other kinds: each frame is a pose; pieces left out fade away
+      const HD = "999px 999px 0 0", R = "18px";
+      const bar = (x, h, c) => [x, 96 - h, 18, h, "8px 8px 0 0", SQ, c, 1];
+      const dot = (x, h) => [x + 3, 82 - h, 12, 12, "50%", SQ, "ink", 1];
+      const dataFrame = (hs) => [bar(6, hs[0], 0), bar(29, hs[1], 1), bar(52, hs[2], 3), bar(75, hs[3], 2), dot([6, 29, 52, 75][hs.indexOf(Math.max(...hs))], Math.max(...hs))];
+      const grid = [[4, 4], [52, 4], [52, 52], [4, 52]];
+      const gameFrame = (n) => [0, 1, 2, 3].map((k) => { const [x, y] = grid[(k + n) % 4]; return [x, y, 44, 44, k % 2 ? "50%" : R, SQ, k, 1, n * 90]; });
+      const CL = [[30, 30, 40, 40, 0], [6, 12, 34, 34, 1], [60, 8, 34, 34, 2], [8, 58, 34, 34, 3], [58, 58, 34, 34, 1], [38, 2, 24, 24, 3]];
+      const IN = [[30, 30], [-40, 10], [110, 0], [-40, 70], [110, 70], [38, -40]];
+      const sharedFrame = (n) => CL.map(([x, y, w, h, c], k) => k < n ? [x, y, w, h, "50%", SQ, c, 0.92] : [IN[k][0], IN[k][1], w, h, "50%", SQ, c, 0]);
+      const LOOPS = {
+        Worlds: [
+          [[30, 28, 40, 62, HD, SQ, 1, 1], [44, 42, 12, 12, "50%", SQ, 2, 1], [30, 66, 40, 24, "0", VUP, 0, 1], [43, 76, 14, 14, HD, SQ, 3, 1]],
+          [[0, 0, 100, 100, HD, SQ, 1, 1], [20, 18, 22, 22, "50%", SQ, 2, 1], [-10, 50, 120, 50, "0", VUP, 0, 1], [40, 80, 20, 20, HD, SQ, 3, 0]],
+          [[0, 0, 100, 100, "0", SQ, 1, 1], [64, 10, 22, 22, "50%", SQ, 2, 1], [-24, 54, 96, 46, "0", VUP, 0, 1], [36, 60, 84, 40, "0", VUP, 3, 1]],
+          [[0, 0, 100, 100, "0", SQ, 1, 1], [76, 40, 22, 22, "50%", SQ, 2, 1], [-40, 54, 96, 46, "0", VUP, 0, 1], [16, 56, 84, 44, "0", VUP, 3, 1]],
+        ],
+        Data: [dataFrame([36, 62, 48, 84]), dataFrame([70, 30, 80, 44]), dataFrame([24, 46, 68, 90]), dataFrame([56, 82, 30, 60])],
+        Gifts: [
+          [[10, 44, 80, 52, "14px", SQ, 0, 1], [44, 44, 12, 52, "0", SQ, 2, 1], [6, 36, 88, 14, "10px", SQ, 3, 1], [30, 10, 40, 28, HD, SQ, 2, 1], [40, 56, 20, 20, "50%", SQ, 1, 0]],
+          [[10, 44, 80, 52, "14px", SQ, 0, 1], [44, 44, 12, 52, "0", SQ, 2, 1], [6, 22, 88, 14, "10px", SQ, 3, 1, -10], [30, -4, 40, 28, HD, SQ, 2, 1, -10], [40, 40, 20, 20, "50%", SQ, 1, 1]],
+          [[10, 44, 80, 52, "14px", SQ, 0, 1], [44, 44, 12, 52, "0", SQ, 2, 1], [58, 4, 44, 12, "10px", SQ, 3, 1, 28], [70, -14, 24, 18, HD, SQ, 2, 1, 28], [32, 8, 36, 36, "50%", SQ, 1, 1]],
+          [[10, 44, 80, 52, "14px", SQ, 0, 1], [44, 44, 12, 52, "0", SQ, 2, 1], [58, 4, 44, 12, "10px", SQ, 3, 1, 28], [70, -14, 24, 18, HD, SQ, 2, 1, 28], [26, 2, 48, 42, "0", VUP, 1, 1]],
+        ],
+        Shared: [sharedFrame(1), sharedFrame(2), sharedFrame(3), sharedFrame(4), sharedFrame(5), sharedFrame(6)],
+        Quizzes: [
+          [[22, 2, 56, 78, "50%", SQ, 1, 1], [40, 26, 20, 20, "50%", SQ, 2, 0], [6, 86, 40, 10, "99px", SQ, 3, 1], [54, 86, 40, 10, "99px", SQ, 3, 1]],
+          [[22, 2, 56, 78, "50%", SQ, 1, 1], [40, 26, 20, 20, "50%", SQ, 2, 0], [4, 84, 44, 14, "99px", SQ, 0, 1], [54, 86, 40, 10, "99px", SQ, 3, 0.4]],
+          [[22, 2, 56, 78, "50%", SQ, 1, 1], [32, 18, 36, 36, "50%", SQ, 2, 1], [4, 84, 44, 14, "99px", SQ, 0, 1], [54, 86, 40, 10, "99px", SQ, 3, 0.4]],
+          [[22, 2, 56, 78, "50%", SQ, 1, 1], [36, 22, 28, 28, "50%", SQ, 2, 0], [6, 86, 40, 10, "99px", SQ, 3, 0.4], [52, 84, 44, 14, "99px", SQ, 0, 1]],
+          [[22, 2, 56, 78, "50%", SQ, 1, 1], [30, 20, 40, 34, "0", VUP, 0, 1], [6, 86, 40, 10, "99px", SQ, 3, 0.4], [52, 84, 44, 14, "99px", SQ, 0, 1]],
+        ],
+        Toys: [
+          [[28, 62, 44, 34, R, SQ, 0, 1], [33, 32, 34, 30, R, SQ, 1, 1], [38, 6, 24, 26, R, SQ, 2, 1], [76, 76, 18, 18, "50%", SQ, 3, 1]],
+          [[28, 62, 44, 34, R, SQ, 0, 1], [36, 32, 34, 30, R, SQ, 1, 1, 6], [54, 2, 24, 26, R, SQ, 2, 1, 30], [44, 76, 18, 18, "50%", SQ, 3, 1]],
+          [[10, 58, 38, 38, R, SQ, 0, 1, -8], [50, 56, 40, 40, R, SQ, 1, 1, 12], [70, 26, 26, 28, R, SQ, 2, 1, 70], [8, 30, 18, 18, "50%", SQ, 3, 1]],
+          [[10, 58, 38, 38, R, SQ, 0, 1, -8], [24, 24, 36, 32, R, SQ, 1, 1, -4], [48, 4, 26, 28, R, SQ, 2, 1, 8], [70, 76, 18, 18, "50%", SQ, 3, 1]],
+        ],
+        Jokes: [
+          [[10, 66, 80, 22, "99px", SQ, 3, 1], [22, 34, 56, 44, HD, SQ, 0, 1], [44, 40, 12, 12, "50%", SQ, 2, 0], [44, 40, 12, 12, "50%", SQ, 1, 0], [44, 40, 12, 12, "50%", SQ, 2, 0], [44, 40, 12, 12, "50%", SQ, 1, 0]],
+          [[10, 66, 80, 22, "99px", SQ, 3, 1], [22, 58, 56, 20, HD, SQ, 0, 1], [8, 12, 14, 14, "50%", SQ, 2, 1], [78, 6, 12, 12, "50%", SQ, 1, 1], [20, 36, 10, 10, "50%", SQ, 1, 1], [70, 32, 16, 16, "50%", SQ, 2, 1]],
+          [[10, 66, 80, 22, "99px", SQ, 3, 1], [22, 34, 56, 44, HD, SQ, 0, 1], [-4, -4, 8, 8, "50%", SQ, 2, 0], [96, -6, 8, 8, "50%", SQ, 1, 0], [-6, 30, 8, 8, "50%", SQ, 1, 0], [98, 26, 8, 8, "50%", SQ, 2, 0]],
+        ],
+        Games: [gameFrame(0), gameFrame(1), gameFrame(2), gameFrame(3)],
+      };
+      KINDS.forEach((k) => { if (LOOPS[k[0]]) k[2] = LOOPS[k[0]]; });
+      // A kind's picture is one pose, or a list of frames that loop while the kind is picked
+      const frames = (k) => (Array.isArray(KINDS[k][2][0][0]) ? KINDS[k][2] : [KINDS[k][2]]);
+      kbar.innerHTML = KINDS.map(([n], i) => `<button type="button" data-k="${i}">${n}</button>`).join("");
+      let kind = 0, cyc = 0, timer;
+      // On All, the shapes walk through every kind's picture; picking a kind holds its picture and filters Start here
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let f = 0;
+      const auto = () => { clearInterval(timer); if (still) return; timer = setInterval(() => { cyc = cyc % (KINDS.length - 1) + 1; const fr = frames(cyc); pose(fr[Math.min(1, fr.length - 1)], false); }, 2400); };
+      const loop = (k) => { clearInterval(timer); f = 0; pose(frames(k)[0], false); if (still || frames(k).length < 2) return; timer = setInterval(() => { f = (f + 1) % frames(k).length; pose(frames(k)[f], false); }, 1500); };
+      const showKind = (i) => {
+        kind = i; const name = KINDS[i][0];
+        document.getElementById("stuck").classList.toggle("by-kind", i > 0);
+        kbar.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.k === i));
+        document.querySelectorAll("#stuck .prompt").forEach((a) => {
+          a.hidden = i === 0 ? a.hasAttribute("data-extra") : !a.dataset.kind.split(" ").includes(name);
+          const f = a.querySelector("iframe[data-src]"); if (!a.hidden && f) { f.src = f.dataset.src; f.removeAttribute("data-src"); }
+        });
+        const ex = EX[name], exEl = document.querySelector(".kind-ex");
+        exEl.hidden = !ex;
+        if (ex) exEl.innerHTML = `<span class="tk">${ex[0]}</span><small>The best ones so far</small><div class="stuck kind-best">` + ex[1].map(([t, h, id]) => `<div class="prompt"><div class="still"><iframe src="https://app.getdiffer.com/embed/@${h}/bit/${id}?play=1" title="${t} by @${h}" loading="lazy" allow="autoplay; fullscreen; microphone; camera; clipboard-write" allowfullscreen></iframe></div><small><a href="https://app.getdiffer.com/@${h}/bit/${id}" target="_blank" rel="noopener">${t} · @${h}</a></small></div>`).join("") + `</div>`;
+        say.textContent = KINDS[i][1]; cyc = 0;
+        if (i === 0) { pose(frames(0)[0], false); auto(); } else loop(i);
+      };
+      kbar.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showKind(+b.dataset.k); });
+      addEventListener("resize", () => pose(frames(cyc || kind)[kind ? f : 0], false));
+      showKind(0);
+    })();
 
     // Draw a card: the printed prompt deck. [front, font, weight, size in pt as printed, italic, backs]
     const DECK = [["A clock with no numbers.", "Jost", 300, 21, 0, ["A clock whose hands are two people walking.", "An hourglass you flip by turning your phone over."]], ["A garden that grows one flower each time someone opens it.", "Fraunces", 300, 21, 1, ["A hedge maze that grows one turn a day.", "Moss that spreads wherever you tap."]], ["A pattern made from your name.", "Space Mono", 400, 17, 0, ["Your name, written by ants.", "A barcode for each person at the table."]], ["A sky that follows the real time of day.", "Instrument Serif", 400, 24, 0, ["The sky over your mum's house, right now.", "Weather for a city that doesn't exist."]], ["A tiny instrument with three notes.", "Syne", 400, 21, 0, ["A piano where every key is a bird.", "One drum loop and twelve buttons to ruin it."]], ["A creature that follows your finger, a little late.", "DM Serif Display", 400, 22, 0, ["A moth that flies to the brightest thing on screen.", "A cat that sits on whatever you're reading."]], ["A snow globe you shake by dragging.", "Playfair Display", 400, 21, 1, ["Fireflies in a jar that wake when shaken.", "A sandcastle the tide takes back."]], ["A countdown to something you're looking forward to.", "Major Mono Display", 400, 15, 0, ["A paper chain that loses one link each night."]], ["A map of a walk you take every day.", "Overpass", 300, 21, 0, ["The walk to your first school, drawn from memory.", "A tiny town where every house is someone you know."]], ["A night sky with a star for everyone you love.", "Cormorant Garamond", 400, 24, 1, ["A lighthouse blinking your name in Morse."]], ["A weather report for how you feel today.", "Archivo Narrow", 400, 22, 0, ["A forecast for your kitchen.", "A storm small enough for a mug."]], ["A recipe that cooks itself on screen.", "IM Fell English", 400, 22, 0, ["Colours mixed by tilting the glass.", "Toast that browns while you watch."]], ["A door. Something different is behind it every time.", "Newsreader", 300, 22, 1, ["A drawer of odd buttons.", "A cupboard that is always slightly too full."]], ["The colours of a room you love, slowly moving.", "Manrope", 300, 20, 0, ["Your street at 4 pm in December."]], ["A window onto a street you miss.", "Bodoni Moda", 400, 21, 0, ["A bus stop where the bus never comes.", "A café window at closing time."]], ["A pet rock that knows how often you visit.", "Fredoka", 400, 21, 0, ["A snail that crosses the screen once a day.", "A goldfish with a three-second memory."]], ["A poem whose words drift apart when you touch it.", "EB Garamond", 400, 22, 1, ["A sentence that shuffles until it rhymes.", "Fridge magnet poetry."]], ["Wrapping paper for one particular person.", "Young Serif", 400, 20, 0, ["Ribbon you tie by dragging.", "A repeat pattern made from a friend's handwriting."]], ["A sunset that lasts exactly one minute.", "Unbounded", 300, 17, 0, ["Dawn, but only when you open it.", "A whole summer day in ten seconds."]], ["A ball that bounces in time to a song you love.", "Sora", 300, 20, 0, ["Jelly that wobbles when tapped.", "A pinball table with one flipper."]], ["A fish tank for a friend who can't keep pets.", "Big Shoulders Display", 400, 26, 0, ["An ant farm you dig tunnels in.", "A pond where frogs jump when you clap."]], ["A thank-you note that writes itself one letter at a time.", "Caveat", 400, 28, 0, ["A birthday card that sings badly.", "A note you can only read once."]], ["A choir where every tap adds a voice.", "Lora", 400, 21, 1, ["A stadium wave you start with a swipe.", "A dog that barks along, slightly late."]], ["A self-portrait in ten shapes.", "Geom", 300, 21, 0, ["A face made from the letters of your name.", "Yourself as a landscape."]], ["A pet that lives in the corner of someone's screen.", "Rubik", 300, 21, 0, ["A ghost living in a browser tab.", "A pigeon sitting on top of the page."]], ["A button that sends a tiny parade across the screen.", "Bungee", 400, 17, 0, ["A marching band of vegetables.", "A conga line that grows with each visitor."]], ["A love letter that only makes sense upside down.", "Libre Baskerville", 400, 19, 1, ["Invisible ink you reveal by rubbing.", "A crossword where every answer is one person."]], ["A game you can only win by doing nothing.", "Chivo Mono", 300, 18, 0, ["A race the slowest one wins.", "A screensaver you have to earn."]], ["A fireworks show for one person's birthday.", "Dela Gothic One", 400, 18, 0, ["Birthday candles you blow out by tapping."]], ["A painting that changes when two people touch it at once.", "Figtree", 300, 21, 0, ["A seesaw for two fingers.", "A drawing only two hands can finish."]], ["A vending machine that sells feelings.", "Gloock", 400, 22, 0, ["A claw machine that never quite grabs.", "A ticket machine for days off."]], ["An alarm clock that wakes you with compliments.", "Spectral", 300, 22, 1, ["A to-do list that cheers every tick."]]];

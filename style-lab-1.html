@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Differ Studio — Style lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&family=Space+Grotesk:wght@400;600;700&family=DM+Mono:wght@400&family=Gochi+Hand&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0f0f0f; color: #f1eee8; font-family: "Space Grotesk", system-ui, sans-serif; }
+    .lab { max-width: 1320px; margin: 0 auto; padding: 40px 20px 12px; }
+    .lab p { margin: 0; font: 400 0.85rem/1.5 "DM Mono", monospace; color: #8d897f; }
+    .label { max-width: 1320px; margin: 0 auto; padding: 48px 20px 14px; display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+    .label b { font: 400 0.8rem/1 "DM Mono", monospace; color: #8d897f; }
+    .label h2 { margin: 0; font: 300 1.9rem/1 "Geom", sans-serif; letter-spacing: -0.02em; }
+    .label span { color: #8d897f; font-size: 0.95rem; }
+    .mock { max-width: 1320px; margin: 0 auto 0; border-radius: 18px; overflow: hidden; }
+    .mock .wrap { padding: 0 40px 56px; }
+    .mock nav { display: flex; align-items: center; gap: 26px; padding: 18px 40px; }
+    .mock nav .brand { display: inline-flex; align-items: flex-end; gap: 3px; margin-right: auto; }
+    .mock nav .logo { width: 76px; height: 13px; background: currentColor; -webkit-mask: url("images/brand/differ-wordmark.svg") center / contain no-repeat; mask: url("images/brand/differ-wordmark.svg") center / contain no-repeat; }
+    .mock nav .sub { font: italic 400 1.15rem/1 "Instrument Serif", serif; transform: translateY(6px); }
+    .mock nav a { color: inherit; text-decoration: none; font-size: 0.95rem; }
+    .mock h1 { margin: 0; }
+    .mock .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .mock figure { margin: 0; }
+    .mock img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+    .mock .take em { font-style: normal; }
+
+    /* 1 Night studio */
+    .s1 { background: #1a1a1a; color: #f5f3ef; }
+    .s1 nav { border-bottom: 1px solid #2f2e2c; }
+    .s1 nav .sub, .s1 h1 span { color: #f1af0f; }
+    .s1 nav a { color: #9a958c; } .s1 nav a.on { color: #f5f3ef; text-decoration: underline 2px #f1af0f; text-underline-offset: 6px; }
+    .s1 h1 { font: 700 clamp(3rem, 7vw, 5.5rem)/0.95 "Geom", sans-serif; letter-spacing: -0.03em; padding: 64px 0 44px; }
+    .s1 .take { font: 300 1.4rem/1.2 "Geom", sans-serif; margin: 0 0 14px; }
+    .s1 .take em { background: linear-gradient(transparent 60%, rgba(241,175,15,.45) 60%); }
+    .s1 img { border-radius: 22px; }
+    .s1 figcaption { margin-top: 10px; font: 400 0.78rem/1.3 "DM Mono", monospace; color: #9a958c; }
+    .s1 .jan { margin-top: 48px; display: flex; justify-content: space-between; align-items: center; gap: 20px; background: #242322; border-radius: 22px; padding: 26px 30px; }
+    .s1 .jan b { font: 300 1.8rem/1.1 "Geom", sans-serif; } .s1 .jan b span { color: #f1af0f; }
+    .s1 .jan i { font-style: normal; background: #f1af0f; color: #1b1b1b; border-radius: 999px; padding: 12px 20px; font-weight: 600; }
+
+    /* 2 Gallery */
+    .s2 { background: #f4f3ef; color: #151515; }
+    .s2 nav .sub { color: #151515; } .s2 nav a { color: #8a877f; } .s2 nav a.on { color: #151515; }
+    .s2 .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 72px 0 56px; align-items: end; }
+    .s2 h1 { font: 300 clamp(2.4rem, 5vw, 4rem)/1 "Geom", sans-serif; letter-spacing: -0.03em; }
+    .s2 .hero p { margin: 0; font: 400 0.85rem/1.6 "DM Mono", monospace; color: #6d6a63; max-width: 44ch; }
+    .s2 .cards { grid-template-columns: 1.35fr 1fr 1fr; gap: 48px; align-items: end; }
+    .s2 img { box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 18px 40px -18px rgba(0,0,0,.25); }
+    .s2 figcaption { margin-top: 16px; display: grid; gap: 4px; }
+    .s2 figcaption .take { font: 400 1rem/1.35 "Space Grotesk", sans-serif; margin: 0; }
+    .s2 figcaption small { font: 400 0.75rem/1.3 "DM Mono", monospace; color: #8a877f; }
+    .s2 .jan { margin-top: 72px; padding-top: 22px; border-top: 1px solid #151515; display: flex; justify-content: space-between; font: 400 0.9rem/1 "DM Mono", monospace; }
+    .s2 .jan b { font-weight: 400; }
+
+    /* 3 Sketchbook */
+    .s3 { background: #efe7d8 repeating-linear-gradient(transparent 0 31px, rgba(60,90,140,.13) 31px 32px); color: #23201b; }
+    .s3 nav .sub { color: #c2410c; } .s3 nav a { color: #6b6355; } .s3 nav a.on { color: #23201b; }
+    .s3 .hero { position: relative; padding: 64px 0 50px; }
+    .s3 h1 { font: 300 clamp(3rem, 6.5vw, 5rem)/1 "Geom", sans-serif; letter-spacing: -0.03em; display: inline-block; position: relative; }
+    .s3 h1 svg { position: absolute; left: -2%; bottom: -16px; width: 104%; height: 26px; overflow: visible; }
+    .s3 .note { position: absolute; right: 4%; top: 64px; font: 400 1.5rem/1.15 "Gochi Hand", cursive; color: #c2410c; transform: rotate(-4deg); max-width: 18ch; }
+    .s3 .cards { gap: 36px; }
+    .s3 figure { background: #fbf7ef; padding: 12px 12px 16px; box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 10px 24px -12px rgba(0,0,0,.3); }
+    .s3 figure:nth-child(1) { transform: rotate(-1.2deg); } .s3 figure:nth-child(2) { transform: rotate(0.8deg) translateY(14px); } .s3 figure:nth-child(3) { transform: rotate(-0.4deg); }
+    .s3 .take { font: 400 1.35rem/1.15 "Gochi Hand", cursive; margin: 12px 0 0; }
+    .s3 .take em { color: #c2410c; }
+    .s3 .jan { margin-top: 56px; font: 400 1.6rem/1.2 "Gochi Hand", cursive; }
+    .s3 .jan span { color: #c2410c; }
+
+    /* 4 Poster per page */
+    .s4 { background: #2f45ff; color: #ffc1d4; }
+    .s4 nav a { color: #ffc1d4; opacity: .75; } .s4 nav a.on { opacity: 1; }
+    .s4 h1 { font: 900 clamp(4rem, 11vw, 9.5rem)/0.85 "Geom", sans-serif; letter-spacing: -0.05em; padding: 48px 0 40px; text-transform: uppercase; }
+    .s4 .cards { gap: 0; margin: 0 -40px; }
+    .s4 figure { padding: 28px; }
+    .s4 figure:nth-child(2) { background: #ffc1d4; color: #2f45ff; }
+    .s4 figure:nth-child(3) { background: #1d1d1d; color: #ffc1d4; }
+    .s4 .take { font: 800 1.5rem/1.05 "Geom", sans-serif; letter-spacing: -0.02em; margin: 0 0 18px; text-transform: uppercase; }
+    .s4 img { border-radius: 0; }
+    .s4 .jan { margin: 0 -40px -56px; background: #ffc1d4; color: #2f45ff; padding: 30px 40px; display: flex; justify-content: space-between; align-items: center; font: 900 clamp(1.8rem, 4vw, 3rem)/1 "Geom", sans-serif; letter-spacing: -0.03em; text-transform: uppercase; }
+
+    @media (max-width: 760px) {
+      .mock .wrap { padding: 0 18px 40px; }
+      .mock nav { padding: 14px 18px; gap: 12px; } .mock nav a { font-size: 0.85rem; }
+      .mock nav a:not(.on):not(.brand) { display: none; }
+      .mock .cards, .s2 .cards { grid-template-columns: minmax(0, 1fr); }
+      .s2 .hero { grid-template-columns: 1fr; }
+      .s3 .note { position: static; margin-top: 26px; }
+      .s4 .cards { margin: 0 -18px; } .s4 .jan { margin: 0 -18px -40px; padding: 24px 18px; }
+      .mock .cards figure:nth-child(n+2) { display: none; }
+      .s1 .jan { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lab"><p>Style lab · the top of the Ideas page, round 1 · four ways · same words, same bits · <a href="style-lab.html" style="color:inherit">round 2 →</a></p></div>
+
+
+  <div class="label"><b>01</b><h2>Night studio</h2><span>The team decks' colours on every page. Calm, confident, the yellow does the talking.</span></div>
+  <div class="mock s1" data-k="1">
+    <nav><a class="brand" href="#"><span class="logo"></span><span class="sub">studio</span></a><a class="on" href="#">Ideas</a><a href="#">January</a><a href="#">Inspiration</a><a href="#">Filters</a></nav>
+    <div class="wrap"><h1>Stuck? <span>Start here.</span></h1><div class="cards"></div>
+      <div class="jan"><b>A bit a <span>day</span>, all January.</b><i>Open today's door</i></div></div>
+  </div>
+
+  <div class="label"><b>02</b><h2>Gallery</h2><span>Quiet walls and small captions. The bits are hung big and bring all the colour.</span></div>
+  <div class="mock s2" data-k="2">
+    <nav><a class="brand" href="#"><span class="logo"></span><span class="sub">studio</span></a><a class="on" href="#">Ideas</a><a href="#">January</a><a href="#">Inspiration</a><a href="#">Filters</a></nav>
+    <div class="wrap"><div class="hero"><h1>Stuck? Start here.</h1><p>Nine ways in, each next to a bit someone made with it. Take one, make it yours, diff it.</p></div><div class="cards"></div>
+      <div class="jan"><b>A bit a day · 1–31 January</b><span>Open today →</span></div></div>
+  </div>
+
+  <div class="label"><b>03</b><h2>Sketchbook</h2><span>Ruled paper and handwritten notes. The site looks like the making, not the finished thing.</span></div>
+  <div class="mock s3" data-k="3">
+    <nav><a class="brand" href="#"><span class="logo"></span><span class="sub">studio</span></a><a class="on" href="#">Ideas</a><a href="#">January</a><a href="#">Inspiration</a><a href="#">Filters</a></nav>
+    <div class="wrap"><div class="hero"><h1>Stuck? Start here.<svg viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C80 8 160 20 240 12 S360 6 396 14" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/></svg></h1>
+      <p class="note">first tries welcome, wobbly ones especially</p></div><div class="cards"></div>
+      <p class="jan">This January: <span>a bit a day</span> →</p></div>
+  </div>
+
+  <div class="label"><b>04</b><h2>Poster per page</h2><span>Each page is its own two-colour poster. Loud, fun, very shareable.</span></div>
+  <div class="mock s4" data-k="4">
+    <nav><a class="brand" href="#"><span class="logo"></span><span class="sub">studio</span></a><a class="on" href="#">Ideas</a><a href="#">January</a><a href="#">Inspiration</a><a href="#">Filters</a></nav>
+    <div class="wrap"><h1>Stuck?<br />Start here.</h1><div class="cards"></div>
+      <div class="jan">A bit a day <span>→</span></div></div>
+  </div>
+  <div style="height:64px"></div>
+
+  <script>
+    const T = [["a joke or a meme", "make it interactive", "Leather Jacket Effect · @erica"], ["inspiration from nature", "make a print of it", "Murmuration · @masoncameron"], ["a feeling", "make a toy that feels like it", "Still · @ion"]];
+    const IMG = [["leather-jacket.jpg", "Leather Jacket Effect"], ["murmuration.jpg", "Murmuration"], ["breathe.jpg", "Still, a bubble to breathe with"]];
+    document.querySelectorAll(".mock").forEach((m) => {
+      const k = m.dataset.k;
+      m.querySelector(".cards").innerHTML = T.map(([take, make, who], i) => {
+        const img = `<img src="images/bits/${IMG[i][0]}" alt="${IMG[i][1]}" />`;
+        const t = `<p class="take">Take ${take} and <em>${make}</em></p>`;
+        if (k === "1") return `<figure>${t}${img}<figcaption>${who}</figcaption></figure>`;
+        if (k === "2") return `<figure>${img}<figcaption><p class="take">Take ${take} and ${make}.</p><small>${who}</small></figcaption></figure>`;
+        if (k === "3") return `<figure>${img}${t}</figure>`;
+        return `<figure>${t}${img}</figure>`;
+      }).join("");
+    });
+  </script>
+</body>
+</html>
