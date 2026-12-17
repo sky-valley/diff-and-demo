@@ -5,7 +5,6 @@
     { "source": "/january", "destination": "/bitnuary", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/bitnuary", "destination": "/january.html" },
     { "source": "/bitnuary/today", "destination": "/api/today" }
   ]
 }
