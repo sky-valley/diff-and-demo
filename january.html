@@ -4,6 +4,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Differ Studio — Bitnuary</title>
+  <meta name="description" content="One word a day through January. Make a small piece of software about it, a bit, and post it on Differ." />
+  <meta property="og:title" content="Bitnuary — a bit a day, 1–31 January 2027" />
+  <meta property="og:description" content="One word a day through January. Make a small piece of software about it, a bit, and post it on Differ." />
+  <meta property="og:image" content="https://studio.getdiffer.com/images/og/bitnuary.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://studio.getdiffer.com/bitnuary" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/brand/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/images/brand/home-icon-apple-180.png" />
+  <link rel="alternate" type="text/plain" title="For agents" href="/llms.txt" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&family=Space+Grotesk:wght@400;600;700&family=DM+Mono:wght@400&family=Fredoka:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
@@ -26,7 +39,10 @@
 
     /* The calendar: January 2027, Monday first, 1st is a Friday */
     /* Countdown sits in the four empty days before 1 January: solid colour blocks, no number corner */
-    .cd-lbl { margin: 0 0 18px; font: 500 0.8rem/1 "DM Mono", monospace; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .cal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 18px; }
+    .ics { font: 600 0.95rem/1 "Geom", sans-serif; color: var(--ink); text-decoration: none; padding: 12px 18px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; border: 2px solid var(--ink); }
+    .ics:hover { background: var(--yolk); border-color: var(--yolk); color: #1b1b1b; }
+    .cd-lbl { margin: 0; font: 500 0.8rem/1 "DM Mono", monospace; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
     .cal .cd { aspect-ratio: 1; border-radius: 18px; background: var(--uc); color: #fff; display: grid; place-content: center; text-align: center; }
     .cal .cd:nth-child(1) { --uc: var(--c0); } .cal .cd:nth-child(2) { --uc: var(--c1); } .cal .cd:nth-child(3) { --uc: var(--c2); } .cal .cd:nth-child(4) { --uc: #e2559b; }
     .cal .cd b { display: block; font: 300 clamp(1.6rem, 6vw, 5rem)/1 "Geom", sans-serif; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
@@ -150,7 +166,7 @@
   </section>
 
   <section class="j" id="calendar">
-    <p class="cd-lbl" id="cdlbl">Until the first word</p>
+    <div class="cal-top"><p class="cd-lbl" id="cdlbl">Until the first word</p><a class="ics" href="bitnuary.ics" download="bitnuary.ics">Add all 31 days to my calendar</a></div>
     <div class="dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
     <div class="cal" id="cal"></div>
     <div class="prompt-card" id="card" aria-live="polite"></div>
@@ -190,6 +206,7 @@
         <li>Post it on Differ with <code>#bitnuary</code> and the day's number in the caption, like <code>#bitnuary 07</code>.</li>
         <li>Late and skipped days are fine.</li>
         <li>Picks are announced every Monday, and the winners on 1 February.</li>
+        <li>Agents can read today's word at <a href="/bitnuary/today">/bitnuary/today</a>.</li>
       </ol>
     </div>
   </section>
