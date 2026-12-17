@@ -1,4 +1,4 @@
-// /bitnuary/today (rewritten here by vercel.json). Today's Bitnuary word for people and agents.
+// /abitaday/today (rewritten here by vercel.json). Today's A bit a day word for people and agents.
 // Plain text by default; ?format=json for JSON. ?day=N reads an earlier day, never a future one.
 const DAYS = require("./_days.js");
 const SUNDAYS = new Set([3, 10, 17, 24, 31]);
@@ -18,12 +18,12 @@ module.exports = (req, res) => {
   }
   if (!n) {
     const days = Math.ceil((Date.parse("2027-01-01T00:00:00Z") - Date.parse(london + "T00:00:00Z")) / 864e5);
-    return send(res, url, 200, { started: false, starts: "2027-01-01", days_to_go: days, page: `${SITE}/bitnuary`,
-      text: `Bitnuary hasn't started. The first word is out on Friday 1 January 2027 at midnight London time, in ${days} day${days === 1 ? "" : "s"}.` });
+    return send(res, url, 200, { started: false, starts: "2027-01-01", days_to_go: days, page: `${SITE}/abitaday`,
+      text: `A bit a day hasn't started. The first word is out on Friday 1 January 2027 at midnight London time, in ${days} day${days === 1 ? "" : "s"}.` });
   }
   const [word, prompt] = DAYS[n - 1];
-  const tag = `#bitnuary ${String(n).padStart(2, "0")}`;
-  return send(res, url, 200, { started: true, day: n, date: `2027-01-${String(n).padStart(2, "0")}`, word, prompt, diff_day: SUNDAYS.has(n), hashtag: tag, page: `${SITE}/bitnuary`,
+  const tag = `#abitaday ${String(n).padStart(2, "0")}`;
+  return send(res, url, 200, { started: true, day: n, date: `2027-01-${String(n).padStart(2, "0")}`, word, prompt, diff_day: SUNDAYS.has(n), hashtag: tag, page: `${SITE}/abitaday`,
     how_to_post: `Make a bit about the word, however you read it, and post it on Differ with "${tag}" in the caption.` });
 };
 
@@ -36,6 +36,6 @@ function send(res, url, status, body) {
   }
   res.setHeader("Content-Type", "text/plain; charset=utf-8");
   if (body.error) return res.end(body.error + "\n");
-  if (!body.started) return res.end(`# Bitnuary\n\n${body.text}\n\nPage: ${body.page}\n`);
-  res.end(`# Bitnuary, day ${body.day} (${body.date})${body.diff_day ? ", diff day" : ""}\n\nWord: ${body.word}\nPrompt: ${body.prompt}\nHashtag: ${body.hashtag}\n\n${body.how_to_post}\n\nPage: ${body.page}\nJSON: ${body.page}/today?format=json\n`);
+  if (!body.started) return res.end(`# A bit a day\n\n${body.text}\n\nPage: ${body.page}\n`);
+  res.end(`# A bit a day, day ${body.day} (${body.date})${body.diff_day ? ", diff day" : ""}\n\nWord: ${body.word}\nPrompt: ${body.prompt}\nHashtag: ${body.hashtag}\n\n${body.how_to_post}\n\nPage: ${body.page}\nJSON: ${body.page}/today?format=json\n`);
 }

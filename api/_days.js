@@ -1,4 +1,4 @@
-// Bitnuary words and prompts. Same list as DAYS in bitnuary.html; keep them in step.
+// A bit a day words and prompts. Same list as DAYS in abitaday.html; keep them in step.
 module.exports = [ [ "Fresh start", "Something that starts over every time it's opened." ],
   [ "Tiny", "The smallest bit you can make. One shape, one tap." ],
   [ "Diff day", "Diff a bit someone posted this week. Change one thing." ],

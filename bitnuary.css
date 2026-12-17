@@ -1,10 +1,10 @@
-/* Bitnuary banner, shared by january.html and community.html.
+/* A bit a day banner, shared by abitaday.html and community.html.
    A tidy January grid: each day's tile pops in one after another, holds, then lifts off in the same order. */
 .bnb { --b0: #ff5a36; --b1: #67b5fa; --b2: #f1af0f; --b3: #f7b2a4; position: relative; overflow: hidden; border-radius: 28px; background: var(--b1); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: clamp(24px, 5vw, 72px); align-items: center; padding: clamp(32px, 5vw, 64px); min-height: clamp(380px, 44vw, 520px); }
 .bnb .bnb-when, .bnb .bnb-cap { color: #fff; }
 .bnb.bnb .bnb-when { margin: 0 0 16px; font: 500 0.8rem/1 "DM Mono", monospace; letter-spacing: 0.06em; text-transform: uppercase; }
 .bnb.bnb .bnb-title { margin: 0; font: 400 clamp(3.4rem, 8.4vw, 7rem)/0.95 "Geom", sans-serif; letter-spacing: -0.045em; color: #fff; }
-.bnb.bnb .bnb-title span { color: var(--b2); }
+.bnb.bnb .bnb-title span { display: block; color: var(--b2); }
 .bnb.bnb .bnb-cap { margin: 14px 0 0; font: 300 clamp(1.3rem, 2.4vw, 1.9rem)/1.2 "Geom", sans-serif; letter-spacing: -0.02em; }
 .bnb.bnb .bnb-count { display: inline-flex; align-items: center; margin-top: 26px; font: 500 0.8rem/1 "DM Mono", monospace; letter-spacing: 0.04em; text-transform: uppercase; background: #1a1a1a; color: #fff; padding: 11px 15px; border-radius: 999px; }
 .bnb.bnb .bnb-count i { width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--b0); animation: bnb-pulse 1.4s ease-in-out infinite; }

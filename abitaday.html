@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Differ Studio — Bitnuary</title>
+  <title>Differ Studio — A bit a day</title>
   <meta name="description" content="One word a day through January. Make a small piece of software about it, a bit, and post it on Differ." />
-  <meta property="og:title" content="Bitnuary — a bit a day, 1–31 January 2027" />
+  <meta property="og:title" content="A bit a day, 1–31 January 2027" />
   <meta property="og:description" content="One word a day through January. Make a small piece of software about it, a bit, and post it on Differ." />
-  <meta property="og:image" content="https://studio.getdiffer.com/images/og/bitnuary.png" />
+  <meta property="og:image" content="https://studio.getdiffer.com/images/og/abitaday.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:url" content="https://studio.getdiffer.com/bitnuary" />
+  <meta property="og:url" content="https://studio.getdiffer.com/abitaday" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png" />
@@ -26,7 +26,7 @@
     /* January wears the site's Primitives colours (Dec 2026): coral, sky, sun, pink */
     :root { --c0: #ff5a36; --c1: #67b5fa; --c2: #f1af0f; --c3: #f7b2a4; --yolk: #f1af0f; --card: rgba(127,127,127,.09); }
 
-    /* Hero: the shared Bitnuary banner (bitnuary.css) */
+    /* Hero: the shared banner (bitnuary.css) */
     .jhero { max-width: 1232px; margin: 40px auto 0; }
     @media (max-width: 720px) { .jhero { margin: 16px 16px 0; } }
 
@@ -150,7 +150,7 @@
     <div class="inner">
       <a class="brand" href="index.html" aria-label="Differ Studio"><span class="logo"></span><span class="sub">studio</span></a>
       <a class="link" href="index.html">Ideas</a>
-      <!-- January lives under Community now: <a class="link" href="bitnuary.html">January</a> -->
+      <!-- January lives under Community now: <a class="link" href="abitaday.html">January</a> -->
       <!-- Inspiration hidden for now (page kept): <a class="link" href="inspiration.html">Inspiration</a> -->
       <!-- Memes hidden for now: <a class="link" href="memes.html">Memes</a> -->
       <a class="link" href="filters.html">Filters</a>
@@ -166,7 +166,7 @@
   </section>
 
   <section class="j" id="calendar">
-    <div class="cal-top"><p class="cd-lbl" id="cdlbl">Until the first word</p><a class="ics" href="bitnuary.ics" download="bitnuary.ics">Add all 31 days to my calendar</a></div>
+    <div class="cal-top"><p class="cd-lbl" id="cdlbl">Until the first word</p><a class="ics" href="abitaday.ics" download="abitaday.ics">Add all 31 days to my calendar</a></div>
     <div class="dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
     <div class="cal" id="cal"></div>
     <div class="prompt-card" id="card" aria-live="polite"></div>
@@ -203,10 +203,10 @@
       <ol class="rules">
         <li>A new word comes out at midnight (London time). It's the same for everyone.</li>
         <li>Make a bit about the word, however you read it.</li>
-        <li>Post it on Differ with <code>#bitnuary</code> and the day's number in the caption, like <code>#bitnuary 07</code>.</li>
+        <li>Post it on Differ with <code>#abitaday</code> and the day's number in the caption, like <code>#abitaday 07</code>.</li>
         <li>Late and skipped days are fine.</li>
         <li>Picks are announced every Monday, and the winners on 1 February.</li>
-        <li>Agents can read today's word at <a href="/bitnuary/today">/bitnuary/today</a>.</li>
+        <li>Agents can read today's word at <a href="/abitaday/today">/abitaday/today</a>.</li>
       </ol>
     </div>
   </section>
@@ -305,11 +305,11 @@
 
     function renderCard() {
       if (!sel) {
-        card.innerHTML = `<div><p class="d">#bitnuary</p><h3>Press a day</h3><p class="say">Each day stamps its word.</p></div>`;
+        card.innerHTML = `<div><p class="d">#abitaday</p><h3>Press a day</h3><p class="say">Each day stamps its word.</p></div>`;
         return;
       }
       const [word, say] = DAYS[sel - 1];
-      const tag = `#bitnuary ${String(sel).padStart(2, "0")}`;
+      const tag = `#abitaday ${String(sel).padStart(2, "0")}`;
       card.innerHTML = `<div>
           <p class="d">Day ${sel} · ${new Date(Date.UTC(2027, 0, sel)).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}</p>
           <h3>${esc(word)}</h3>

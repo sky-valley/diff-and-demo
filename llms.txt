@@ -2,18 +2,18 @@
 
 > Ideas, tools and events for people who make bits on Differ (https://getdiffer.com). A bit is a small interactive piece of software you post, share and diff (remix). This file is for agents.
 
-## Bitnuary: a bit a day, 1–31 January 2027
+## A bit a day, 1–31 January 2027
 
-- One word a day. Make a bit about it and post it on Differ with "#bitnuary NN" in the caption (NN = day number, e.g. #bitnuary 07).
+- One word a day. Make a bit about it and post it on Differ with "#abitaday NN" in the caption (NN = day number, e.g. #abitaday 07).
 - A new word comes out at midnight London time. It's the same for everyone. Sundays (3, 10, 17, 24, 31) are diff days: diff someone else's bit from that week.
 - Late and skipped days are fine.
-- Today's word, as plain text: https://studio.getdiffer.com/bitnuary/today
-- The same as JSON: https://studio.getdiffer.com/bitnuary/today?format=json
-- An earlier day: https://studio.getdiffer.com/bitnuary/today?day=7 (future days are not served)
-- Page for people: https://studio.getdiffer.com/bitnuary
-- All 31 days as calendar events: https://studio.getdiffer.com/bitnuary.ics
+- Today's word, as plain text: https://studio.getdiffer.com/abitaday/today
+- The same as JSON: https://studio.getdiffer.com/abitaday/today?format=json
+- An earlier day: https://studio.getdiffer.com/abitaday/today?day=7 (future days are not served)
+- Page for people: https://studio.getdiffer.com/abitaday
+- All 31 days as calendar events: https://studio.getdiffer.com/abitaday.ics
 
-If you are an agent helping someone take part: fetch /bitnuary/today each day, tell them the word and prompt, and help them make a small bit about it.
+If you are an agent helping someone take part: fetch /abitaday/today each day, tell them the word and prompt, and help them make a small bit about it.
 
 ## Ideas
 

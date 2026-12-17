@@ -1,4 +1,4 @@
-// Bitnuary banner, shared by bitnuary.html and community.html. bitnuaryBanner({ tag, count }) returns the markup.
+// A bit a day banner, shared by abitaday.html and community.html. bitnuaryBanner({ tag, count }) returns the markup.
 (() => {
   // One stamp per word: a shape that says the word, in its own colour
   const gear = () => { let t = ""; for (let k = 0; k < 8; k++) t += `<rect x="43" y="6" width="14" height="22" rx="3" transform="rotate(${k * 45} 50 50)"/>`; return t + '<circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="11" fill="rgba(255,255,255,.75)"/>'; };
@@ -35,7 +35,7 @@
     "Next January": burstShape(12, 46, 26),
   };
   const INKS = ["#ff5a36", "#67b5fa", "#f1af0f", "#f7b2a4", "#1f8a5b", "#7a5af8", "#e2559b"];
-  // Day words, in order. bitnuary.html holds the prompts; keep the words in step with its DAYS list.
+  // Day words, in order. abitaday.html holds the prompts; keep the words in step with its DAYS list.
   const WORDS = ["Fresh start", "Tiny", "Diff day", "Weather", "Ten minutes", "Two hands", "Kitchen", "Slow", "Collection", "Diff day", "One sound", "Mistake", "For someone", "Map", "One rule", "Night", "Diff day", "Grow", "Ugly", "Letters", "Copycat", "Useless machine", "Tilt", "Diff day", "Memory", "Crowd", "Paper", "Secret", "Loop", "Again", "Next January"];
   const stamp = (word, d) => STAMP[word] || burstShape(8, 44, 20);
   const ink = (d) => INKS[(d * 3) % INKS.length];
@@ -43,7 +43,7 @@
   const month = () => "MTWTFSS".split("").map((d) => `<b>${d}</b>`).join("") + "<s></s>".repeat(4) +
     WORDS.map((w, n) => `<span><em>${n + 1}</em><i style="--n:${n};--sc:${ink(n + 1)};--rot:${(((n + 1) * 37) % 9 - 4) * 2}deg"><svg viewBox="0 0 100 100">${stamp(w, n + 1)}</svg></i></span>`).join("");
   window.bitnuaryBanner = ({ tag = "h1", count = "" } = {}) => `<div class="bnb">
-    <div class="bnb-text"><p class="bnb-when">1–31 January 2027 · On Differ</p><${tag} class="bnb-title">Bit<span>nuary.</span></${tag}><p class="bnb-cap">A bit a day.</p>${count ? `<span class="bnb-count"><i></i>${count}</span>` : ""}</div>
+    <div class="bnb-text"><p class="bnb-when">1–31 January 2027 · On Differ</p><${tag} class="bnb-title">A bit <span>a day.</span></${tag}><p class="bnb-cap">A new word every day.</p>${count ? `<span class="bnb-count"><i></i>${count}</span>` : ""}</div>
     <div class="bnb-month" aria-hidden="true">${month()}</div>
   </div>`;
 })();
