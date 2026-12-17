@@ -1,0 +1,316 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Differ Studio//A bit a day//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:A bit a day
+BEGIN:VEVENT
+UID:abitaday-2027-01@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:A bit a day: day 1
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 01
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-02@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:A bit a day: day 2
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 02
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-03@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:A bit a day: day 3 (diff day)
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 03
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-04@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:A bit a day: day 4
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 04
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-05@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:A bit a day: day 5
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 05
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-06@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:A bit a day: day 6
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 06
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-07@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:A bit a day: day 7
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 07
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-08@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:A bit a day: day 8
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 08
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-09@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:A bit a day: day 9
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 09
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-10@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:A bit a day: day 10 (diff day)
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 10
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-11@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:A bit a day: day 11
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 11
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-12@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:A bit a day: day 12
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 12
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-13@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:A bit a day: day 13
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 13
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-14@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:A bit a day: day 14
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 14
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-15@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:A bit a day: day 15
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 15
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-16@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:A bit a day: day 16
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 16
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-17@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:A bit a day: day 17 (diff day)
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 17
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-18@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:A bit a day: day 18
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 18
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-19@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:A bit a day: day 19
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 19
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-20@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:A bit a day: day 20
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 20
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-21@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:A bit a day: day 21
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 21
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-22@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:A bit a day: day 22
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 22
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-23@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:A bit a day: day 23
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 23
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-24@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:A bit a day: day 24 (diff day)
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 24
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-25@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:A bit a day: day 25
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 25
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-26@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:A bit a day: day 26
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 26
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-27@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:A bit a day: day 27
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 27
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-28@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:A bit a day: day 28
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 28
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-29@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:A bit a day: day 29
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 29
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-30@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:A bit a day: day 30
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 30
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:abitaday-2027-31@studio.getdiffer.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:A bit a day: day 31 (diff day)
+DESCRIPTION:Today's word is out: https://studio.getdiffer.com/abitaday\nPost your bit with #abitaday 31
+URL:https://studio.getdiffer.com/abitaday
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

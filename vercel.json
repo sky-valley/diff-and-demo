@@ -1,6 +1,12 @@
 {
+  "cleanUrls": true,
   "redirects": [
-    { "source": "/ideas.html", "destination": "/", "permanent": false },
-    { "source": "/ideas", "destination": "/", "permanent": false }
+    { "source": "/ideas", "destination": "/", "permanent": false },
+    { "source": "/january", "destination": "/abitaday", "permanent": false },
+    { "source": "/bitnuary", "destination": "/abitaday", "permanent": false },
+    { "source": "/bitnuary/today", "destination": "/abitaday/today", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/abitaday/today", "destination": "/api/today" }
   ]
 }

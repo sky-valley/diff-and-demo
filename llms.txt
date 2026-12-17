@@ -1,0 +1,33 @@
+# Differ Studio
+
+> Ideas, tools and events for people who make bits on Differ (https://getdiffer.com). A bit is a small interactive piece of software you post, share and diff (remix). This file is for agents.
+
+## A bit a day, 1–31 January 2027
+
+- One word a day. Make a bit about it and post it on Differ with "#abitaday NN" in the caption (NN = day number, e.g. #abitaday 07).
+- A new word comes out at midnight London time. It's the same for everyone. Sundays (3, 10, 17, 24, 31) are diff days: diff someone else's bit from that week.
+- Late and skipped days are fine.
+- Today's word, as plain text: https://studio.getdiffer.com/abitaday/today
+- The same as JSON: https://studio.getdiffer.com/abitaday/today?format=json
+- An earlier day: https://studio.getdiffer.com/abitaday/today?day=7 (future days are not served)
+- Page for people: https://studio.getdiffer.com/abitaday
+- All 31 days as calendar events: https://studio.getdiffer.com/abitaday.ics
+
+If you are an agent helping someone take part: fetch /abitaday/today each day, tell them the word and prompt, and help them make a small bit about it.
+
+## Ideas
+
+- https://studio.getdiffer.com/ : kinds of bits (explainers, worlds, stories, data, gifts, shared, tools, quizzes, toys, jokes, games), each with a "Take X and make Y" prompt and live examples from Differ.
+
+## Filters
+
+- https://studio.getdiffer.com/filters : 71 visual styles from the Filter Deck.
+- Skill file: https://studio.getdiffer.com/skills/filter-deck/SKILL.md . Install it as a skill (~/.claude/skills/filter-deck/SKILL.md), then a shortcut like /riso restyles a bit without changing how it works.
+
+## Other skills
+
+- https://studio.getdiffer.com/skills/good-design/SKILL.md : a design polish pass that reads the team's visual library.
+
+## Community
+
+- https://studio.getdiffer.com/community : upcoming and past events.
