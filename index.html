@@ -345,9 +345,10 @@
     /* ---------- Primitives (Dec 2026): Sky Valley shapes that rearrange ---------- */
     .hero.prim { --c0: #ff5a36; --c1: #67b5fa; --c2: #f1af0f; --c3: #f7b2a4; max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: center; padding: 40px 24px 8px; text-align: left; }
     .hero.prim h1 { margin: 0; }
-    .pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pills button { font: 500 0.78rem/1 "DM Mono", monospace; letter-spacing: 0.02em; text-transform: uppercase; padding: 9px 12px; border-radius: 999px; border: 1.5px solid var(--muted); background: transparent; color: var(--muted); cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
-    .hero.prim .pills.kinds { margin-top: 30px; padding: 0; max-width: 560px; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pills button { font: 500 0.95rem/1 "DM Mono", monospace; letter-spacing: 0.02em; text-transform: uppercase; padding: 13px 18px; border-radius: 999px; border: 1.5px solid var(--muted); background: transparent; color: var(--muted); cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+    .hero.prim .pills.kinds { margin-top: 30px; padding: 0; max-width: 680px; }
+    @media (max-width: 600px) { .pills button { font-size: 0.85rem; padding: 11px 14px; } }
         
     .pills.kinds button.on { background: #ff5a36; border-color: #ff5a36; color: #fff; }
     .hero.prim .say { margin: 14px 0 0; color: var(--muted); font-size: 1.05rem; line-height: 1.4; min-height: 2.8em; max-width: 34ch; }
@@ -838,7 +839,7 @@
       const say = hero.querySelector(".say"), kbar = hero.querySelector(".pills.kinds");
       const SQ = "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", V = "polygon(0% 0%, 100% 0%, 50% 100%, 50% 100%)", VUP = "polygon(0% 100%, 50% 0%, 50% 0%, 100% 100%)", HALF = "999px 999px 0 0";
       const KINDS = [
-        ["All", "Every way in.", [[0, 0, 100, 100, "0", SQ, 1, 1], [38, 22, 24, 24, "50%", SQ, 2, 1], [0, 46, 100, 54, "0", VUP, 0, 1], [30, 70, 40, 30, "0", VUP, 3, 0]]],
+        ["All", "", [[0, 0, 100, 100, "0", SQ, 1, 1], [38, 22, 24, 24, "50%", SQ, 2, 1], [0, 46, 100, 54, "0", VUP, 0, 1], [30, 70, 40, 30, "0", VUP, 3, 0]]],
         ["Explainers", "See how something works by touching it.", [[[14, 14, 72, 72, "24px", SQ, 1, 1], [24, 24, 52, 52, "50%", SQ, 3, 1], [48, 28, 4, 44, "99px", SQ, 0, 1, 0], [44, 44, 12, 12, "50%", SQ, 2, 1]], [[14, 14, 72, 72, "24px", SQ, 1, 1], [24, 24, 52, 52, "50%", SQ, 3, 1], [48, 28, 4, 44, "99px", SQ, 0, 1, 90], [44, 44, 12, 12, "50%", SQ, 2, 1]], [[40, 60, 54, 34, "50%", SQ, 1, 1], [26, 38, 46, 28, "50%", SQ, 3, 1], [14, 26, 34, 5, "99px", SQ, 0, 1, -14], [6, 6, 14, 10, "50%", SQ, 2, 1]], [[14, 14, 72, 72, "24px", SQ, 1, 1], [24, 24, 52, 52, "50%", SQ, 3, 1], [48, 28, 4, 44, "99px", SQ, 0, 1, 180], [44, 44, 12, 12, "50%", SQ, 2, 1]]]],
         ["Worlds", "Step inside and look around.", [[14, 0, 72, 100, "999px 999px 0 0", SQ, 1, 1], [38, 22, 24, 24, "50%", SQ, 2, 1], [14, 58, 72, 42, "0", VUP, 0, 1], [40, 70, 20, 30, "999px 999px 0 0", SQ, 3, 1]]],
         ["Stories", "A story or essay with things to touch.", [[[16, 4, 68, 92, "14px", SQ, 3, 1], [26, 18, 48, 5, "99px", SQ, "ink", 1], [26, 30, 40, 5, "99px", SQ, "ink", 1], [26, 42, 44, 5, "99px", SQ, "ink", 1], [26, 54, 36, 5, "99px", SQ, "ink", 1], [26, 66, 42, 5, "99px", SQ, "ink", 1]], [[16, 4, 68, 92, "14px", SQ, 3, 1], [26, 18, 48, 5, "99px", SQ, "ink", 1], [38, 26, 24, 24, "50%", SQ, 2, 1], [26, 56, 44, 5, "99px", SQ, "ink", 1], [26, 68, 36, 5, "99px", SQ, "ink", 1], [26, 80, 42, 5, "99px", SQ, "ink", 1]], [[16, 4, 68, 92, "14px", SQ, 3, 1], [26, 14, 48, 5, "99px", SQ, "ink", 1], [56, 18, 18, 18, "50%", SQ, 2, 1], [26, 26, 30, 5, "99px", SQ, "ink", 1], [16, 46, 68, 50, "0 0 14px 14px", VUP, 1, 1], [26, 80, 42, 5, "99px", SQ, "ink", 0]], [[16, 4, 68, 92, "14px", SQ, 3, 1], [26, 18, 48, 5, "99px", SQ, "ink", 1], [38, 26, 24, 24, "50%", SQ, 2, 1], [26, 56, 44, 5, "99px", SQ, "ink", 1], [26, 68, 36, 5, "99px", SQ, "ink", 1], [26, 80, 42, 5, "99px", SQ, "ink", 1]]]],
